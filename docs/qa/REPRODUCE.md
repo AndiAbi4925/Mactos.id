@@ -76,7 +76,7 @@ Simpan hanya agregat yang disanitasi. Jangan commit trace, video, transcript, sc
 bash tools/apple-smoke.sh
 ```
 
-Script mengompilasi biner sementara dengan LAB_TEST. Biner tidak masuk ke aplikasi. Menggunakan encoder, pembungkus AVCC, pemeriksaan TLS dan kebijakan Host dari source aplikasi. Input berupa piksel NV12 sintetis. Pengujian mengikat listener pada loopback IPv4 saja tanpa discovery. Tidak ada pengambilan layar atau akses kamera. Client meniru arah pesan PhoneLab melalui Link. Aktivasi UI pada iPhone belum tercakup.
+Script mengompilasi biner sementara dengan LAB_TEST. Biner tidak masuk ke aplikasi. Menggunakan encoder, pembungkus AVCC, pemeriksaan TLS dan kebijakan Host dari source aplikasi. Input berupa piksel NV12 sintetis. Pengujian mengikat listener pada loopback IPv4 saja tanpa discovery. Tidak ada pengambilan layar atau akses kamera. Sebagian kasus memakai peer Link sintetis. Dua kasus lain menjalankan model Phone yang sama pada macOS untuk memeriksa pembatalan dan video macet. Aktivasi UI, izin iOS dan pemindaian kamera belum tercakup.
 
 **Referensi Linux** — dengan Python 3.13 yang memiliki ssl.HAS_PSK dan FFmpeg libx264.
 
@@ -87,3 +87,17 @@ python3.13 tools/test_wire_reference.py
 Uji referensi terpisah memakai socketpair Unix lokal, OpenSSL, PSK sementara dan 30 frame 1080p. Dalam mode PSK murni ini autentikasi memakai secret acak dan satu cipher yang diizinkan, tanpa sertifikat. Jangan mengubahnya menjadi koneksi IP. Pembanding piksel FFmpeg hanya memeriksa keutuhan hasil decode. Catat sebagai hasil referensi, bukan pengujian platform Apple.
 
 Probe Codex yang diperluas membuat satu thread ephemeral read-only pada HOME sementara dan mengecek ID serta status idle. Tidak memulai turn atau membuat permintaan inferensi.
+
+## 7. GitHub Actions standar
+
+[Workflow](../../.github/workflows/apple-validation.yml) pada cabang poc/phase-03 menjalankan build macosx dan iphoneos tanpa signing serta uji native pada push yang mengubah apple/ atau tools/apple*. Simulator hanya dipicu manual. Log publik harus bebas data pengguna. Jangan masukkan token atau signing di job ini.
+
+Perintah yang dipakai untuk pengujian manual pada runner sementara GitHub Hosted dengan ACC pemilik tercantum di bawah. Pilih satu per kebutuhan. Dua opsi pertama hanya memicu simulator iOS 18. Opsi terakhir menjalankan build, uji native dan simulator iOS 26.
+
+```sh
+gh workflow run apple-validation.yml -r poc/phase-03 -f platform=simulator-15-intel
+gh workflow run apple-validation.yml -r poc/phase-03 -f platform=simulator-15
+gh workflow run apple-validation.yml -r poc/phase-03 -f platform=macos-26-intel
+```
+
+Script memilih simulator shutdown pada runner sementara, boot, install hasil build iphonesimulator, launch dan cek PID sesudah lima detik, lalu mencoba shutdown. Build berhasil saja belum membuktikan aplikasi terbuka. Simpan hasil terpisah untuk tiap keluarga perangkat dan versi runtime. Jangan memakai script ini pada simulator pribadi.

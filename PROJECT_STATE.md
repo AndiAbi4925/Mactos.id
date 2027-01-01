@@ -1,11 +1,16 @@
 # Project state · 2027-01-01 UTC
 
-Tahap 01 dan 02 disetujui. Tahap 03 hanya technical PoC. **Gate belum lolos**. Tidak ada implementasi MVP penuh atau desain final. Scope tetap native Apple, developer-first, LAN dahulu, Codex + Claude Code + Antigravity. Tidak ada akses data pribadi dalam repo.
+Tahap 01 dan 02 disetujui. **Tahap 03 masih terbuka** untuk feasibility. Scope tetap Agent Companion + Open Remote native Apple, developer-first, LAN dahulu, Codex + Claude Code + Antigravity. Tidak ada perubahan fase, lisensi atau stack final.
 
-Branch poc/phase-03, repo awal tanpa commit atau base branch. Riwayat:
-- 069f8a1 — fixture, probe dan media lab.
-- 5a2b9cb — MacLab + PhoneLab eksperimental.
-- f20ca4b — arsitektur, protokol, security, ADR, riset dan QA.
-- HEAD untuk checkpoint dokumentasi dapat dilihat dengan git log -1.
+## Riwayat
 
-Lihat [hasil](docs/qa/POC-REPORT.md) dan [langkah berikutnya](HANDOFF.md). Sisa pekerjaan mencakup build serta pengukuran Apple, TCC, TLS, revoke, audit provider dan ACC arsitektur. Lisensi belum diputuskan. Semua data perangkat pengguna tetap di luar repo.
+Repo awal kosong, tanpa base branch. Pengujian lanjutan berlangsung di test/phase-03-validation dari 6a83b01, dipush ke poc/phase-03 sesuai ACC pemilik.
+
+- 069f8a1, 5a2b9cb, f20ca4b — lab, target Xcode, arsitektur, threat model dan ADR.
+- 418889b, 65369ef, 1a0e6ad — referensi TLS/media, probe tiga CLI dan bukti akses tanpa login.
+- cb8c16c, c2bd7ab, a837d39 — kompatibilitas SDK, encode satu frame dan penutupan saat TLS ditolak.
+- 5a8fc8e, 4663a7d — uji model Phone lewat loopback serta opsi simulator. Revisi sumber untuk verifikasi akhir 4663a7d. Gunakan git log -1 untuk checkpoint dokumentasi terbaru.
+
+## Status
+
+Lihat [hasil dan run CI](docs/qa/POC-REPORT.md), [bukti CLI](docs/research/AGENT-FEASIBILITY.md) serta [handoff](HANDOFF.md). [CI 4663a7d](https://github.com/AndiAbi4925/Mactos.id/actions/runs/53180706989) meloloskan build unsigned MacLab dan PhoneLab pada Xcode 26.6. Delapan uji native macOS Intel, lima uji referensi protokol dan lima uji fixture agent lulus. PhoneLab lolos peluncuran pada empat kombinasi simulator Intel dan satu simulator iPhone arm64. Job iPad arm64 dibatalkan saat mengantre. Ketiga CLI memberikan sinyal nyata terbatas tanpa login. Belum ada validasi capture melalui izin OS atau stream fisik, pengukuran performa LAN maupun approval agent. Semua data perangkat pengguna tetap di luar repo.

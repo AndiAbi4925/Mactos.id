@@ -1,6 +1,6 @@
 # Threat model dan batas penggunaan
 
-**Audit dokumen dan source saja. Belum ada validasi runtime.** Hanya untuk dua perangkat milik penguji di Wi-Fi privat. Aset utama meliputi frame, invite, kemampuan input, identitas peer, metadata provider dan izin owner. Batas trust berada di TCC macOS, proses Companion, radio LAN, ponsel dan antarmuka provider. Anggap LAN, Bonjour, data provider dan peer belum dikenal sebagai tidak tepercaya.
+**Validasi terbatas pada [uji sintetis dan loopback](qa/POC-REPORT.md).** Izin OS, discovery dan keamanan lintas perangkat masih perlu verifikasi. Hanya untuk dua perangkat milik penguji di Wi-Fi privat. Aset utama meliputi frame, invite, kemampuan input, identitas peer, metadata provider dan izin owner. Batas trust berada di TCC macOS, proses Companion, radio LAN, ponsel dan antarmuka provider. Anggap LAN, Bonjour, data provider dan peer belum dikenal sebagai tidak tepercaya.
 
 | Ancaman | Kontrol PoC dan verifikasi negatif | Sisa risiko / gate |
 |---|---|---|

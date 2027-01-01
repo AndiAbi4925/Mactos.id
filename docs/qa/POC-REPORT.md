@@ -1,6 +1,24 @@
 # Laporan PoC · 2027-01-01 UTC
 
-**Keputusan: gate belum lolos.** Tidak ada build Apple, hasil perangkat atau sign-off keamanan. Kode pada commit 5a2b9cb adalah eksperimen untuk direproduksi, bukan produk produksi. Tidak ada hardware, subscription atau kredit API yang dibeli.
+**Tahap 03 masih terbuka.** Build dan uji komponen terpisah dari verifikasi perangkat fisik. Belum ada sign-off keamanan, pembelian, pemakaian kredit API atau perubahan stack.
+
+## Gate saat ini
+
+| Kriteria | Hasil | Batas bukti |
+|---|---|---|
+| Build MacLab dan PhoneLab | PASS | macosx dan iphoneos unsigned di CI. Tanpa signing atau distribusi. |
+| Simulator iOS 18.6 | PASS peluncuran | iPhone 16 Pro dan iPad Pro 11 inci (M4) virtual. PID terdeteksi lima detik setelah launch. Interaksi UI belum diuji. |
+| Simulator iOS 26.5 | PASS peluncuran | iPhone 17 Pro dan iPad Pro 13 inci (M5) virtual di Intel. Lihat rincian tiap runner di akhir laporan. |
+| Izin, capture dan distribusi | NOT TESTED di perangkat | Review [izin](../SECURITY.md) selesai untuk PoC. TCC, sandbox, kamera, local network, signing dan filter window nyata perlu diuji. |
+| H.264 → decode | PASS sintetis | 30 frame VideoToolbox, luma sampel dan ukuran diperiksa. Belum ada SCStream atau presentasi pada layar nyata. |
+| TLS dan kebijakan sesi | PASS loopback | PSK salah dan invite kedaluwarsa ditolak. Tap tanpa izin gagal, revoke menghentikan sesi. Belum mengukur waktu stop pada LAN. |
+| iPhone 1080p30 dan p95 input-to-display <150 ms | NOT TESTED | QR kamera, Bonjour Wi-Fi, frame tampil, drops, latency, CPU/GPU, RAM dan energi aktual |
+| Reconnect, sleep, lock, lid dan VPN | NOT TESTED | Satu undangan per sesi. Tidak ada reconnect otomatis. |
+| Tiga CLI | PASS terbatas | [Versi, manifest dan hasil](../research/AGENT-FEASIBILITY.md) dari profil Linux kosong |
+| Integrasi agent | BLOCKED | Login, tugas, output dan approval resmi belum teruji. Belum ada ACC atas batas integrasi. |
+| Stack | BLOCKED | [ADR](../ADR/README.md) tetap usulan sampai pengukuran perangkat dan ACC |
+
+Tidak ada PASS end-to-end. Target latency khusus Tahap 03 lebih ketat dari target awal p95 ≤200 ms di PRD. Ukur keduanya pada sampel yang sama. Lihat [prosedur](REPRODUCE.md).
 
 ## EXECUTED · Linux x86_64
 
@@ -18,23 +36,67 @@ Jalankan python3 tools/media.py dari repo. Tiga putaran independen testsrc2 1920
 
 Selisih jumlah frame offline nol. Pengujian tidak mengikuti waktu nyata, tidak mengukur latency interaktif, jaringan, dropped deadlines, frame presentation, GPU atau energi Apple. Bitrate, GOP, encoder dan metode berbeda dari MacLab. Jangan gunakan angka ini untuk menyimpulkan target Apple lolos.
 
-### Provider dan validasi
+### Pemeriksaan lanjutan
 
-- REAL Codex CLI 0.172.0-alpha.2 app-server stdio, initialize berhasil, thread/list menghasilkan data kosong pada profil sementara yang terisolasi. Tidak ada permintaan inference, autentikasi pengguna atau pembacaan sesi nyata. CLI memberi peringatan pembuatan PATH alias sementara ditolak. Kedua respons tetap berhasil.
-- MOCK lima test Python untuk tiga model event, unknown dan identitas request. PASS 5/5. Tidak menguji implementasi provider aktual.
-- STATIC dua plist dan 38 referensi objek proyek, lima source Swift, pemeriksaan string untuk batas PoC. PASS. Ini tidak memvalidasi syntax Swift, linking, signing atau sandbox runtime.
+Validasi statis dua plist, 38 objek proyek dan lima file Swift lolos. Codex memberi peringatan pembuatan alias PATH sementara ditolak. Respons yang diperiksa tetap berhasil.
 
-## Gate
+| Kasus | Hasil dan batas |
+|---|---|
+| Referensi independen v1 | PASS 5/5. Python 3.13 ssl.HAS_PSK, OpenSSL 3.5.7 dari modul ssl, AF_UNIX socketpair. TLS 1.2 PSK-AES128-GCM-SHA256. Kunci salah ditolak. Fragmentasi hello, disconnect di tengah payload, header salah arah, batas byte, sequence dan ukuran NAL diuji. Tanpa akses LAN. |
+| Integritas video | PASS. Satu uji di atas memakai testsrc2 1920×1080, 30 frame, 30 Hz, libx264 all-intra target 12 Mbps. SPS/PPS dan IDR dibungkus v1, dikirim lewat TLS, direkonstruksi dan didekode. Seluruh 30 checksum frame hasil decode sama dengan referensi sebelum transfer. Tidak mengukur throughput atau latency. |
+| Fixture provider | PASS 5/5. Pemeriksaan semantik sintetis. |
+| Codex | PASS sesi sementara idle, cek identitas dan penolakan ID yang tidak ditemukan. |
+| Claude Code | PASS kondisi tanpa login dan pencarian scoped kosong. |
+| Antigravity | PASS daftar lokal kosong, ACP initialize. Penolakan session/list tanpa login terkonfirmasi. Akses terautentikasi tidak diuji. |
 
-| Kriteria | Status | Bukti yang kurang |
-|---|---|---|
-| Izin dan distribusi | PASS dokumenter / NOT TESTED runtime | TCC, sandbox, local network, camera, signing |
-| Capture → H.264 → decode lokal Apple | NOT TESTED | Build asli dan audit frame |
-| TLS, invite, Stop dan revoke | NOT TESTED | Handshake cipher nyata, kasus gagal dan waktu berhenti |
-| iPhone 1080p30 LAN | NOT TESTED | Frame tampil, drops, bandwidth dan kondisi Wi-Fi |
-| Input dummy p95 <150 ms | NOT TESTED | Pengamatan tap sampai perubahan pada iPhone |
-| Reconnect, energi, lock, sleep dan lid | NOT TESTED | Perangkat dan izin khusus |
-| Tiga agent | BLOCKED | Task dan output terotorisasi, dua CLI belum tersedia, ACC blocker |
-| Stack | BLOCKED | Review ADR dan ACC |
+Percobaan TLS awal terblokir getsockopt di sandbox. Percobaan berikutnya menemukan BrokenPipeError saat peer ditutup sebelum payload. Uji sekarang menerima putus koneksi eksplisit maupun EOF dan tetap gagal bila menerima payload. Probe agy pertama terhalang listener loopback. Detail di [laporan agent](../research/AGENT-FEASIBILITY.md). Tidak ada sesi lama, tindakan agent atau inferensi berbayar.
 
-Tidak ada PASS end-to-end. Target latency khusus Tahap 03 lebih ketat dari target awal p95 ≤200 ms di PRD. Ukur keduanya pada sampel yang sama. Lihat [prosedur](REPRODUCE.md).
+### CI Apple · riwayat pengujian
+
+- [Percobaan awal Intel](https://github.com/AndiAbi4925/Mactos.id/actions/runs/53169481736) meloloskan PhoneLab dalam tahap kompilasi. MacLab gagal karena perbedaan lebar SSLCipherSuite dengan rawValue API. Penyesuaian tipe eksplisit tanpa penggantian cipher.
+- [Build setelah perbaikan](https://github.com/AndiAbi4925/Mactos.id/actions/runs/53169961394) berhasil untuk kedua target unsigned. Uji QR dan integer berhasil, encoder dan jaringan timeout dalam harness sinkron. Beralih ke await, instrumentasi state dan pembatasan frame delay. Percobaan ini tidak dihitung sebagai kelulusan runtime.
+- Dua antrean awal macOS Arm berhenti saat revisi lebih baru dikirim. Tidak ada hasil M-series dari antrean tersebut.
+- [Encoder setelah perbaikan](https://github.com/AndiAbi4925/Mactos.id/actions/runs/53179740192) mengosongkan satu frame di queue serial terpisah. Uji jaringan selanjutnya menunggu listener siap pada port loopback yang ditentukan.
+- [Uji kunci salah](https://github.com/AndiAbi4925/Mactos.id/actions/runs/53180021757) mendeteksi error TLS tetapi menunggu melewati batas enam detik. Setelah penanganan waiting diperbaiki, [job native a837d39](https://github.com/AndiAbi4925/Mactos.id/actions/runs/53180398387/job/164682572720) lulus 6/6 termasuk verifikasi error TLS dan penutupan. Build lain dalam run tersebut disusul revisi baru.
+- [Simulator iOS 26.5](https://github.com/AndiAbi4925/Mactos.id/actions/runs/53179098391) pada 19e9250, iPhone 17 Pro dan iPad Pro 13-inch (M5) virtual. Build simulator PASS pada kedua job. Keduanya FAIL pada batas waktu install 90 detik sebelum launch. Tidak ada bukti crash aplikasi dari timeout ini.
+- [Simulator iOS 18.6 Intel](https://github.com/AndiAbi4925/Mactos.id/actions/runs/53180034271) pada 24b5382. Kedua log menunjukkan timeout install setelah 90 detik. GitHub menandai job iPad gagal dan job iPhone dibatalkan ketika run baru masuk. Batas untuk langkah install berikutnya dinaikkan menjadi 240 detik, tanpa mengubah batas kelulusan uji TLS atau aplikasi.
+
+## EXECUTED · macOS Intel · 4663a7d
+
+[Build kedua target](https://github.com/AndiAbi4925/Mactos.id/actions/runs/53180706989/job/164683769802) PASS pada macOS 26.7.3 x86_64, Xcode 26.6 build 17F113, SDK macOS 26.5 dan iOS 26.5. Konfigurasi Debug, CODE_SIGNING_ALLOWED=NO. Deployment target macOS 14 dan iOS 17 hanya tervalidasi saat kompilasi. Kedua versi minimum tersebut belum diuji runtime.
+
+[Uji native](https://github.com/AndiAbi4925/Mactos.id/actions/runs/53180706989/job/164683770189) pada runner macos-26-intel, macOS 26.7.3, Swift mode 5. Delapan kelompok PASS, [pengulangan](https://github.com/AndiAbi4925/Mactos.id/actions/runs/53181855935/job/164687167182) juga PASS 8/8. Tidak ada akses perangkat milik pengguna.
+
+| Kasus | Bukti yang diperiksa |
+|---|---|
+| 1 · Invite dan integer | Generate dan parse teks QR, tolak dua bentuk tidak sah, big-endian. Tidak memindai kamera. |
+| 2 · Media | VideoToolbox encode dan decode seluruh 30 buffer NV12 sintetis 1920×1080. Luma piksel pertama berganti 48/192 dengan galat absolut <12. Tolak AVCC terpotong dan payload terlalu besar. Enqueue satu frame lalu bersihkan counter. |
+| 3 · Input prematur | Kode diterima sesudah TLS, tap sebelum izin menutup sesi tanpa increment. |
+| 4 · PSK salah | Error TLS -9820, peer ditutup sebelum timeout, tanpa kode atau frame. |
+| 5 · Invite kedaluwarsa | Deadline fixture sudah lewat sebelum hello. Peer ditutup tanpa kode atau frame. Tidak mengukur timer UI 60 detik. |
+| 6 · View-only → kontrol → revoke | Satu frame H.264 sama byte demi byte, tap setelah izin menaikkan counter satu kali. Host mencabut izin dan memutus peer. Tidak ada increment kedua. |
+| 7 · Pembatalan | Host dan model Phone menampilkan kode sama. Stop pada fase perbandingan membersihkan state koneksi. |
+| 8 · Frame macet | Model Phone menerima view-only dan satu frame, izin host tidak mengaktifkan toggle lokal. Tap saat toggle mati tidak mengubah counter. Saat frame berikutnya ditahan, timer menutup sesi, menghapus izin dan mereset penghitung video. |
+
+Kasus 3–8 memakai Network.framework TLS 1.2 PSK pada IPv4 loopback. Kasus 7–8 memakai state machine Phone di macOS. Kasus 6 memakai peer pengujian untuk mengirim tap langsung ke Host. Belum ada bukti aksi pengguna melalui tombol iPhone atau tampilan aktual setelah flush.
+
+### Waktu media sintetis
+
+Empat job independen menjalankan fungsi encode dan decode yang sama. Pengukuran serial meliputi inisialisasi, alokasi buffer, polling, encode, decode dan pemeriksaan validitas. Seluruh job memproses 30/30 frame dengan nol skip yang tercatat, total tiap job 27.911 byte payload. Tidak ada input berpacu dengan jam nyata. Warna polos sangat mudah dikompresi.
+
+| Commit | Waktu serial | Hasil uji media |
+|---|---:|---|
+| [24b5382](https://github.com/AndiAbi4925/Mactos.id/actions/runs/53180021757/job/164681385319) | 2,123 s | PASS media, FAIL timeout kunci salah pada uji terpisah |
+| [a837d39](https://github.com/AndiAbi4925/Mactos.id/actions/runs/53180398387/job/164682572720) | 2,853 s | PASS |
+| [4663a7d](https://github.com/AndiAbi4925/Mactos.id/actions/runs/53180706989/job/164683770189) | 1,888 s | PASS |
+| [4663a7d ulang](https://github.com/AndiAbi4925/Mactos.id/actions/runs/53181855935/job/164687167182) | 2,529 s | PASS |
+
+Keempat waktu melampaui satu detik untuk 30 frame serial. Klaim 30 fps realtime tetap belum terbukti. Profil hardware encoder, screen capture, layar fisik dan transport Wi-Fi belum diukur.
+
+## Peluncuran PhoneLab · 4663a7d
+
+[Run Intel iOS 18.6](https://github.com/AndiAbi4925/Mactos.id/actions/runs/53180863203) PASS pada kedua simulator. Build unsigned untuk iphonesimulator, boot, install, launch dan pemeriksaan keberadaan PID sesudah lima detik berjalan sukses. Selisih timestamp log simctl install hingga simctl launch adalah sekitar 175 detik pada [iPhone 16 Pro](https://github.com/AndiAbi4925/Mactos.id/actions/runs/53180863203/job/164684081064) dan 119 detik pada [iPad Pro 11 inci (M4)](https://github.com/AndiAbi4925/Mactos.id/actions/runs/53180863203/job/164684081362). Keduanya melebihi batas lama. Angka ini mengukur tahap instalasi di CI. Tidak ada pengukuran waktu buka UI, interaksi, keterbacaan, kamera, pairing atau kecepatan stream pada simulator.
+
+[Run Intel iOS 26.5](https://github.com/AndiAbi4925/Mactos.id/actions/runs/53181855935) PASS 4/4 job. Build MacLab dan PhoneLab, uji native, peluncuran [iPhone 17 Pro](https://github.com/AndiAbi4925/Mactos.id/actions/runs/53181855935/job/164687167398) dan [iPad Pro 13 inci (M5)](https://github.com/AndiAbi4925/Mactos.id/actions/runs/53181855935/job/164687167586). PID kedua aplikasi terdeteksi lima detik setelah launch. Durasi tahap instalasi sekitar 126 dan 88 detik. Model virtual tidak mengidentifikasi hardware host penguji.
+
+[Run arm64 iOS 18.6](https://github.com/AndiAbi4925/Mactos.id/actions/runs/53180722964) parsial. [iPhone 16 Pro](https://github.com/AndiAbi4925/Mactos.id/actions/runs/53180722964/job/164683625602) PASS pada image macos-15-arm64. [iPad](https://github.com/AndiAbi4925/Mactos.id/actions/runs/53180722964/job/164683625313) BLOCKED karena job dibatalkan setelah 15 menit dalam antrean tanpa runner atau langkah yang dieksekusi. Tidak ada hasil native MacLab arm64.

@@ -21,7 +21,7 @@ Semua integer unsigned big-endian. Header tetap 10 byte. Versi UInt8 = 1, kind U
 | 5 frame | Mac → iPhone | Maks 2 MiB. Dua UInt32 panjang SPS dan PPS, byte SPS, PPS masing-masing 1–4096, kemudian AVCC. Setiap NAL berawalan panjang UInt32, minimal satu IDR. Dimensi 1920×1080. |
 | 6 heartbeat | Dua arah | 1 byte, tanpa tindakan |
 
-Timer 1 s, timeout inactivity 8 s. Maks 100 header per interval timer lokal, 8 outstanding sends total. Tap host minimal 200 ms antaraksi, client 300 ms. Client mewajibkan layer rendering dan enqueue terakhir <500 ms. Host memeriksa preview lokal <500 ms. Stale pada iPhone ≥1 s menutup sesi. Keterlambatan jaringan bisa membuat frame lama tetap mengantre meski enqueue tampak segar. Tidak ada klik desktop sungguhan.
+Jika Network.framework memberi status waiting karena error TLS, koneksi langsung ditutup. Setelah autentikasi, setiap waiting juga menutup sesi. Timer 1 s, timeout inactivity 8 s. Maks 100 header per interval timer lokal, 8 outstanding sends total. Tap host minimal 200 ms antaraksi, client 300 ms. Client mewajibkan layer rendering dan enqueue terakhir <500 ms. Host memeriksa preview lokal <500 ms. Stale pada iPhone ≥1 s menutup sesi. Keterlambatan jaringan bisa membuat frame lama tetap mengantre meski enqueue tampak segar. Tidak ada klik desktop sungguhan.
 
 ## Draft negosiasi untuk MVP
 

@@ -4,9 +4,10 @@ Eksperimen terisolasi untuk **Agent Companion + Open Remote**. Nama proyek Xcode
 
 | Komponen | Hasil |
 |---|---|
-| [MacLab dan PhoneLab](apple/RemoteLab.xcodeproj) | Source tersedia. Build, consent, TLS dan render Apple belum diuji. |
+| [MacLab dan PhoneLab](apple/RemoteLab.xcodeproj) | Build unsigned lolos. VideoToolbox sintetis, TLS dan izin dummy lolos di loopback macOS Intel. Uji fisik masih diperlukan. |
+| [Simulator iPhone dan iPad](docs/qa/POC-REPORT.md) | PhoneLab terpasang dan diluncurkan pada runtime 18.6 dan 26.5 di Intel. Cek proses selama lima detik. |
 | [Pengukuran Linux](docs/qa/POC-REPORT.md) | 3 × 300 frame sintetis. Tanpa jaringan atau layar nyata. |
-| [Provider](docs/research/AGENT-FEASIBILITY.md) | Codex handshake dan daftar kosong, dua provider lainnya hanya fixture. |
+| [Provider](docs/research/AGENT-FEASIBILITY.md) | Tiga CLI Linux diuji tanpa login. Codex idle terkonfirmasi. Task dan approval aktual belum diuji. |
 | Keputusan | [Semua ADR](docs/ADR/README.md) menunggu ACC. |
 
 ### Jalur uji

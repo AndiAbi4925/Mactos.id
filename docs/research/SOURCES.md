@@ -68,4 +68,9 @@ Alamat /xcode/support/ mengembalikan halaman tidak ditemukan. Gunakan tabel syst
 - Target Xcode tidak mengandung paket pihak ketiga. Framework Apple mengikuti perjanjian SDK. Keputusan lisensi source proyek, codec, entitlement dan distribusi masih terbuka.
 - FFmpeg/libx264 digunakan sebagai executable lab yang sudah tersedia, tidak dikemas. Opsi WebRTC memerlukan audit LICENSE, NOTICE dan dependency transitif terpisah. Source CLI provider tidak dibundel.
 - Keanggotaan Apple Developer Program USD 99/tahun sesuai wilayah. Personal Team terbatas. Tailscale Personal nonkomersial hingga enam pengguna pada snapshot. Biaya langganan, kuota dan inference provider tidak menjadi dependency remote. Tidak ada enrollment atau pembelian.
-- Perilaku app, arsitektur, ambang QA dan keputusan ADR merupakan rancangan. Hanya hasil di laporan yang diberi label EXECUTED merupakan pengamatan lab.
+- Perilaku app, arsitektur, ambang QA dan keputusan ADR merupakan rancangan. Pengamatan aktual dicatat di laporan QA dan tabel bukti CLI.
+
+## Uji lanjutan · 1 Januari 2027 UTC
+
+- [GitHub-hosted runners](https://docs.github.com/en/actions/reference/runners/github-hosted-runners) dan [workflow dalam repo](../../.github/workflows/apple-validation.yml). Tautan ke run dan batas bukti per job ada di [laporan](../qa/POC-REPORT.md).
+- [Manifest, versi dan hash CLI terverifikasi](AGENT-FEASIBILITY.md) beserta hasil pengujian tanpa login. Manifest yang bergulir dapat berubah.

@@ -6,3 +6,7 @@
 - Katalog fase 03 tidak menunjukkan skill khusus yang relevan untuk Swift concurrency, media, profiling Xcode, TLS, threat model atau SDK tiga agent. figma-swiftui berfokus pada design-to-code dan tidak diperlukan.
 
 Provider skill adalah connector yang disebutkan. Identitas maintainer individual, versi, commit dan lisensi skill terpasang tidak diekspos. Tidak ada skill pihak ketiga yang diinstal. Gunakan [sumber primer](docs/research/SOURCES.md) dan perangkat Apple untuk verifikasi.
+
+## Pengujian lanjutan
+
+Pakai CLI dan GitHub Actions runner standar yang disetujui untuk Xcode. [Daftar runner](https://docs.github.com/en/actions/reference/runners/github-hosted-runners) diperiksa pada 2027-01-01 UTC. Aksi checkout GitHub dipin pada 11bd71901bbe5b1630ceea73d27597364c9af683 dengan akses isi baca saja dan persist-credentials dimatikan. Tidak ada skill tambahan. Binary resmi sementara untuk uji CLI diverifikasi melalui manifest, tanpa login, lalu dibersihkan.

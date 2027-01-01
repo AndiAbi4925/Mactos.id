@@ -9,3 +9,13 @@
 | ADR-01–06 | 2027-01-01 | [Usulan](docs/ADR/README.md) menunggu pengukuran dan ACC. | Alternatif dan trade-off per ADR |
 
 Belum ada persetujuan fase berikutnya, enrollment, tindakan agent berbayar, instalasi dependency, merge atau release.
+
+### 2027-01-01 · ACC pengujian lanjutan
+
+Pemilik memberi ACC push pembaruan pengujian ke poc/phase-03, GitHub Actions macOS standar gratis (log publik, tanpa signing atau secret pengguna), serta uji sementara CLI resmi Claude dan Antigravity terverifikasi tanpa login. Tidak ada perubahan persetujuan distribusi, arsitektur, anggaran atau fase. Runner Intel standar dipakai untuk build dan uji native. Runner arm64 standar juga dipakai untuk uji tambahan simulator. Perangkat fisik milik penguji belum terhubung.
+
+| Keputusan uji | Alasan dan batas |
+|---|---|
+| LAB-03 · Perbaikan kompatibilitas SDK dan drain satu frame di queue serial | Build pertama gagal karena tipe cipher, kemudian encoder menunggu input berikutnya. Pertahankan satu frame aktif. Dampak performa perlu diukur. |
+| LAB-04 · Tutup koneksi pada waiting karena TLS atau sesudah autentikasi | Kunci salah menghasilkan error TLS saat status waiting. Menunggu timeout menyisakan status menggantung. Jangan menurunkan cipher atau memakai ulang sesi. |
+| LAB-05 · Model Phone diuji di macOS dengan endpoint loopback khusus LAB_TEST | Memeriksa izin dan pembersihan state tanpa TCC atau data pengguna. Kamera, UI dan jaringan perangkat tetap memerlukan uji tersendiri. |

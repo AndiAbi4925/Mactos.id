@@ -21,7 +21,7 @@ flowchart LR
 
 Capture.swift memilih tepat satu window ID milik PID saat ini, tanpa audio atau kursor. Filter tidak diperluas jika target hilang. Sumber dummy bergerak agar SCStream memberikan frame. Ukuran output 1920×1080, NV12 video-range, interval minimum 1/30 s, queueDepth 3. Jumlah callback aktual dapat berbeda. VTCompressionSession diatur realtime, tanpa reordering, target 12 Mbps, setiap frame keyframe. Decoder sistem menerima SPS/PPS dan NAL AVCC melalui sample buffer dengan DisplayImmediately. Hardware acceleration harus dibuktikan terpisah.
 
-Satu encode dan satu pengiriman frame aktif. Saat sibuk, lewati frame baru. Buffer output decoder yang penuh menyebabkan skip. Penghitung queued menunjukkan enqueue, bukan presentasi akhir. Kernel TCP masih bisa menyimpan backlog. All-intra mempermudah pemulihan tanpa dependensi frame, dengan biaya bitrate. Pekerjaan callback dan UI masih berbagi main queue. Uji Instruments sebelum memindahkannya ke serial queue terpisah. Tidak ada klaim realtime deterministik.
+Satu encode dan satu pengiriman frame aktif. Saat sibuk, lewati frame baru. Buffer output decoder yang penuh menyebabkan skip. Penghitung queued menunjukkan enqueue, bukan presentasi akhir. Kernel TCP masih bisa menyimpan backlog. All-intra mempermudah pemulihan tanpa dependensi frame, dengan biaya bitrate. Callback ScreenCaptureKit, state koneksi, enqueue dan UI berbagi main queue. Encode, pengosongan buffer per frame dan invalidasi encoder berjalan di queue serial tersendiri. Pengosongan ini mengatasi timeout saat hanya ada satu frame aktif dalam uji Intel. Ukur dampak energi dan throughput aktual dengan Instruments. Tidak ada klaim realtime deterministik.
 
 ## Rancangan setelah gate, belum diimplementasikan
 
@@ -52,4 +52,4 @@ Kumpulkan per detik waktu capture, encode, queue, bytes, drop, decoded dan prese
 
 ## Kompatibilitas
 
-Target eksperimental macOS 14 dan iOS 17, Swift language mode 5. Target uji belum menentukan minimum produk. Cek versi Xcode yang mendukung OS host dan versi iOS aktual serta SDK terpasang. MacLab memakai SwiftUI untuk status dan AppKit untuk window dummy. PhoneLab memakai SwiftUI dan UIKit/VisionKit untuk QR. iPad, hardware keyboard, gesture umum, Accessibility input dan hotplug display di luar PoC. Perangkat nyata dan status akun belum dapat diaudit dari Linux. Lihat [ADR](ADR/README.md).
+Target eksperimental macOS 14 dan iOS 17, Swift language mode 5. Target uji belum menentukan minimum produk. Cek versi Xcode yang mendukung OS host dan versi iOS aktual serta SDK terpasang. MacLab memakai SwiftUI untuk status dan AppKit untuk window dummy. PhoneLab memakai SwiftUI dan UIKit/VisionKit untuk QR. UX khusus iPad, hardware keyboard, gesture umum, Accessibility input dan hotplug display di luar PoC. Perangkat nyata dan status akun belum dapat diaudit dari Linux. Lihat [ADR](ADR/README.md).
