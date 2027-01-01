@@ -1,20 +1,25 @@
 name: Apple lab validation
 on:
   workflow_dispatch:
+    inputs:
+      platform:
+        description: Standard macOS image
+        type: choice
+        options: [macos-26, macos-26-intel]
+        default: macos-26
   push:
     branches: [poc/phase-03]
     paths:
       - 'apple/**'
-      - '.github/workflows/apple-validation.yml'
       - 'tools/apple*'
 permissions:
   contents: read
 concurrency:
-  group: apple-lab-${{ github.ref }}
+  group: apple-lab-${{ github.ref }}${{ inputs.platform == 'macos-26-intel' && '-intel' || '' }}
   cancel-in-progress: true
 jobs:
   validate:
-    runs-on: macos-26
+    runs-on: ${{ inputs.platform == 'macos-26-intel' && 'macos-26-intel' || 'macos-26' }}
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
