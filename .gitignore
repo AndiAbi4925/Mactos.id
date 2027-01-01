@@ -1,0 +1,16 @@
+.DS_Store
+*.xcuserstate
+xcuserdata/
+DerivedData/
+.build/
+__pycache__/
+*.pyc
+*.xcarchive
+*.mov
+*.h264
+*.log
+.env*
+*.pem
+*.key
+*.p12
+*.mobileprovision
