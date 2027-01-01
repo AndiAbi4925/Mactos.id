@@ -4,17 +4,17 @@ import json, os, selectors, shutil, subprocess, tempfile, time
 def probe():
     binary = shutil.which("codex")
     if not binary:
-        print("Codex unavailable")
-        return
+        raise SystemExit("BLOCKED Codex unavailable")
     with tempfile.TemporaryDirectory() as home:
         env = dict(HOME=home, CODEX_HOME=home, PATH=os.defpath, TMPDIR=home)
-        print(subprocess.check_output([binary, "--version"], cwd=home, env=env, text=True).strip())
+        print(subprocess.check_output([binary, "--version"], cwd=home, env=env, text=True, stderr=subprocess.DEVNULL, timeout=10).strip())
         with subprocess.Popen([binary, "app-server", "--listen", "stdio://"], cwd=home,
                               env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                               stderr=subprocess.DEVNULL, bufsize=0) as server:
             try:
                 with selectors.DefaultSelector() as sel:
                     sel.register(server.stdout, selectors.EVENT_READ)
+                    started = []
                     def call(method, params, ident=None, expect_error=False):
                         msg = {"method":method, "params":params}
                         if ident is not None:
@@ -28,6 +28,9 @@ def probe():
                             if not line:
                                 raise RuntimeError("app-server terminated")
                             result = json.loads(line)
+                            if result.get("method") == "thread/started":
+                                started.append(result["params"]["thread"]["id"])
+                                continue
                             if result.get("id") == ident:
                                 if expect_error:
                                     if "error" not in result or "result" in result:
@@ -71,6 +74,13 @@ def probe():
                     if detail["id"] != ref or detail["status"]["type"] != "idle":
                         raise RuntimeError("expected idle thread")
                     print("thread/read confirmed idle, no turn requested")
+                    # Detach only the ephemeral fixture created by this process.
+                    reply = call("thread/unsubscribe", {"threadId":ref}, 8)
+                    if reply.get("status") != "unsubscribed":
+                        raise RuntimeError("unexpected unsubscribe status")
+                    if not ref or started != [ref]:
+                        raise RuntimeError("missing, duplicate or unrelated thread/started")
+                    print("thread/started matched fixture once, unsubscribe confirmed")
             finally:
                 server.terminate()
                 try:
