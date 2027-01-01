@@ -42,7 +42,8 @@ private func check(_ value: Bool, _ label: String) throws {
         }
         CVPixelBufferUnlockBaseAddress(image, [])
         encoder.encode(image, at: CMTime(value: Int64(frame), timescale: 30))
-        try await waitFor("VT encode frame \(frame)") { failed || frames.count == frame+1 }
+        try await waitFor("VT encode frame \(frame)") { failed || encoder.skipped != 0 || frames.count == frame+1 }
+        try check(encoder.skipped == 0, "encoder dropped synthetic frame")
         try check(!failed, "VT encode result")
     }
     try check(encoder.received == count && encoder.skipped == 0, "encoder drops")
@@ -96,9 +97,7 @@ private func decode(_ frames: [Data]) throws {
 
     init(wrongKey: Bool = false, lifetime: Double = 60) async throws {
         guard let invite = Invite.make(), let other = Invite.make() else { throw Failure("random key") }
-        let config = invite.parameters()
-        config.requiredInterfaceType = .loopback
-        config.requiredLocalEndpoint = .hostPort(host: "127.0.0.1", port: .any)
+        let config = invite.loopbackParameters(listener: true)
         listener = try NWListener(using: config)
         listener.newConnectionHandler = { [weak self] connection in
             DispatchQueue.main.async { [weak self] in
@@ -118,9 +117,8 @@ private func decode(_ frames: [Data]) throws {
         listener.start(queue: .main)
         try await waitFor("loopback listener") { self.listener.port != nil }
         guard let port = listener.port else { throw Failure("no port") }
-        let client = Invite(name: invite.name, key: wrongKey ? other.key : invite.key).parameters()
-        client.requiredInterfaceType = .loopback
-        let peer = Link(NWConnection(host: "127.0.0.1", port: port, using: client))
+        let client = Invite(name: invite.name, key: wrongKey ? other.key : invite.key).loopbackParameters(listener: false)
+        let peer = Link(NWConnection(host: .ipv4(.loopback), port: port, using: client))
         peer.isHost = false
         peer.diagnostic = { state in
             switch state {

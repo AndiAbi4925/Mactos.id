@@ -23,6 +23,24 @@ struct Invite {
     }
 
     func parameters() -> NWParameters {
+        let config = tlsTransport()
+        config.requiredInterfaceType = .wifi
+        config.acceptLocalOnly = true
+        return config
+    }
+
+    #if LAB_TEST
+    func loopbackParameters(listener: Bool) -> NWParameters {
+        // Configure the test address once. Do not stack Wi-Fi and loopback requirements.
+        let config = tlsTransport()
+        if listener {
+            config.requiredLocalEndpoint = .hostPort(host: .ipv4(.loopback), port: .any)
+        }
+        return config
+    }
+    #endif
+
+    private func tlsTransport() -> NWParameters {
         let tls = NWProtocolTLS.Options()
         let options = tls.securityProtocolOptions
         let secret = key.withUnsafeBytes { DispatchData(bytes: $0) }
@@ -36,10 +54,7 @@ struct Invite {
         sec_protocol_options_set_verify_block(options, { _, _, complete in complete(false) }, .main)
         let tcp = NWProtocolTCP.Options()
         tcp.noDelay = true
-        let config = NWParameters(tls: tls, tcp: tcp)
-        config.requiredInterfaceType = .wifi
-        config.acceptLocalOnly = true
-        return config
+        return NWParameters(tls: tls, tcp: tcp)
     }
 }
 

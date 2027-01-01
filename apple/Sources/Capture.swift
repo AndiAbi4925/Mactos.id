@@ -8,6 +8,7 @@ enum LabError: Error { case capture, codec, network }
 final class Capture: NSObject, SCStreamOutput, SCStreamDelegate {
     private var stream: SCStream?
     private var encoder: VTCompressionSession?
+    private let codecQueue = DispatchQueue(label: "lab.video.encoder")
     private var busy = false
     private var stopped = false
     private(set) var received = 0
@@ -64,7 +65,7 @@ final class Capture: NSObject, SCStreamOutput, SCStreamDelegate {
             stream.stopCapture(completionHandler: nil)
         }
         stream = nil
-        if let encoder { VTCompressionSessionInvalidate(encoder) }
+        if let encoder { codecQueue.async { VTCompressionSessionInvalidate(encoder) } }
         encoder = nil
     }
 
@@ -85,19 +86,28 @@ final class Capture: NSObject, SCStreamOutput, SCStreamDelegate {
         received += 1
         if busy { skipped += 1; return }
         busy = true
-        let rc = VTCompressionSessionEncodeFrame(encoder, imageBuffer: image,
-            presentationTimeStamp: time, duration: CMTime(value: 1, timescale: 30),
-            frameProperties: nil, infoFlagsOut: nil) { [weak self] code, flags, encoded in
-                let packet = encoded.flatMap(Capture.packet)
-                DispatchQueue.main.async {
+        codecQueue.async { [weak self] in
+            let rc = VTCompressionSessionEncodeFrame(encoder, imageBuffer: image,
+                presentationTimeStamp: time, duration: CMTime(value: 1, timescale: 30),
+                frameProperties: nil, infoFlagsOut: nil) { [weak self] code, flags, encoded in
+                    let packet = encoded.flatMap(Capture.packet)
+                    DispatchQueue.main.async {
+                        guard let self, !self.stopped else { return }
+                        self.busy = false
+                        if flags.contains(.frameDropped) { self.skipped += 1; return }
+                        guard code == noErr, let packet else { self.failed(); return }
+                        self.output(packet)
+                    }
+                }
+            // Software encoders can buffer even when MaxFrameDelayCount is zero.
+            // Drain the only outstanding frame before accepting another.
+            if rc != noErr || VTCompressionSessionCompleteFrames(encoder, untilPresentationTimeStamp: .invalid) != noErr {
+                DispatchQueue.main.async { [weak self] in
                     guard let self, !self.stopped else { return }
-                    self.busy = false
-                    if flags.contains(.frameDropped) { self.skipped += 1; return }
-                    guard code == noErr, let packet else { self.failed(); return }
-                    self.output(packet)
+                    self.failed()
                 }
             }
-        if rc != noErr { failed() }
+        }
     }
 
     private static func packet(_ sample: CMSampleBuffer) -> Data? {
