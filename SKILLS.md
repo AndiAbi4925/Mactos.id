@@ -1,0 +1,8 @@
+# Audit skill · 2027-01-01
+
+- cloud-environment:cloud-environment-runtime dari skill://plugin_connector_1p_c5b7d5df5d7081918f2c4be5a633ed5d/cloud-environment-runtime/SKILL.md. Sudah ditinjau di fase pertama. Dipakai untuk workspace dan Git. Risiko perubahan repo ditangani dengan branch terpisah dan ACC push.
+- cloud-environment:iphone-ipad-apps-and-games ditinjau sebelumnya. Preview browser tidak memvalidasi ScreenCaptureKit, TCC, TLS dan Apple hardware. Tidak digunakan.
+- figma:figma-generate-diagram dari skill://plugin_connector_68df038e0ba48191908c8434991bbac2/figma-generate-diagram/SKILL.md. Pedoman Mermaid dari fase 02 dipakai untuk keterbacaan. Tidak membuat file eksternal.
+- Katalog fase 03 tidak menunjukkan skill khusus yang relevan untuk Swift concurrency, media, profiling Xcode, TLS, threat model atau SDK tiga agent. figma-swiftui berfokus pada design-to-code dan tidak diperlukan.
+
+Provider skill adalah connector yang disebutkan. Identitas maintainer individual, versi, commit dan lisensi skill terpasang tidak diekspos. Tidak ada skill pihak ketiga yang diinstal. Gunakan [sumber primer](docs/research/SOURCES.md) dan perangkat Apple untuk verifikasi.
