@@ -30,11 +30,11 @@ struct Invite {
     }
 
     #if LAB_TEST
-    func loopbackParameters(listener: Bool) -> NWParameters {
+    func loopbackParameters(bind port: NWEndpoint.Port? = nil) -> NWParameters {
         // Configure the test address once. Do not stack Wi-Fi and loopback requirements.
         let config = tlsTransport()
-        if listener {
-            config.requiredLocalEndpoint = .hostPort(host: .ipv4(.loopback), port: .any)
+        if let port {
+            config.requiredLocalEndpoint = .hostPort(host: .ipv4(.loopback), port: port)
         }
         return config
     }

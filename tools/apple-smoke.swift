@@ -92,12 +92,16 @@ private func decode(_ frames: [Data]) throws {
     let host = Host()
     var phone: Link?
     var accepted = false
+    var listening = false
     var inbound: [Kind] = []
     var pictures: [Data] = []
 
     init(wrongKey: Bool = false, lifetime: Double = 60) async throws {
         guard let invite = Invite.make(), let other = Invite.make() else { throw Failure("random key") }
-        let config = invite.loopbackParameters(listener: true)
+        guard let port = NWEndpoint.Port(rawValue: UInt16.random(in: 49152...65535)) else {
+            throw Failure("invalid fixture port")
+        }
+        let config = invite.loopbackParameters(bind: port)
         listener = try NWListener(using: config)
         listener.newConnectionHandler = { [weak self] connection in
             DispatchQueue.main.async { [weak self] in
@@ -107,17 +111,17 @@ private func decode(_ frames: [Data]) throws {
                 self.host.acceptFixture(Link(connection), lifetime: lifetime)
             }
         }
-        listener.stateUpdateHandler = { state in
+        listener.stateUpdateHandler = { [weak self] state in
             switch state {
             case .failed(let error): print("fixture listener error", error)
-            case .ready: print("fixture listener ready")
+            case .ready: DispatchQueue.main.async { [weak self] in self?.listening = true }
             default: break
             }
         }
         listener.start(queue: .main)
-        try await waitFor("loopback listener") { self.listener.port != nil }
-        guard let port = listener.port else { throw Failure("no port") }
-        let client = Invite(name: invite.name, key: wrongKey ? other.key : invite.key).loopbackParameters(listener: false)
+        try await waitFor("loopback listener") { self.listening }
+        guard listener.port == port else { throw Failure("listener port mismatch") }
+        let client = Invite(name: invite.name, key: wrongKey ? other.key : invite.key).loopbackParameters()
         let peer = Link(NWConnection(host: .ipv4(.loopback), port: port, using: client))
         peer.isHost = false
         peer.diagnostic = { state in
