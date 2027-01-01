@@ -140,7 +140,7 @@ final class Phone: ObservableObject {
                 }
             }.padding().sheet(isPresented: $phone.scanning) {
                 Scan { phone.open($0) }.ignoresSafeArea()
-            }.onChange(of: phase) { state in
+            }.onChange(of: phase) { _, state in
                 if state != .active && phone.active { phone.stop("Inactive") }
             }
         }

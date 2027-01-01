@@ -10,6 +10,19 @@
 <key>NSLocalNetworkUsageDescription</key><string>Connect one authorized test phone to the Mac on local Wi-Fi.</string>
 <key>NSBonjourServices</key><array><string>_mactoslab._tcp</string></array>
 <key>NSCameraUsageDescription</key><string>Scan the one-time QR invite shown by your Mac.</string>
+<key>UISupportedInterfaceOrientations</key>
+<array>
+<string>UIInterfaceOrientationPortrait</string>
+<string>UIInterfaceOrientationLandscapeLeft</string>
+<string>UIInterfaceOrientationLandscapeRight</string>
+</array>
+<key>UISupportedInterfaceOrientations~ipad</key>
+<array>
+<string>UIInterfaceOrientationPortrait</string>
+<string>UIInterfaceOrientationPortraitUpsideDown</string>
+<string>UIInterfaceOrientationLandscapeLeft</string>
+<string>UIInterfaceOrientationLandscapeRight</string>
+</array>
 <key>UILaunchScreen</key><dict/>
 <key>UIApplicationSceneManifest</key><dict><key>UIApplicationSupportsMultipleScenes</key><false/></dict>
 </dict></plist>

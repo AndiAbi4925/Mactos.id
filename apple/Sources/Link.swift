@@ -31,7 +31,7 @@ struct Invite {
         sec_protocol_options_set_min_tls_protocol_version(options, .TLSv12)
         sec_protocol_options_set_max_tls_protocol_version(options, .TLSv12)
         sec_protocol_options_append_tls_ciphersuite(options,
-            tls_ciphersuite_t(rawValue: TLS_PSK_WITH_AES_128_GCM_SHA256)!)
+            tls_ciphersuite_t(rawValue: UInt16(TLS_PSK_WITH_AES_128_GCM_SHA256))!)
         // Reject certificate authentication. Only the out-of-band ephemeral PSK is accepted.
         sec_protocol_options_set_verify_block(options, { _, _, complete in complete(false) }, .main)
         let tcp = NWProtocolTCP.Options()
