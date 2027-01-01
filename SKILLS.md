@@ -16,3 +16,5 @@ Pakai CLI dan GitHub Actions runner standar yang disetujui untuk Xcode. [Daftar 
 Meninjau ulang cloud-environment:cloud-environment-runtime dan referensi networking.md dari package yang sama untuk membedakan computer Cloud dari perangkat penguji serta memeriksa dokumentasi primer. Versi dan lisensi skill tidak ditampilkan. Tidak ada skill tambahan atau instalasi permanen. CLI sementara memakai verifikasi yang dicatat di [hasil agent](docs/research/AGENT-FEASIBILITY.md).
 
 Pemeriksaan bukti operator dan opsi file mandiri memakai runtime Cloud yang sama, Git dan pustaka standar Python. Tidak ada skill atau instalasi tambahan.
+
+Diagnostik Xcode CLI dan pengujian ulang memakai pustaka standar Python dan lingkungan Cloud yang sama. Tidak ada skill tambahan.

@@ -22,3 +22,7 @@ Branch test/phase-03-device-checks. 93b0f25 memeriksa event Codex, 173bed3 menam
 ### Pembaruan operator · 2027-01-01 UTC
 
 Bukti Terminal dari Mac pemilik menunjukkan 8/8 uji native sintetis lulus. Preflight lewat ZIP terblokir lokasi folder. Pemeriksa mandiri 0d686e9 menerima --project untuk checkout 2c157df dan lulus 11/11 kasus sintetis. Dua build aplikasi lokal, perangkat iOS dan LAN masih menunggu bukti. Kode Swift tetap sama. Branch lokal test/phase-03-device-checks belum dipush.
+
+### Peluncuran lokal · 2027-01-01 UTC
+
+MacLab berjalan di My Mac pada M4 arm64, status awal Stopped. Uji capture dan iPhone tetap terbuka. Preflight CLI terhenti di xcodebuild -version, lalu pada percobaan lain karena direktori kerja salah. Periksa [bukti kedua](docs/qa/POC-REPORT.md). Tidak ada push atau perubahan aplikasi.

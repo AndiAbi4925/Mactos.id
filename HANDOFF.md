@@ -2,6 +2,10 @@
 
 Baca AGENTS.md, PROJECT_STATE.md, DECISIONS.md, SKILLS.md dan [laporan](docs/qa/POC-REPORT.md). Dokumen lengkap 01–02 berada di chat, tidak diimpor ke repo publik. Audit git status -sb, git branch -avv dan git log -4. Gunakan branch uji terpisah dari poc/phase-03 dan pertahankan perubahan lokal.
 
+## Bukti terbaru dari Mac pemilik
+
+MacLab sudah berjalan pada My Mac. Langkah berikut adalah Capture my dummy window, periksa hanya jendela dummy tampil dan metrik bertambah, lalu Stop Sharing / Revoke. Ulang tiga kali sebelum LAN. Pemeriksa CLI berhenti sebelum deteksi iPhone. Jalankan dari root checkout dengan Xcode penuh. Lihat [diagnostik](docs/qa/PHYSICAL.md). Uji python3 tools/test_device_lab.py lulus 14 kasus sintetis.
+
 ## Hasil dari Mac pemilik
 
 Delapan uji native sintetis lulus pada Mac. Lihat [laporan](docs/qa/POC-REPORT.md). File mac-preflight.sh tidak ada di checkout 2c157df. Dari root Mactos.id gunakan `xcrun python3 -I "$HOME/Downloads/device_lab.py" --project . --iphone --build` setelah menyimpan file mandiri 0d686e9. Ikuti [panduan](docs/qa/PHYSICAL.md). Catat hanya ringkasan build dan deteksi iPhone. Jangan mengasumsikan build sukses dari perintah open. Prioritaskan preview dummy lokal sebelum LAN.

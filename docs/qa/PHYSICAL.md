@@ -12,6 +12,16 @@ xcrun python3 -I "$HOME/Downloads/device_lab.py" --project . --iphone --build
 
 Untuk lokasi lain, seret file dari Finder ke Terminal sesudah mengetik `xcrun python3 -I `, lalu tambahkan ` --project . --iphone --build`. Tidak perlu mengganti branch, mengubah signing, mengekstrak ZIP atau menghapus perubahan lokal. Jika iPhone belum terdeteksi, build unsigned dan smoke tetap dicoba. Status akhir tetap BLOCKED selama verifikasi iPhone tertunda. Langkah pemeriksaan awal dengan ZIP di bawah adalah jalur alternatif.
 
+## Jika GUI berjalan tetapi Xcode CLI keluar dengan kode 1
+
+Kembali ke root Mactos.id. Bila perintah terakhir yang mengubah direktori adalah cd dari root proyek ke home, cd - akan kembali ke root tersebut. Pastikan apple/RemoteLab.xcodeproj tersedia. Jalankan xcodebuild -version secara lokal. Jika Xcode penuh terpasang di lokasi standar, pemeriksa lama dapat memakai override khusus satu proses
+
+```sh
+DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer xcrun python3 -I "$HOME/Downloads/device_lab.py" --project . --iphone --build
+```
+
+Gunakan lokasi aktual bila berbeda. Pemeriksa baru juga didistribusikan dengan nama device_check.py. Ia melaporkan kategori kesalahan yang disaring dan dapat mencoba lokasi standar bila Command Line Tools terpilih. Tidak perlu sudo atau mengubah pengaturan global. Jangan kirim output mentah yang mencantumkan lokasi pengguna.
+
 ## 1. Periksa versi dan koneksi
 
 Ekstrak ZIP, buka Terminal di direktori yang memuat apple/ dan tools/. Gunakan Xcode penuh yang sudah terpasang. Hubungkan iPhone uji lewat USB, buka kuncinya dan periksa Device Hub Xcode. Hanya pemilik yang boleh menyetujui trust dan izin development pada perangkat sendiri.

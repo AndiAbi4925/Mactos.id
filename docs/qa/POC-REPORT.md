@@ -125,3 +125,10 @@ Ringkasan dari keluaran Terminal yang diberikan pemilik. Hanya agregat yang dica
 - Peringatan API AVFoundation pada macOS 27 terlihat untuk status renderer. Catat migrasi dan uji kembali deteksi renderer gagal serta penolakan tap sebelum mengganti API. Tidak ada perubahan Swift pada checkpoint ini.
 - BLOCKED pada percobaan preflight. Folder hasil ekstraksi tidak ditemukan. Checkout 2c157df tidak memuat tools/mac-preflight.sh. Perintah open saja belum membuktikan keberhasilan build aplikasi. Lihat [cara menjalankan dari checkout lama](PHYSICAL.md).
 - NOT TESTED dalam bukti ini untuk deteksi iPhone, build kedua target, signing, kamera, capture, QR, Wi-Fi, revoke fisik dan latency. Uji sintetis alat operator kini PASS 11/11 di Linux, termasuk validasi folder dan kelanjutan build jika iPhone tidak tersedia.
+
+## Bukti operator kedua · 2027-01-01 UTC
+
+- PASS untuk peluncuran MacLab lewat Xcode My Mac. Status Stopped dengan tombol Capture my dummy window sesuai keadaan awal. Terminal mengonfirmasi Apple M4 arm64 dan macOS 27.3.1. Tidak ada bukti capture aktif atau frame pada cuplikan ini.
+- BLOCKED untuk preflight CLI sebelum deteksi iPhone. xcodebuild -version keluar dengan kode 1. Penyebab belum terkonfirmasi karena pemeriksa lama menyembunyikan stderr. Percobaan kedua dari home gagal pada pengecekan root proyek. Kegagalan ini terpisah dari hasil peluncuran GUI.
+- PASS 14/14 kasus sintetis di Linux untuk pemeriksa baru termasuk klasifikasi error tersensor, pilihan DEVELOPER_DIR eksplisit dan fallback sementara bila hanya Command Line Tools yang terpilih. Eksekusi revisi baru pada Mac belum terverifikasi.
+- NOT TESTED berdasarkan bukti yang diterima untuk preview dummy, uji Stop, build unsigned kedua target via Terminal, PhoneLab fisik, capture lintas LAN dan p95. Jangan menyimpulkan penyebab dari satu baris log sistem tanpa hasil capture.
