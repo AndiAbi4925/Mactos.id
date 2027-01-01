@@ -92,6 +92,7 @@ private func decode(_ frames: [Data]) throws {
     let host = Host()
     var phone: Link?
     var accepted = false
+    var sawTLSRefusal = false
     var listening = false
     var inbound: [Kind] = []
     var pictures: [Data] = []
@@ -124,9 +125,11 @@ private func decode(_ frames: [Data]) throws {
         let client = Invite(name: invite.name, key: wrongKey ? other.key : invite.key).loopbackParameters()
         let peer = Link(NWConnection(host: .ipv4(.loopback), port: port, using: client))
         peer.isHost = false
-        peer.diagnostic = { state in
+        peer.diagnostic = { [weak self] state in
             switch state {
-            case .failed(let error), .waiting(let error): print("fixture client error", error)
+            case .failed(let error), .waiting(let error):
+                if case .tls = error { self?.sawTLSRefusal = true }
+                print("fixture client error", error)
             case .ready: print("fixture client ready")
             default: break
             }
@@ -188,7 +191,7 @@ struct AppleSmoke {
             let pair = try await Loopback(wrongKey: true)
             defer { pair.close() }
             try await waitFor("TLS refusal") { pair.phone?.closed == true }
-            try check(pair.accepted && pair.host.code.isEmpty && !pair.host.streaming && pair.inbound.isEmpty, "PSK")
+            try check(pair.accepted && pair.sawTLSRefusal && pair.host.code.isEmpty && !pair.host.streaming && pair.inbound.isEmpty, "PSK")
         }
         await test("expired invite cannot authorize") {
             let pair = try await Loopback(lifetime: -1)

@@ -117,6 +117,10 @@ final class Link {
                 self.lastReceive = ProcessInfo.processInfo.systemUptime
                 self.ready()
                 self.header()
+            case .waiting(let error):
+                // A TLS refusal is terminal, even when Network suggests retrying.
+                if case .tls = error { self.close() }
+                else if self.authenticated { self.close() }
             case .failed, .cancelled: self.close()
             default: break
             }
