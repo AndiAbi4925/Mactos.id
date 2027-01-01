@@ -12,7 +12,7 @@ Eksperimen terisolasi untuk **Agent Companion + Open Remote**. Nama proyek Xcode
 
 ### Revisi capture lokal
 
-Preflight perangkat berhasil pada revisi sebelumnya, tetapi preview gagal saat startup. Revisi 415add1 masih perlu build dan [uji ulang pada Mac](docs/qa/PHYSICAL.md). Hasil CI di atas berasal dari versi sebelum patch.
+MacLab berhasil memulai preview pada Mac penguji setelah patch capture. Uji native lulus 8/8. Selanjutnya [periksa preview dan Stop tiga kali](docs/qa/PHYSICAL.md) sebelum pairing. Hasil CI di atas berasal dari versi sebelum patch.
 
 ### Jalur uji
 

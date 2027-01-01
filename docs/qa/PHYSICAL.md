@@ -39,6 +39,10 @@ Perintah ini memeriksa CPU M4, arsitektur arm64, versi OS, Xcode dan SDK. Pemeri
 
 ## 2. Jalankan pengujian dengan pengawasan pemilik
 
+Jika status Local preview • dummy window sudah terlihat, geser jendela biru melalui bilah judul agar jendela Remote Lab • Mac tidak tertutup. Biarkan keduanya terbuka. Bandingkan gerakan jam dan progress sumber dengan gambar di dalam preview. Penghitung utama 0 wajar sebelum input diizinkan. Verifikasi queued bertambah. Tekan Stop Sharing / Revoke, periksa status Stopped, jendela dummy tertutup, preview kosong dan indikator capture untuk MacLab berakhir. Uji tiga siklus lengkap sebelum LAN.
+
+Saat memilih scheme PhoneLab, pilih iPhone fisik di menu tujuan Xcode. Jika perlu, atur Team yang sudah diizinkan di target PhoneLab → Signing & Capabilities. Simpan konfigurasi signing dan bundle ID pribadi hanya pada salinan lokal. Pastikan MacLab dan PhoneLab berjalan bersamaan sebelum membuat undangan. Bila berganti scheme menghentikan MacLab, buka kembali MacLab dari hasil build lokal setelah PhoneLab terpasang.
+
 ```sh
 open apple/RemoteLab.xcodeproj
 ```

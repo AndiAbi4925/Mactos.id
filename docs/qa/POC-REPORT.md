@@ -147,3 +147,17 @@ Hasil berikut menggantikan status preflight sebelumnya. Sumber adalah keluaran y
 | Pengujian lanjutan | BLOCKED sampai preview tunggal dan Stop lolos. Signing iPhone, kamera, pairing, LAN, input dan p95 belum diuji. |
 
 Patch lokal 415add1 mempersempit pencarian jendela, menunggu registrasi jendela, menyaring error per tahap dan mensyaratkan frame baru sebelum membuka undangan. Pemeriksaan struktur proyek, 14 uji alat QA, 7 uji fixture agent dan sintaks shell lulus di Linux. Penerapan dan pembatalan patch diuji pada salinan 2c157df. Build Swift, assertion tambahan dalam smoke test dan preview pascapatch belum diuji pada macOS. Jangan membawa hasil build sebelum patch ke versi baru.
+
+## Bukti operator keempat · 2027-01-01 UTC
+
+Bukti baru menunjukkan MacLab berjalan sesudah perubahan capture. Tampilan konsisten dengan patch 415add1. SHA lokal persis tidak terlihat. Hasil di bawah menggantikan status startup sebelumnya. Tidak ada rekaman atau log mentah yang disimpan.
+
+| Pemeriksaan | Status dan batas bukti |
+|---|---|
+| Startup capture lokal | PASS awal. Status Local preview • dummy window, indikator sistem dan tombol Stop Sharing / Revoke terlihat. Pada kode 415add1, transisi ke status ini mengharuskan minimal satu frame masuk antrean kurang dari 0,5 detik sebelumnya. Penyebab tunggal kegagalan lama belum terisolasi. |
+| Uji native pada Mac penguji | PASS 8/8. VideoToolbox sintetis 30 frame, 14.383 byte, 0,787833 detik serial. Error -9820 berada dalam uji PSK salah yang lulus. Warning deprecation AVFoundation tetap ada. Hasil ini tidak mengukur fps LAN. |
+| Isi dan kelancaran preview | Belum terkonfirmasi. Jendela sumber menutupi sebagian besar preview. Perlu mengamati jam, progress dan queued tanpa window lain ikut terekam. |
+| Stop dan pengulangan | NOT TESTED pada bukti ini. Lakukan tiga siklus lengkap. Konfirmasi status Stopped, jendela dummy tertutup, gambar bersih dan indikator capture MacLab berakhir. |
+| PhoneLab fisik | NOT TESTED untuk signing, peluncuran di perangkat, kamera, pairing, stream LAN, revoke dan p95. Penemuan iPhone dan build unsigned sebelumnya tidak membuktikan instalasi. |
+
+Langkah berikut ada di [panduan fisik](PHYSICAL.md). Tidak perlu mengulang penerapan patch pada checkout yang sudah menjalankannya.

@@ -4,6 +4,12 @@ Baca AGENTS.md, PROJECT_STATE.md, DECISIONS.md, SKILLS.md dan [laporan](docs/qa/
 
 ## Prioritas sekarang · test/phase-03-capture
 
+MacLab mencapai Local preview dan uji native 8/8 lulus di Mac operator. Jangan menerapkan ulang patch. Pindahkan jendela sumber agar preview terlihat. Verifikasi jam dan progress berubah, queued bertambah, lalu Stop Sharing / Revoke sampai bersih. Setelah tiga siklus sukses, jalankan PhoneLab pada iPhone fisik melalui signing development lokal yang diizinkan. Gunakan [panduan fisik](docs/qa/PHYSICAL.md) untuk uji pembatalan, view-only dan revoke di Wi-Fi privat. Hentikan jika ada akses sebelum izin. Minta hanya hasil teks tanpa QR atau kode.
+
+Pemeriksaan lokal terakhir meliputi git status -sb, git diff --exit-code 415add1 HEAD -- apple tools/apple-smoke.swift, python3 tools/check_lab.py dan git diff --check. Bukti runtime berasal dari operator. Gate Tahap 03 tetap terbuka.
+
+## Riwayat sebelum uji ulang
+
 Preflight operator sudah PASS dengan DEVELOPER_DIR pada Terminal, termasuk deteksi iPhone dan dua build unsigned. Preview sebelum patch FAIL. Pada branch lokal ini 415add1 sudah termasuk. Untuk checkout lama ikuti [langkah patch dan uji ulang](docs/qa/PHYSICAL.md). Hentikan jika patch berbenturan. Jalankan bash tools/apple-smoke.sh lalu MacLab di Xcode. Laporkan hanya tahap dan kode error atau tiga hasil preview dan Stop. Jangan membuka undangan saat preview belum lolos.
 
 Di Linux sudah dijalankan python3 tools/check_lab.py, python3 tools/test_device_lab.py, python3 tools/test_fixtures.py, bash -n tools/apple-smoke.sh dan git diff --check. git apply --check, git apply, git apply --reverse dan cmp memverifikasi isi patch serta pemulihan pada salinan 2c157df. Belum ada build baru Xcode. Tetap Tahap 03.

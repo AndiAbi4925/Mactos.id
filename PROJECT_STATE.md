@@ -30,3 +30,7 @@ MacLab berjalan di My Mac pada M4 arm64, status awal Stopped. Uji capture dan iP
 ### Hasil perangkat terbaru · 2027-01-01 UTC
 
 Branch lokal test/phase-03-capture dari 3554d93. Xcode 27.3, SDK 27.3, iPhone fisik, build unsigned dua target serta 8/8 uji sintetis terkonfirmasi sebelum patch. Preview gagal saat startup dengan pesan generik. 415add1 memisahkan diagnosis dan membatasi penemuan jendela pada macOS 14.4+. Perlu uji ulang di Mac sebelum LAN. Tidak ada push atau perubahan fase.
+
+### Startup capture berhasil · 2027-01-01 UTC
+
+Cabang lokal test/phase-03-capture, kode 415add1. Bukti operator menunjukkan preview mulai menerima frame dan 8/8 smoke lulus. Perlu mengonfirmasi tampilan utuh serta tiga siklus Stop sebelum pairing. Pengujian iPhone fisik, performa LAN, integrasi agent dan keputusan stack masih terbuka. Hanya pembaruan dokumen, tanpa push.
