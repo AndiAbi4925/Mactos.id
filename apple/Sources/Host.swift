@@ -50,30 +50,44 @@ final class Host: NSObject, ObservableObject, NSWindowDelegate {
         guard !busy else { return }
         busy = true
         status = "Starting • allow Screen Recording if prompted"
+        let controls = NSApp.keyWindow
         let w = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 960, height: 540),
                          styleMask: [.titled, .closable], backing: .buffered, defer: false)
         w.isReleasedWhenClosed = false
         w.title = "Dummy • local capture"
         w.contentView = NSHostingView(rootView: Fixture(counter: counter))
         w.delegate = self
-        w.orderFront(nil)
         window = w
+        if let bounds = (controls?.screen ?? NSScreen.main)?.visibleFrame {
+            w.setFrameTopLeftPoint(NSPoint(x: bounds.minX + 12, y: bounds.maxY - 12))
+        } else {
+            w.center()
+        }
+        w.orderFront(nil)
+        w.displayIfNeeded()
+        controls?.orderFront(nil)
+        guard let id = CGWindowID(exactly: w.windowNumber), id != 0 else {
+            stop("Dummy window unavailable • retry local preview")
+            return
+        }
         let cap = Capture()
         capture = cap
-        cap.failed = { [weak self, weak cap] in
+        cap.failed = { [weak self, weak cap] reason in
             guard let self, let cap, self.capture === cap else { return }
-            self.stop("Capture or codec failed")
+            self.stop(reason)
         }
-        cap.output = { [weak self] data in self?.frame(data) }
+        cap.output = { [weak self, weak cap] data in
+            guard let self, let cap, self.capture === cap else { return }
+            self.frame(data)
+        }
         do {
-            try await cap.start(windowID: CGWindowID(w.windowNumber))
+            try await cap.start(windowID: id)
             guard capture === cap else { return }
-            status = "Local preview • dummy window"
-            available = true
+            status = "Waiting for first dummy frame"
             firstFrameDeadline = now+5
             startTimer()
         } catch {
-            if capture === cap { stop("Check Screen Recording permission and codec") }
+            if capture === cap { stop(cap.stage.summary(error)) }
         }
     }
 
@@ -89,6 +103,10 @@ final class Host: NSObject, ObservableObject, NSWindowDelegate {
             stop("Stale preview • stopped")
             return
         }
+        if !available && video.frames > 0 && now-video.last < 0.5 {
+            available = true
+            status = "Local preview • dummy window"
+        }
         metrics = "Capture \(capture.received) • encoder skips \(capture.skipped) • queued \(video.frames) • network skips \(skipped)"
     }
 
@@ -101,7 +119,7 @@ final class Host: NSObject, ObservableObject, NSWindowDelegate {
     }
 
     func invite() {
-        guard available, video.frames > 0, listener == nil, link == nil, let invite = Invite.make() else { return }
+        guard available, video.frames > 0, now-video.last < 0.5, listener == nil, link == nil, let invite = Invite.make() else { return }
         do {
             let l = try NWListener(using: invite.parameters(), on: .any)
             listener = l
@@ -202,6 +220,7 @@ final class Host: NSObject, ObservableObject, NSWindowDelegate {
         video.clear()
         sending = false
         skipped = 0
+        metrics = ""
         status = reason
     }
 }

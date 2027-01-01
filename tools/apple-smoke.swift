@@ -2,6 +2,7 @@
 import Foundation
 import Network
 import VideoToolbox
+import ScreenCaptureKit
 import AVFoundation
 
 private struct Failure: Error, CustomStringConvertible {
@@ -27,7 +28,7 @@ private func check(_ value: Bool, _ label: String) throws {
     var frames: [Data] = []
     var failed = false
     encoder.output = { frames.append($0) }
-    encoder.failed = { failed = true }
+    encoder.failed = { _ in failed = true }
     try encoder.prepareEncoder()
     for frame in 0..<count {
         var result: CVPixelBuffer?
@@ -177,6 +178,17 @@ struct AppleSmoke {
             try check(bytes == Data([1,2,3,4]) && bytes.number(0) == 0x01020304, "network byte order")
         }
         await test("VideoToolbox encode + decode, luma, AVCC and enqueue") {
+            let refusal = SCStreamError.Code.userDeclined.rawValue
+            let denied = NSError(domain: SCStreamError.errorDomain, code: refusal,
+                                 userInfo: [NSLocalizedDescriptionKey: "PRIVATE"])
+            let other = NSError(domain: "PRIVATE", code: refusal)
+            let message = CaptureStage.lookup.summary(denied)
+            try check(message.contains("Screen Recording denied") && !message.contains("PRIVATE"), "capture denial")
+            let generic = CaptureStage.start.summary(other)
+            try check(generic.contains("Stream start") && !generic.contains("PRIVATE") &&
+                      !generic.contains("denied"), "capture error domain")
+            try check(CaptureStage.lookup.summary(LabError.windowMissing).contains("Dummy window") &&
+                      CaptureStage.encoder.summary(LabError.codec).contains("H.264"), "capture stages")
             let start = ProcessInfo.processInfo.systemUptime
             frames = try await encode(30)
             try decode(frames)

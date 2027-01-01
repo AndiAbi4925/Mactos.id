@@ -3,7 +3,33 @@ import AppKit
 import ScreenCaptureKit
 import VideoToolbox
 
-enum LabError: Error { case capture, codec, network }
+enum LabError: Error {
+    case windowMissing
+    case codec
+}
+
+enum CaptureStage: String {
+    case lookup = "Window lookup"
+    case encoder = "H.264 setup"
+    case output = "Screen output"
+    case start = "Stream start"
+    case running = "Stream stopped"
+
+    // Avoid exposing OS messages, window titles, paths or userInfo to a report.
+    func summary(_ error: Error) -> String {
+        if let lab = error as? LabError {
+            switch lab {
+            case .windowMissing: return "Dummy window unavailable • keep it visible and retry"
+            case .codec: return "H.264 setup failed • retry local preview"
+            }
+        }
+        let os = error as NSError
+        if os.domain == SCStreamError.errorDomain && os.code == SCStreamError.Code.userDeclined.rawValue {
+            return "Screen Recording denied • check MacLab in Privacy & Security, then relaunch"
+        }
+        return "\(rawValue) failed • code \(os.code)"
+    }
+}
 
 final class Capture: NSObject, SCStreamOutput, SCStreamDelegate {
     private var stream: SCStream?
@@ -14,13 +40,33 @@ final class Capture: NSObject, SCStreamOutput, SCStreamDelegate {
     private(set) var received = 0
     private(set) var skipped = 0
     var output: (Data) -> Void = { _ in }
-    var failed: () -> Void = {}
+    var failed: (String) -> Void = { _ in }
+    private(set) var stage: CaptureStage = .lookup
+
+    @MainActor private func dummyWindow(_ id: CGWindowID) async throws -> SCWindow {
+        let pid = ProcessInfo.processInfo.processIdentifier
+        // A newly ordered NSWindow can precede its ScreenCaptureKit entry.
+        for attempt in 0..<6 {
+            if attempt > 0 { try await Task.sleep(nanoseconds: 100_000_000) }
+            guard !stopped else { throw CancellationError() }
+            let content: SCShareableContent
+            if #available(macOS 14.4, *) {
+                content = try await SCShareableContent.currentProcess
+            } else {
+                content = try await SCShareableContent.excludingDesktopWindows(true, onScreenWindowsOnly: true)
+            }
+            guard !stopped else { throw CancellationError() }
+            guard let window = content.windows.first(where: { $0.windowID == id }) else { continue }
+            guard window.owningApplication?.processID == pid else { throw LabError.windowMissing }
+            if window.isOnScreen { return window }
+        }
+        throw LabError.windowMissing
+    }
 
     @MainActor func start(windowID: CGWindowID) async throws {
-        let content = try await SCShareableContent.excludingDesktopWindows(true, onScreenWindowsOnly: true)
-        guard !stopped, let target = content.windows.first(where: {
-            $0.windowID == windowID && $0.owningApplication?.processID == ProcessInfo.processInfo.processIdentifier
-        }) else { throw LabError.capture }
+        let target = try await dummyWindow(windowID)
+        guard !stopped else { throw CancellationError() }
+        stage = .encoder
         try prepareEncoder()
         let cfg = SCStreamConfiguration()
         cfg.width = 1920
@@ -33,7 +79,9 @@ final class Capture: NSObject, SCStreamOutput, SCStreamDelegate {
         let sc = SCStream(filter: SCContentFilter(desktopIndependentWindow: target),
                           configuration: cfg, delegate: self)
         stream = sc
+        stage = .output
         try sc.addStreamOutput(self, type: .screen, sampleHandlerQueue: .main)
+        stage = .start
         try await sc.startCapture()
         if stopped { try? await sc.stopCapture() }
     }
@@ -70,7 +118,8 @@ final class Capture: NSObject, SCStreamOutput, SCStreamDelegate {
     }
 
     func stream(_ stream: SCStream, didStopWithError error: Error) {
-        DispatchQueue.main.async { [weak self] in self?.failed() }
+        let summary = CaptureStage.running.summary(error)
+        DispatchQueue.main.async { [weak self] in self?.failed(summary) }
     }
 
     func stream(_ stream: SCStream, didOutputSampleBuffer sample: CMSampleBuffer, of type: SCStreamOutputType) {
@@ -95,7 +144,7 @@ final class Capture: NSObject, SCStreamOutput, SCStreamDelegate {
                         guard let self, !self.stopped else { return }
                         self.busy = false
                         if flags.contains(.frameDropped) { self.skipped += 1; return }
-                        guard code == noErr, let packet else { self.failed(); return }
+                        guard code == noErr, let packet else { self.failed("H.264 output failed"); return }
                         self.output(packet)
                     }
                 }
@@ -104,7 +153,7 @@ final class Capture: NSObject, SCStreamOutput, SCStreamDelegate {
             if rc != noErr || VTCompressionSessionCompleteFrames(encoder, untilPresentationTimeStamp: .invalid) != noErr {
                 DispatchQueue.main.async { [weak self] in
                     guard let self, !self.stopped else { return }
-                    self.failed()
+                    self.failed("H.264 encode failed")
                 }
             }
         }
