@@ -24,7 +24,7 @@ def smoke(family, app):
     print("Selected", device["name"], runtime, flush=True)
     try:
         sim("bootstatus", uid, "-b", timeout=420)
-        sim("install", uid, str(app))
+        sim("install", uid, str(app), timeout=240)
         pid = int(sim("launch", uid, "org.example.RemoteLab.PhoneLab").rsplit(":",1)[1].strip())
         if pid < 2:
             raise RuntimeError("No valid process ID")
