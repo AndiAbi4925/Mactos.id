@@ -1,0 +1,102 @@
+"""No install, login, prompt, tool invocation or inference. Only verified test CLIs."""
+import argparse
+import json
+import os
+from pathlib import Path
+import selectors
+import subprocess
+import tempfile
+
+
+def check(binary, provider):
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        cwd = root / "fixture"
+        cwd.mkdir()
+        options = dict(
+            cwd=cwd, stderr=subprocess.DEVNULL, stdout=subprocess.PIPE,
+            env=dict(PATH=os.defpath, HOME=tmp, TMPDIR=tmp, DISABLE_AUTOUPDATER="1",
+                     CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC="1", DISABLE_TELEMETRY="1",
+                     CLAUDE_CONFIG_DIR=str(root/"claude"), DO_NOT_TRACK="1", NO_COLOR="1",
+                     XDG_CONFIG_HOME=str(root/"config"), XDG_DATA_HOME=str(root/"data"),
+                     XDG_CACHE_HOME=str(root/"cache"), TERM="dumb"))
+
+        def run(*args, expected=0):
+            result = subprocess.run([binary, *args], stdin=subprocess.DEVNULL,
+                                    timeout=15, **options)
+            if result.returncode != expected:
+                raise RuntimeError("Unexpected exit code: "+str(result.returncode))
+            return result.stdout.decode().strip()
+
+        version = run("--version")
+        if provider == "claude":
+            if version != "2.1.358 (Claude Code)":
+                raise RuntimeError("Review new Claude CLI version before probing")
+            status = json.loads(run("auth","status","--json",expected=1))
+            if status.get("loggedIn") is not False or status.get("authMethod") != "none":
+                raise RuntimeError("Unexpected authentication state")
+            print("PASS Claude Code 2.1.358 reports no login")
+            if json.loads(run("agents","--json","--cwd",str(cwd))) != []:
+                raise RuntimeError("Expected no agents in isolated workspace")
+            print("PASS Claude agents empty scoped list")
+            return
+
+        if version != "1.6.7":
+            raise RuntimeError("Review new Antigravity CLI version before probing")
+        if run("conversations","list","--limit","1") != "No saved conversations found.":
+            raise RuntimeError("Unexpected conversation list")
+        print("PASS agy 1.6.7 empty saved conversation list")
+        with subprocess.Popen([binary,"acp","--disable-telemetry"],
+                              stdin=subprocess.PIPE, **options) as server:
+            try:
+                request = {"jsonrpc":"2.0","id":1,"method":"initialize",
+                           "params":{"protocolVersion":1,"clientCapabilities":{},
+                                     "clientInfo":{"name":"lab","version":"0.1"}}}
+                server.stdin.write(json.dumps(request).encode()+b"\n")
+                server.stdin.flush()
+                with selectors.DefaultSelector() as sel:
+                    sel.register(server.stdout, selectors.EVENT_READ)
+                    if not sel.select(15):
+                        raise TimeoutError("ACP initialize")
+                    line = server.stdout.readline(65536)
+                    if not line:
+                        raise RuntimeError("ACP stopped without handshake")
+                    reply = json.loads(line)
+                    if reply.get("id") != 1 or reply.get("result",{}).get("protocolVersion") != 1:
+                        raise RuntimeError("ACP did not confirm protocol 1")
+                    caps = reply["result"].get("agentCapabilities",{})
+                    print("PASS ACP initialize v1; loadSession:",caps.get("loadSession") is True,
+                          "list advertised:", "list" in caps.get("sessionCapabilities",{}))
+                    if "list" not in caps.get("sessionCapabilities",{}):
+                        raise RuntimeError("session/list not advertised")
+                    req = {"jsonrpc":"2.0","id":2,"method":"session/list",
+                           "params":{"cwd":str(cwd)}}
+                    server.stdin.write(json.dumps(req).encode()+b"\n")
+                    server.stdin.flush()
+                    if not sel.select(10):
+                        raise TimeoutError("ACP session/list")
+                    response = json.loads(server.stdout.readline(65536))
+                    if response.get("id") != 2 or response.get("result",{}).get("sessions") != []:
+                        error = response.get("error", {})
+                        if (response.get("id") == 2 and "result" not in response
+                                and error.get("code") == -32000
+                                and error.get("message") == "Authentication required"):
+                            print("PASS ACP refuses anonymous session/list (-32000); authenticated list NOT TESTED")
+                            return
+                        raise RuntimeError("unexpected session/list result, error code: " +
+                                           str(response.get("error",{}).get("code")))
+                    print("PASS ACP session/list empty scoped result")
+            finally:
+                server.terminate()
+                try:
+                    server.wait(3)
+                except subprocess.TimeoutExpired:
+                    server.kill()
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("provider",choices=["claude","agy"])
+    parser.add_argument("binary",type=Path)
+    args = parser.parse_args()
+    check(args.binary.resolve(strict=True), args.provider)
