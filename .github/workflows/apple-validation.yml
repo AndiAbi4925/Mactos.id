@@ -41,6 +41,10 @@ jobs:
         if: success() || failure()
         run: bash tools/apple-smoke.sh
   simulator:
+    strategy:
+      fail-fast: false
+      matrix:
+        family: [iPhone, iPad]
     runs-on: macos-26-intel
     timeout-minutes: 15
     steps:
@@ -53,6 +57,6 @@ jobs:
         run: |
           xcodebuild -quiet -project apple/RemoteLab.xcodeproj -target PhoneLab -configuration Debug \
             -sdk iphonesimulator CODE_SIGNING_ALLOWED=NO CONFIGURATION_BUILD_DIR="$RUNNER_TEMP/SimBuild" build
-      - name: Launch on iPhone and iPad simulators
+      - name: Launch PhoneLab on ${{ matrix.family }}
         if: (success() || failure()) && steps.simbuild.outcome == 'success'
-        run: python3 tools/apple-simulator.py "$RUNNER_TEMP/SimBuild/PhoneLab.app"
+        run: python3 -u tools/apple-simulator.py "$RUNNER_TEMP/SimBuild/PhoneLab.app" "${{ matrix.family }}"

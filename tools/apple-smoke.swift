@@ -101,10 +101,12 @@ private func decode(_ frames: [Data]) throws {
         config.requiredLocalEndpoint = .hostPort(host: "127.0.0.1", port: .any)
         listener = try NWListener(using: config)
         listener.newConnectionHandler = { [weak self] connection in
-            guard let self, !self.accepted else { connection.cancel(); return }
-            self.accepted = true
-            print("fixture peer accepted")
-            self.host.acceptFixture(Link(connection), lifetime: lifetime)
+            DispatchQueue.main.async { [weak self] in
+                guard let self, !self.accepted else { connection.cancel(); return }
+                self.accepted = true
+                print("fixture peer accepted")
+                self.host.acceptFixture(Link(connection), lifetime: lifetime)
+            }
         }
         listener.stateUpdateHandler = { state in
             switch state {
