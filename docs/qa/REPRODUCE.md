@@ -67,3 +67,23 @@ result | sanitized error | tool limitations
 ```
 
 Simpan hanya agregat yang disanitasi. Jangan commit trace, video, transcript, screenshot atau data jaringan mentah.
+
+## 6. Uji lanjutan tanpa perangkat fisik
+
+**macOS** — setelah preflight serta build unsigned di atas, jalankan berikut di root repo.
+
+```sh
+bash tools/apple-smoke.sh
+```
+
+Script mengompilasi biner sementara dengan LAB_TEST. Biner tidak masuk ke aplikasi. Menggunakan encoder, pembungkus AVCC, pemeriksaan TLS dan kebijakan Host dari source aplikasi. Input berupa piksel NV12 sintetis. Pengujian mengikat listener pada loopback IPv4 saja tanpa discovery. Tidak ada pengambilan layar atau akses kamera. Client meniru arah pesan PhoneLab melalui Link. Aktivasi UI pada iPhone belum tercakup.
+
+**Referensi Linux** — dengan Python 3.13 yang memiliki ssl.HAS_PSK dan FFmpeg libx264.
+
+```sh
+python3.13 tools/test_wire_reference.py
+```
+
+Uji referensi terpisah memakai socketpair Unix lokal, OpenSSL, PSK sementara dan 30 frame 1080p. Dalam mode PSK murni ini autentikasi memakai secret acak dan satu cipher yang diizinkan, tanpa sertifikat. Jangan mengubahnya menjadi koneksi IP. Pembanding piksel FFmpeg hanya memeriksa keutuhan hasil decode. Catat sebagai hasil referensi, bukan pengujian platform Apple.
+
+Probe Codex yang diperluas membuat satu thread ephemeral read-only pada HOME sementara dan mengecek ID serta status idle. Tidak memulai turn atau membuat permintaan inferensi.
