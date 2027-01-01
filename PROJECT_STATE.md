@@ -38,3 +38,7 @@ Cabang lokal test/phase-03-capture, kode 415add1. Bukti operator menunjukkan pre
 ### Preview utuh · 2027-01-01 UTC
 
 Satu pengamatan menunjukkan isi dummy di preview lokal dan 4.107 enqueue dari 4.108 frame masuk dengan satu skip encoder. Periksa gerakan dan tiga siklus Stop, lalu jalankan PhoneLab pada iPhone fisik. Pengamatan tampilan, batas metrik dan status LAN ada di [laporan](docs/qa/POC-REPORT.md). Cabang test/phase-03-capture, kode tetap 415add1.
+
+### Sesi pertama pada iPhone fisik · 2027-01-01 UTC
+
+Pairing dan tampilan view-only awal PASS pada bukti operator. PhoneLab menunjukkan 204 queued pada 29,4 fps. Uji kontrol dummy, pencabutan dan Stop, kestabilan LAN dan latency tetap terbuka. [Laporan](docs/qa/POC-REPORT.md) mencatat batas pengukuran. Cabang lokal test/phase-03-capture.

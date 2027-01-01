@@ -174,3 +174,11 @@ Langkah berikut ada di [panduan fisik](PHYSICAL.md). Tidak perlu mengulang pener
 | network skips | 0 | Sesi masih lokal. Belum ada bukti pengiriman LAN |
 
 Angka ini tidak menyediakan durasi sesi terukur. FPS berkelanjutan, kelancaran gerak, p95 dan kualitas jaringan belum dapat ditentukan. Konfirmasi tiga siklus preview dan Stop sebelum pengujian perangkat kedua. Cukup laporan teks tanpa gambar atau kode pairing.
+
+## Uji view-only pada iPhone fisik · 2027-01-01 UTC
+
+**PASS untuk satu sesi pairing dan penayangan awal.** Operator melaporkan pemindaian QR berhasil. PhoneLab pada iPhone menampilkan jendela dummy Mac, label View only, penghitung 0 dan tombol Disconnect. Kontrol input belum tampil. Bukti perangkat berasal dari operator. Cuplikan mentah tidak disimpan.
+
+PhoneLab menunjukkan 204 queued pada 29,4 fps. Ini rata-rata frame yang masuk renderer sejak enqueue pertama pada sesi tersebut. Target 1080p30 berkelanjutan, jumlah frame yang benar-benar tampil, serta latency p95 masih NOT TESTED.
+
+Hasil kontrol dan revoke fisik masih terbuka. Di MacLab pilih Permit dummy counter only. Periksa tombol increment masih nonaktif selama Enable dummy control mati. Nyalakan toggle dan kirim satu tap. Penghitung pada Mac dan iPhone harus bertambah tepat satu. Pilih Revoke control and end. Periksa gambar hilang dan tombol kontrol hilang. Koneksi berikutnya perlu undangan baru. Uji Stop Sharing secara terpisah pada sesi berikutnya.
