@@ -15,7 +15,8 @@ def sim(*args, timeout=90):
 def smoke(family, app):
     devices = json.loads(sim("list", "devices", "available", "-j"))["devices"]
     candidates = [(runtime, d) for runtime, group in devices.items() for d in group
-                  if ".iOS-" in runtime and d["name"].startswith(family) and d["state"] == "Shutdown"]
+                  if ".iOS-" in runtime and (not os.environ.get("SIM_IOS_MAJOR") or
+                  ".iOS-" + os.environ["SIM_IOS_MAJOR"] + "-" in runtime) and d["name"].startswith(family) and d["state"] == "Shutdown"]
     if not candidates:
         raise RuntimeError(f"No available shutdown {family} in CI")
     runtime, device = max(candidates, key=lambda pair: (pair[0], pair[1]["name"] == "iPhone 17 Pro"))

@@ -5,7 +5,7 @@ on:
       platform:
         description: Standard macOS image
         type: choice
-        options: [macos-26, macos-26-intel]
+        options: [macos-26, macos-26-intel, simulator-15-intel]
         default: macos-26
   push:
     branches: [poc/phase-03]
@@ -15,10 +15,11 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: apple-validation-${{ github.ref }}${{ inputs.platform == 'macos-26' && '-arm' || '' }}
+  group: apple-validation-${{ github.ref }}-${{ inputs.platform || 'push' }}
   cancel-in-progress: true
 jobs:
   validate:
+    if: inputs.platform != 'simulator-15-intel'
     runs-on: ${{ inputs.platform == 'macos-26' && 'macos-26' || 'macos-26-intel' }}
     timeout-minutes: 18
     steps:
@@ -38,6 +39,7 @@ jobs:
         if: success() || failure()
         run: xcodebuild -quiet -project apple/RemoteLab.xcodeproj -target PhoneLab -configuration Debug -sdk iphoneos CODE_SIGNING_ALLOWED=NO build
   native:
+    if: inputs.platform != 'simulator-15-intel'
     runs-on: ${{ inputs.platform == 'macos-26' && 'macos-26' || 'macos-26-intel' }}
     timeout-minutes: 10
     steps:
@@ -52,7 +54,9 @@ jobs:
       fail-fast: false
       matrix:
         family: [iPhone, iPad]
-    runs-on: macos-26-intel
+    runs-on: ${{ inputs.platform == 'simulator-15-intel' && 'macos-15-intel' || 'macos-26-intel' }}
+    env:
+      SIM_IOS_MAJOR: ${{ inputs.platform == 'simulator-15-intel' && '18' || '26' }}
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
