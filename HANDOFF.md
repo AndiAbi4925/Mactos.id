@@ -2,6 +2,10 @@
 
 Baca AGENTS.md, PROJECT_STATE.md, DECISIONS.md, SKILLS.md dan [laporan](docs/qa/POC-REPORT.md). Dokumen lengkap 01–02 berada di chat, tidak diimpor ke repo publik. Audit git status -sb, git branch -avv dan git log -4. Gunakan branch uji terpisah dari poc/phase-03 dan pertahankan perubahan lokal.
 
+## Hasil dari Mac pemilik
+
+Delapan uji native sintetis lulus pada Mac. Lihat [laporan](docs/qa/POC-REPORT.md). File mac-preflight.sh tidak ada di checkout 2c157df. Dari root Mactos.id gunakan `xcrun python3 -I "$HOME/Downloads/device_lab.py" --project . --iphone --build` setelah menyimpan file mandiri 0d686e9. Ikuti [panduan](docs/qa/PHYSICAL.md). Catat hanya ringkasan build dan deteksi iPhone. Jangan mengasumsikan build sukses dari perintah open. Prioritaskan preview dummy lokal sebelum LAN.
+
 ## Checkpoint test/phase-03-device-checks
 
 Basis poc/phase-03 pada 2c157df. Perubahan hanya lokal dan terdapat pada paket uji. Gunakan [panduan fisik](docs/qa/PHYSICAL.md). Perintah pertama di Mac dengan iPhone uji terhubung adalah `bash tools/mac-preflight.sh --iphone --build`. Di ZIP tidak ada metadata Git. Gunakan bundle untuk melanjutkan pekerjaan Git. Jangan kirim log mentah. Jika perangkat belum dikenali, pisahkan uji Mac dengan `bash tools/mac-preflight.sh --build`.

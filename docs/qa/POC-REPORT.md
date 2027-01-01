@@ -115,3 +115,13 @@ Pada cabang lokal test/phase-03-device-checks, source apple/ tetap sama dengan 2
 | Tugas, output, respons agent dan persetujuan stack | BLOCKED. Tidak ada pengujian berbayar. |
 
 Belum ada keputusan melanjutkan fase berikutnya.
+
+## Bukti operator Mac · 2027-01-01 UTC
+
+Ringkasan dari keluaran Terminal yang diberikan pemilik. Hanya agregat yang dicatat. Tidak ada akses langsung dari Cloud. Branch terlihat sebagai poc/phase-03. SHA lokal dan keadaan source saat pengujian belum terverifikasi.
+
+- PASS 8/8 uji native di Mac yang dilaporkan pemilik. Invite, framing, VideoToolbox, TLS, penolakan tap, PSK salah, expiry, transfer satu frame, izin, pencabutan, pembatalan, video macet dan pembersihan state tercakup. Error TLS -9820 terjadi di kasus sengaja memakai PSK salah dan kasus tersebut PASS.
+- Satu run sintetis 30 frame dengan 14.383 byte dalam 0,793542 detik serial. Tidak mengukur 1080p30 pada Wi-Fi atau p95 input-to-display.
+- Peringatan API AVFoundation pada macOS 27 terlihat untuk status renderer. Catat migrasi dan uji kembali deteksi renderer gagal serta penolakan tap sebelum mengganti API. Tidak ada perubahan Swift pada checkpoint ini.
+- BLOCKED pada percobaan preflight. Folder hasil ekstraksi tidak ditemukan. Checkout 2c157df tidak memuat tools/mac-preflight.sh. Perintah open saja belum membuktikan keberhasilan build aplikasi. Lihat [cara menjalankan dari checkout lama](PHYSICAL.md).
+- NOT TESTED dalam bukti ini untuk deteksi iPhone, build kedua target, signing, kamera, capture, QR, Wi-Fi, revoke fisik dan latency. Uji sintetis alat operator kini PASS 11/11 di Linux, termasuk validasi folder dan kelanjutan build jika iPhone tidak tersedia.

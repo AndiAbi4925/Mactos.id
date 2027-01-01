@@ -18,3 +18,7 @@ Lihat [hasil dan run CI](docs/qa/POC-REPORT.md), [bukti CLI](docs/research/AGENT
 ## Checkpoint lokal dari 2c157df · 2027-01-01 UTC
 
 Branch test/phase-03-device-checks. 93b0f25 memeriksa event Codex, 173bed3 menambah preflight dan analisis tap, 42633b0 memverifikasi hook Claude dan 0992bb9 memisahkan respons ACP. Kode aplikasi tidak berubah. Alat bantu lulus 9 uji sintetis dan fixture provider lulus 7 uji. [Panduan fisik](docs/qa/PHYSICAL.md) dan [bukti provider](docs/research/AGENT-FEASIBILITY.md) tersedia lokal. Cloud ini tidak terhubung ke perangkat. Validasi fisik, tindakan agent dan gate tetap terbuka. Tidak ada push lanjutan.
+
+### Pembaruan operator · 2027-01-01 UTC
+
+Bukti Terminal dari Mac pemilik menunjukkan 8/8 uji native sintetis lulus. Preflight lewat ZIP terblokir lokasi folder. Pemeriksa mandiri 0d686e9 menerima --project untuk checkout 2c157df dan lulus 11/11 kasus sintetis. Dua build aplikasi lokal, perangkat iOS dan LAN masih menunggu bukti. Kode Swift tetap sama. Branch lokal test/phase-03-device-checks belum dipush.

@@ -1,6 +1,16 @@
 # Uji fisik Tahap 03
 
-Gunakan satu Mac dan satu iPhone yang Anda kuasai. Paket ini berisi source aplikasi yang sama dengan 2c157df. Uji di Cloud hanya memvalidasi alat bantu dan sebagian perilaku CLI. Belum ada hasil pengukuran perangkat Anda.
+Gunakan satu Mac dan satu iPhone yang Anda kuasai. Paket ini berisi source aplikasi yang sama dengan 2c157df. Uji di Cloud hanya memvalidasi alat bantu dan sebagian perilaku CLI. Uji native sintetis di Mac pemilik tercatat di [laporan](POC-REPORT.md).
+
+## Checkout lama tanpa mac-preflight.sh
+
+Jika checkout sudah memuat apple/ dan tools/apple-smoke.sh, gunakan file device_lab.py dari revisi 0d686e9 atau lebih baru. Jalankan dari root repo tepercaya dengan iPhone terhubung. Contoh untuk file yang disimpan di Downloads
+
+```sh
+xcrun python3 -I "$HOME/Downloads/device_lab.py" --project . --iphone --build
+```
+
+Untuk lokasi lain, seret file dari Finder ke Terminal sesudah mengetik `xcrun python3 -I `, lalu tambahkan ` --project . --iphone --build`. Tidak perlu mengganti branch, mengubah signing, mengekstrak ZIP atau menghapus perubahan lokal. Jika iPhone belum terdeteksi, build unsigned dan smoke tetap dicoba. Status akhir tetap BLOCKED selama verifikasi iPhone tertunda. Langkah pemeriksaan awal dengan ZIP di bawah adalah jalur alternatif.
 
 ## 1. Periksa versi dan koneksi
 
