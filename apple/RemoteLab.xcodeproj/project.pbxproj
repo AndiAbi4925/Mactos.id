@@ -1,0 +1,47 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+		000000000000000000000001 = { isa = PBXProject; buildConfigurationList = 000000000000000000000004; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; knownRegions = (en, Base,); mainGroup = 000000000000000000000002; productRefGroup = 000000000000000000000003; projectDirPath = ""; projectRoot = ""; targets = (000000000000000000000014, 000000000000000000000028,); };
+		000000000000000000000002 = { isa = PBXGroup; children = (000000000000000000000007, 000000000000000000000003,); sourceTree = "<group>"; };
+		000000000000000000000003 = { isa = PBXGroup; name = Products; children = (000000000000000000000015, 000000000000000000000029,); sourceTree = "<group>"; };
+		000000000000000000000007 = { isa = PBXGroup; path = Sources; children = (00000000000000000000000A, 00000000000000000000000B, 00000000000000000000000C, 00000000000000000000000D, 00000000000000000000000E,); sourceTree = "<group>"; };
+		00000000000000000000000A = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Capture.swift; sourceTree = "<group>"; };
+		00000000000000000000000B = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Host.swift; sourceTree = "<group>"; };
+		00000000000000000000000C = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Link.swift; sourceTree = "<group>"; };
+		00000000000000000000000D = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Phone.swift; sourceTree = "<group>"; };
+		00000000000000000000000E = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Video.swift; sourceTree = "<group>"; };
+		000000000000000000000004 = { isa = XCConfigurationList; buildConfigurations = (000000000000000000000005, 000000000000000000000006,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		000000000000000000000005 = { isa = XCBuildConfiguration; buildSettings = { CLANG_ENABLE_MODULES = YES; SWIFT_VERSION = 5.0; CODE_SIGN_STYLE = Automatic; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; }; name = Debug; };
+		000000000000000000000006 = { isa = XCBuildConfiguration; buildSettings = { CLANG_ENABLE_MODULES = YES; SWIFT_VERSION = 5.0; CODE_SIGN_STYLE = Automatic; SWIFT_OPTIMIZATION_LEVEL = "-O"; }; name = Release; };
+		000000000000000000000014 = { isa = PBXNativeTarget; buildConfigurationList = 000000000000000000000019; buildPhases = (000000000000000000000016, 000000000000000000000017, 000000000000000000000018,); buildRules = (); dependencies = (); name = MacLab; productName = MacLab; productReference = 000000000000000000000015; productType = "com.apple.product-type.application"; };
+		000000000000000000000015 = { isa = PBXFileReference; explicitFileType = wrapper.application; path = MacLab.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		000000000000000000000016 = { isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (00000000000000000000001E, 00000000000000000000001F, 000000000000000000000020, 000000000000000000000021, 000000000000000000000022,); runOnlyForDeploymentPostprocessing = 0; };
+		000000000000000000000017 = { isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		000000000000000000000018 = { isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		00000000000000000000001E = { isa = PBXBuildFile; fileRef = 00000000000000000000000A; };
+		00000000000000000000001F = { isa = PBXBuildFile; fileRef = 00000000000000000000000B; };
+		000000000000000000000020 = { isa = PBXBuildFile; fileRef = 00000000000000000000000C; };
+		000000000000000000000021 = { isa = PBXBuildFile; fileRef = 00000000000000000000000D; };
+		000000000000000000000022 = { isa = PBXBuildFile; fileRef = 00000000000000000000000E; };
+		000000000000000000000019 = { isa = XCConfigurationList; buildConfigurations = (00000000000000000000001A, 00000000000000000000001B,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		00000000000000000000001A = { isa = XCBuildConfiguration; buildSettings = { SDKROOT = macosx; MACOSX_DEPLOYMENT_TARGET = 14.0; ENABLE_APP_SANDBOX = NO; PRODUCT_NAME = "$(TARGET_NAME)"; PRODUCT_BUNDLE_IDENTIFIER = org.example.RemoteLab.MacLab; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = MacLab.plist; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; }; name = Debug; };
+		00000000000000000000001B = { isa = XCBuildConfiguration; buildSettings = { SDKROOT = macosx; MACOSX_DEPLOYMENT_TARGET = 14.0; ENABLE_APP_SANDBOX = NO; PRODUCT_NAME = "$(TARGET_NAME)"; PRODUCT_BUNDLE_IDENTIFIER = org.example.RemoteLab.MacLab; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = MacLab.plist; SWIFT_OPTIMIZATION_LEVEL = "-O"; }; name = Release; };
+		000000000000000000000028 = { isa = PBXNativeTarget; buildConfigurationList = 00000000000000000000002D; buildPhases = (00000000000000000000002A, 00000000000000000000002B, 00000000000000000000002C,); buildRules = (); dependencies = (); name = PhoneLab; productName = PhoneLab; productReference = 000000000000000000000029; productType = "com.apple.product-type.application"; };
+		000000000000000000000029 = { isa = PBXFileReference; explicitFileType = wrapper.application; path = PhoneLab.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		00000000000000000000002A = { isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (000000000000000000000032, 000000000000000000000033, 000000000000000000000034, 000000000000000000000035, 000000000000000000000036,); runOnlyForDeploymentPostprocessing = 0; };
+		00000000000000000000002B = { isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		00000000000000000000002C = { isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		000000000000000000000032 = { isa = PBXBuildFile; fileRef = 00000000000000000000000A; };
+		000000000000000000000033 = { isa = PBXBuildFile; fileRef = 00000000000000000000000B; };
+		000000000000000000000034 = { isa = PBXBuildFile; fileRef = 00000000000000000000000C; };
+		000000000000000000000035 = { isa = PBXBuildFile; fileRef = 00000000000000000000000D; };
+		000000000000000000000036 = { isa = PBXBuildFile; fileRef = 00000000000000000000000E; };
+		00000000000000000000002D = { isa = XCConfigurationList; buildConfigurations = (00000000000000000000002E, 00000000000000000000002F,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		00000000000000000000002E = { isa = XCBuildConfiguration; buildSettings = { SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 17.0; TARGETED_DEVICE_FAMILY = "1,2"; SUPPORTS_MACCATALYST = NO; PRODUCT_NAME = "$(TARGET_NAME)"; PRODUCT_BUNDLE_IDENTIFIER = org.example.RemoteLab.PhoneLab; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = PhoneLab.plist; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; }; name = Debug; };
+		00000000000000000000002F = { isa = XCBuildConfiguration; buildSettings = { SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 17.0; TARGETED_DEVICE_FAMILY = "1,2"; SUPPORTS_MACCATALYST = NO; PRODUCT_NAME = "$(TARGET_NAME)"; PRODUCT_BUNDLE_IDENTIFIER = org.example.RemoteLab.PhoneLab; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = PhoneLab.plist; SWIFT_OPTIMIZATION_LEVEL = "-O"; }; name = Release; };
+	};
+	rootObject = 000000000000000000000001;
+}
