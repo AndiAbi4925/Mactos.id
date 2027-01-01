@@ -66,6 +66,13 @@ extension Data {
 
 final class Link {
     let conn: NWConnection
+    #if LAB_TEST
+    var isHost = true
+    #elseif os(macOS)
+    private let isHost = true
+    #else
+    private let isHost = false
+    #endif
     private var authenticated = false
     private var tx: UInt32 = 0
     private var rx: UInt32 = 0
@@ -146,11 +153,8 @@ final class Link {
             guard h.first == 1, let type = Kind(rawValue: h[h.startIndex+1]),
                   self.bucket <= 100, self.rx < UInt32.max, h.number(2) == self.rx + 1,
                   h.number(6) > 0, h.number(6) <= UInt32(type.maxBytes) else { self.close(); return }
-            #if os(macOS)
-            guard [.hello, .tap, .heartbeat].contains(type) else { self.close(); return }
-            #else
-            guard [.frame, .control, .view, .heartbeat].contains(type) else { self.close(); return }
-            #endif
+            let allowed: [Kind] = self.isHost ? [.hello, .tap, .heartbeat] : [.frame, .control, .view, .heartbeat]
+            guard allowed.contains(type) else { self.close(); return }
             self.rx += 1
             self.read(Int(h.number(6))) { [weak self] payload in
                 guard let self else { return }

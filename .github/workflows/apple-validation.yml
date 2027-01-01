@@ -14,7 +14,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   validate:
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -32,3 +32,6 @@ jobs:
       - name: PhoneLab unsigned
         if: success() || failure()
         run: xcodebuild -quiet -project apple/RemoteLab.xcodeproj -target PhoneLab -configuration Debug -sdk iphoneos CODE_SIGNING_ALLOWED=NO build
+      - name: Native checks on synthetic data and loopback
+        if: success() || failure()
+        run: bash tools/apple-smoke.sh

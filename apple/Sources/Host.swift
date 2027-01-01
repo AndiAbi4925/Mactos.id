@@ -152,6 +152,16 @@ final class Host: NSObject, ObservableObject, NSWindowDelegate {
         connection.start()
     }
 
+    #if LAB_TEST
+    // No listener or screen capture here. Only the CI executable defines LAB_TEST.
+    func acceptFixture(_ peer: Link, lifetime: TimeInterval = 60) {
+        expires = now + lifetime
+        accept(peer)
+    }
+    var fixtureValue: Int { counter.value }
+    func enqueueFixture(_ data: Data) { frame(data) }
+    #endif
+
     func approve() {
         guard let link, !code.isEmpty, now < expires, !streaming, now-video.last < 0.5 else { return }
         expires = 0
@@ -196,6 +206,7 @@ final class Host: NSObject, ObservableObject, NSWindowDelegate {
     }
 }
 
+#if !LAB_TEST
 @main struct RemoteLabHost: App {
     @StateObject var host = Host()
     var body: some Scene {
@@ -228,4 +239,5 @@ final class Host: NSObject, ObservableObject, NSWindowDelegate {
         }
     }
 }
+#endif
 #endif

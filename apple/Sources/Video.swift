@@ -49,9 +49,19 @@ final class Video {
     }
 
     func enqueue(_ data: Data) -> Bool {
-        guard data.count > 8, data.count <= Kind.frame.maxBytes, layer.status != .failed else { return false }
+        guard layer.status != .failed, let sample = unpack(data) else { return false }
+        if !layer.isReadyForMoreMediaData { return true }
+        layer.enqueue(sample)
+        last = ProcessInfo.processInfo.systemUptime
+        if frames == 0 { start = last }
+        frames += 1
+        return true
+    }
+
+    func unpack(_ data: Data) -> CMSampleBuffer? {
+        guard data.count > 8, data.count <= Kind.frame.maxBytes else { return nil }
         let a = Int(data.number(0)), b = Int(data.number(4)), offset = 8+a+b
-        guard (1...4096).contains(a), (1...4096).contains(b), offset+4 < data.count else { return false }
+        guard (1...4096).contains(a), (1...4096).contains(b), offset+4 < data.count else { return nil }
         let config = Data(data.prefix(offset))
         if parameters != config {
             var desc: CMVideoFormatDescription?
@@ -61,30 +71,29 @@ final class Video {
                     parameterSetCount: 2, parameterSetPointers: [p+8, p+8+a],
                     parameterSetSizes: [a,b], nalUnitHeaderLength: 4, formatDescriptionOut: &desc)
             }
-            guard rc == noErr, let desc else { return false }
+            guard rc == noErr, let desc else { return nil }
             let size = CMVideoFormatDescriptionGetDimensions(desc)
-            guard size.width == 1920, size.height == 1080 else { return false }
+            guard size.width == 1920, size.height == 1080 else { return nil }
             format = desc
             parameters = config
         }
-        guard let format else { return false }
+        guard let format else { return nil }
         var pos = offset
         var idr = false
         while pos < data.count {
-            guard pos+4 < data.count else { return false }
+            guard pos+4 < data.count else { return nil }
             let n = Int(data.number(pos))
-            guard n > 0, pos+4+n <= data.count else { return false }
+            guard n > 0, pos+4+n <= data.count else { return nil }
             if data[data.startIndex+pos+4] & 31 == 5 { idr = true }
             pos += 4+n
         }
-        guard idr else { return false }
-        if !layer.isReadyForMoreMediaData { return true }
+        guard idr else { return nil }
         var block: CMBlockBuffer?
         let length = data.count-offset
         guard CMBlockBufferCreateWithMemoryBlock(allocator: nil, memoryBlock: nil,
             blockLength: length, blockAllocator: nil, customBlockSource: nil,
             offsetToData: 0, dataLength: length, flags: 0, blockBufferOut: &block) == noErr,
-            let block else { return false }
+            let block else { return nil }
         let status = data.withUnsafeBytes { raw in
             CMBlockBufferReplaceDataBytes(with: raw.baseAddress!.advanced(by: offset),
                 blockBuffer: block, offsetIntoDestination: 0, dataLength: length)
@@ -95,14 +104,10 @@ final class Video {
             sampleTimingArray: nil, sampleSizeEntryCount: 1, sampleSizeArray: [length],
             sampleBufferOut: &sample) == noErr, let sample,
             let attachments = CMSampleBufferGetSampleAttachmentsArray(sample, createIfNecessary: true)
-            else { return false }
+            else { return nil }
         let dict = unsafeBitCast(CFArrayGetValueAtIndex(attachments, 0), to: CFMutableDictionary.self)
         CFDictionarySetValue(dict, Unmanaged.passUnretained(kCMSampleAttachmentKey_DisplayImmediately).toOpaque(),
                             Unmanaged.passUnretained(kCFBooleanTrue).toOpaque())
-        layer.enqueue(sample)
-        last = ProcessInfo.processInfo.systemUptime
-        if frames == 0 { start = last }
-        frames += 1
-        return true
+        return sample
     }
 }

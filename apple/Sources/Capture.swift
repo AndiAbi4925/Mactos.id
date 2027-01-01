@@ -20,6 +20,24 @@ final class Capture: NSObject, SCStreamOutput, SCStreamDelegate {
         guard !stopped, let target = content.windows.first(where: {
             $0.windowID == windowID && $0.owningApplication?.processID == ProcessInfo.processInfo.processIdentifier
         }) else { throw LabError.capture }
+        try prepareEncoder()
+        let cfg = SCStreamConfiguration()
+        cfg.width = 1920
+        cfg.height = 1080
+        cfg.minimumFrameInterval = CMTime(value: 1, timescale: 30)
+        cfg.queueDepth = 3
+        cfg.showsCursor = false
+        cfg.capturesAudio = false
+        cfg.pixelFormat = kCVPixelFormatType_420YpCbCr8BiPlanarVideoRange
+        let sc = SCStream(filter: SCContentFilter(desktopIndependentWindow: target),
+                          configuration: cfg, delegate: self)
+        stream = sc
+        try sc.addStreamOutput(self, type: .screen, sampleHandlerQueue: .main)
+        try await sc.startCapture()
+        if stopped { try? await sc.stopCapture() }
+    }
+
+    func prepareEncoder() throws {
         var session: VTCompressionSession?
         guard VTCompressionSessionCreate(allocator: nil, width: 1920, height: 1080,
             codecType: kCMVideoCodecType_H264, encoderSpecification: nil,
@@ -35,20 +53,6 @@ final class Capture: NSObject, SCStreamOutput, SCStreamDelegate {
         ]
         guard VTSessionSetProperties(session, propertyDictionary: settings as CFDictionary) == noErr,
               VTCompressionSessionPrepareToEncodeFrames(session) == noErr else { throw LabError.codec }
-        let cfg = SCStreamConfiguration()
-        cfg.width = 1920
-        cfg.height = 1080
-        cfg.minimumFrameInterval = CMTime(value: 1, timescale: 30)
-        cfg.queueDepth = 3
-        cfg.showsCursor = false
-        cfg.capturesAudio = false
-        cfg.pixelFormat = kCVPixelFormatType_420YpCbCr8BiPlanarVideoRange
-        let sc = SCStream(filter: SCContentFilter(desktopIndependentWindow: target),
-                          configuration: cfg, delegate: self)
-        stream = sc
-        try sc.addStreamOutput(self, type: .screen, sampleHandlerQueue: .main)
-        try await sc.startCapture()
-        if stopped { try? await sc.stopCapture() }
     }
 
     func stop() {
@@ -67,15 +71,20 @@ final class Capture: NSObject, SCStreamOutput, SCStreamDelegate {
     }
 
     func stream(_ stream: SCStream, didOutputSampleBuffer sample: CMSampleBuffer, of type: SCStreamOutputType) {
-        guard !stopped, let encoder, let image = sample.imageBuffer,
+        guard !stopped, let image = sample.imageBuffer,
               let rows = CMSampleBufferGetSampleAttachmentsArray(sample, createIfNecessary: false)
                 as? [[SCStreamFrameInfo: Any]], let status = rows.first?[.status] as? Int,
               status == SCFrameStatus.complete.rawValue else { return }
+        encode(image, at: sample.presentationTimeStamp)
+    }
+
+    func encode(_ image: CVPixelBuffer, at time: CMTime) {
+        guard !stopped, let encoder else { return }
         received += 1
         if busy { skipped += 1; return }
         busy = true
         let rc = VTCompressionSessionEncodeFrame(encoder, imageBuffer: image,
-            presentationTimeStamp: sample.presentationTimeStamp, duration: CMTime(value: 1, timescale: 30),
+            presentationTimeStamp: time, duration: CMTime(value: 1, timescale: 30),
             frameProperties: nil, infoFlagsOut: nil) { [weak self] code, flags, encoded in
                 let packet = encoded.flatMap(Capture.packet)
                 DispatchQueue.main.async {
