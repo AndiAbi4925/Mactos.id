@@ -1,6 +1,7 @@
 """Mac lab only. No raw stdout, device identifiers or build logs in the summary."""
 import argparse
 import json
+import os
 import platform
 import re
 import subprocess
@@ -29,17 +30,51 @@ def project_root(path):
     return root
 
 
+def xcode_issue(message):
+    """Only emit fixed categories. Diagnostics may contain usernames and paths."""
+    message = message.lower()
+    if "commandlinetools" in message or "command line tools instance" in message:
+        return "Command Line Tools selected instead of full Xcode"
+    if "license" in message or "licence" in message:
+        return "review the license in Xcode"
+    if "firstlaunch" in message or "first launch" in message or "additional components" in message:
+        return "check first launch setup in Xcode"
+    if "developer directory" in message or "developer path" in message:
+        return "verify active developer directory"
+    return "check xcodebuild -version locally"
+
+
 def run(label, args, seconds=30):
     try:
         p = subprocess.run(args, cwd=ROOT, text=True, errors="replace",
                            stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
-                           stderr=subprocess.DEVNULL, timeout=seconds)
+                           stderr=subprocess.PIPE if label == "Xcode" else subprocess.DEVNULL, timeout=seconds)
     except (OSError, subprocess.TimeoutExpired):
         raise Blocked(label + " unavailable or timed out") from None
     if p.returncode:
+        if label == "Xcode":
+            raise Blocked("Xcode exit " + str(p.returncode) + " - " + xcode_issue(p.stderr or ""))
         error = Failed if label in ("MacLab", "PhoneLab", "native smoke") else Blocked
         raise error(label + " exited with code " + str(p.returncode))
     return p.stdout.strip()
+
+
+def xcode_version():
+    args = ["/usr/bin/xcodebuild", "-version"]
+    try:
+        xc = run("Xcode", args)
+    except Blocked as error:
+        developer = Path("/Applications/Xcode.app/Contents/Developer")
+        if ("Command Line Tools selected" not in str(error) or "DEVELOPER_DIR" in os.environ
+                or not (developer / "usr/bin/xcodebuild").is_file()):
+            raise
+        # Only affects this preflight process and its children, never xcode-select.
+        print("Command Line Tools selected. Retrying with Xcode.app for this check only.")
+        os.environ["DEVELOPER_DIR"] = str(developer)
+        xc = run("Xcode", args)
+    if not xc.startswith("Xcode "):
+        raise Blocked("unexpected Xcode output")
+    return version(xc[6:])
 
 
 def version(raw):
@@ -76,10 +111,7 @@ def preflight(phone, build):
     if platform.machine() != "arm64":
         raise Blocked("use a native arm64 Terminal")
     print("Mac Apple M4 arm64, macOS", mac)
-    xc = run("Xcode", ["/usr/bin/xcodebuild", "-version"])
-    if not xc.startswith("Xcode "):
-        raise Blocked("unexpected Xcode output")
-    print("Xcode", version(xc[6:]))
+    print("Xcode", xcode_version())
     for _, sdk in TARGETS:
         print(sdk, "SDK", version(run(sdk, ["/usr/bin/xcrun", "--sdk", sdk, "--show-sdk-version"])))
     for tool in ("codex", "claude", "agy"):

@@ -1,6 +1,7 @@
 """Synthetic tests of the operator tools. No device or account access."""
 import io
 import json
+import os
 import subprocess
 import unittest
 import tempfile
@@ -35,6 +36,39 @@ class DeviceChecks(unittest.TestCase):
         with self.assertRaises(lab.Blocked):
             lab.preflight(True, True)
         proc.assert_not_called()
+
+    @patch.dict(os.environ, {}, clear=True)
+    @patch("device_lab.Path.is_file", return_value=True)
+    @patch("device_lab.subprocess.run")
+    def test_clt_retry_is_local(self, proc, _):
+        proc.side_effect = [subprocess.CompletedProcess([], 1, "", "SECRET CommandLineTools"),
+                            subprocess.CompletedProcess([], 0, "Xcode 27.3\nBuild version TEST")]
+        out = io.StringIO()
+        with redirect_stdout(out):
+            self.assertEqual(lab.xcode_version(), "27.3")
+        self.assertNotIn("SECRET", out.getvalue())
+        self.assertEqual(os.environ["DEVELOPER_DIR"], "/Applications/Xcode.app/Contents/Developer")
+        self.assertEqual([call.args[0] for call in proc.call_args_list],
+                         [["/usr/bin/xcodebuild", "-version"]] * 2)
+
+    @patch.dict(os.environ, {"DEVELOPER_DIR": "SECRET"})
+    @patch("device_lab.subprocess.run")
+    def test_respect_explicit_selection(self, proc):
+        proc.return_value = subprocess.CompletedProcess([], 1, "", "SECRET CommandLineTools")
+        with self.assertRaises(lab.Blocked) as caught:
+            lab.xcode_version()
+        self.assertNotIn("SECRET", str(caught.exception))
+        self.assertEqual(proc.call_count, 1)
+        self.assertEqual(os.environ["DEVELOPER_DIR"], "SECRET")
+
+    @patch("device_lab.subprocess.run")
+    def test_xcode_diagnostics(self, proc):
+        for issue, label in [("license", "license"), ("first launch", "setup"),
+                             ("developer path", "directory"), ("other", "version")]:
+            proc.return_value = subprocess.CompletedProcess([], 1, "", "SECRET " + issue)
+            with self.assertRaisesRegex(lab.Blocked, label) as caught:
+                lab.xcode_version()
+            self.assertNotIn("SECRET", str(caught.exception))
 
     def test_project_root(self):
         self.assertEqual(lab.project_root(lab.ROOT), lab.ROOT)
