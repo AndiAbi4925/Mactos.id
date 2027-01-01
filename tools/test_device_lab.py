@@ -3,6 +3,8 @@ import io
 import json
 import subprocess
 import unittest
+import tempfile
+from pathlib import Path
 from contextlib import redirect_stdout
 from unittest.mock import patch
 
@@ -34,16 +36,27 @@ class DeviceChecks(unittest.TestCase):
             lab.preflight(True, True)
         proc.assert_not_called()
 
-    def simulate(self, smoke):
+    def test_project_root(self):
+        self.assertEqual(lab.project_root(lab.ROOT), lab.ROOT)
+        with tempfile.TemporaryDirectory() as folder, self.assertRaises(lab.Blocked):
+            lab.project_root(Path(folder))
+
+    def simulate(self, smoke, devices=None):
         responses = ["27.3.1","Apple M4","Xcode 27.3\nBuild version SECRET","27.3","27.3",
-                     json.dumps([self.base]),"SECRET","SECRET",smoke]
+                     json.dumps([self.base] if devices is None else devices),"SECRET","SECRET",smoke]
         out = io.StringIO()
         with patch("device_lab.platform.system", return_value="Darwin"), \
                 patch("device_lab.platform.machine", return_value="arm64"), \
                 patch("device_lab.subprocess.run", side_effect=[
                     subprocess.CompletedProcess([], 0, value) for value in responses]) as run, \
                 redirect_stdout(out):
-            lab.preflight(True, True)
+            if devices == []:
+                with self.assertRaisesRegex(lab.Blocked, "physical iPhone"):
+                    lab.preflight(True, True)
+                self.assertIn("iPhone BLOCKED", out.getvalue())
+                self.assertIn("PASS 8/8", out.getvalue())
+            else:
+                lab.preflight(True, True)
         args = [x[0][0] for x in run.call_args_list]
         builds = [cmd for cmd in args if "build" in cmd]
         self.assertEqual(len(builds), 2)
@@ -60,6 +73,9 @@ class DeviceChecks(unittest.TestCase):
 
     def test_redaction_and_unsigned(self):
         self.simulate("\n".join("PASS " + str(i) for i in range(8)))
+
+    def test_no_iphone_still_checks_builds(self):
+        self.simulate("\n".join("PASS " + str(i) for i in range(8)), devices=[])
 
     def test_incomplete(self):
         with self.assertRaises(lab.Blocked):

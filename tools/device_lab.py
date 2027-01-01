@@ -20,6 +20,15 @@ class Failed(Exception):
     pass
 
 
+def project_root(path):
+    root = path.resolve()
+    required = ("apple/RemoteLab.xcodeproj/project.pbxproj",
+                "tools/apple-smoke.sh", "tools/apple-smoke.swift")
+    if not all((root / filename).is_file() for filename in required):
+        raise Blocked("choose the Mactos.id directory containing apple/ and tools/ with --project")
+    return root
+
+
 def run(label, args, seconds=30):
     try:
         p = subprocess.run(args, cwd=ROOT, text=True, errors="replace",
@@ -76,11 +85,17 @@ def preflight(phone, build):
     for tool in ("codex", "claude", "agy"):
         # Inventory only. Do not run a CLI against a personal profile.
         print(tool, "on PATH" if which(tool) else "not found on PATH")
+    phone_error = None
     if phone:
-        ios = iphone_version(run("xcdevice", ["/usr/bin/xcrun", "xcdevice", "list", "--timeout", "5"]))
-        print("iPhone 17 Pro available, iOS", ios)
-        if int(ios.split(".")[0]) < 17:
-            raise Blocked("iOS below deployment target")
+        try:
+            ios = iphone_version(run("xcdevice", ["/usr/bin/xcrun", "xcdevice", "list", "--timeout", "5"]))
+            print("iPhone 17 Pro available, iOS", ios)
+            if int(ios.split(".")[0]) < 17:
+                raise Blocked("iOS below deployment target")
+        except Blocked as error:
+            # Neither unsigned build nor the local smoke suite requires a device.
+            phone_error = error
+            print("iPhone BLOCKED", error)
     else:
         print("iPhone NOT CHECKED")
     if build:
@@ -100,14 +115,18 @@ def preflight(phone, build):
     else:
         print("Build and smoke NOT TESTED")
     print("NOT TESTED signing, camera, screen capture, LAN and physical latency")
+    if phone_error is not None:
+        raise Blocked("physical iPhone check incomplete")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
+    parser.add_argument("--project", type=Path, default=ROOT, help="trusted checkout containing apple/ and tools/")
     parser.add_argument("--iphone", action="store_true", help="inspect local Xcode device availability")
     parser.add_argument("--build", action="store_true", help="unsigned builds and synthetic loopback tests")
     options = parser.parse_args()
     try:
+        ROOT = project_root(options.project)
         preflight(options.iphone, options.build)
     except Failed as error:
         print("FAIL", error)
