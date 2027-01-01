@@ -1,0 +1,28 @@
+# Remote Lab · Tahap 03
+
+Eksperimen terisolasi untuk **Agent Companion + Open Remote**. Nama proyek Xcode bersifat sementara. Belum layak untuk data pribadi atau penggunaan harian.
+
+| Komponen | Hasil |
+|---|---|
+| [MacLab dan PhoneLab](apple/RemoteLab.xcodeproj) | Source tersedia. Build, consent, TLS dan render Apple belum diuji. |
+| [Pengukuran Linux](docs/qa/POC-REPORT.md) | 3 × 300 frame sintetis. Tanpa jaringan atau layar nyata. |
+| [Provider](docs/research/AGENT-FEASIBILITY.md) | Codex handshake dan daftar kosong, dua provider lainnya hanya fixture. |
+| Keputusan | [Semua ADR](docs/ADR/README.md) menunggu ACC. |
+
+### Jalur uji
+
+Baca [batas keamanan](docs/SECURITY.md) dan [langkah reproduksi](docs/qa/REPRODUCE.md) terlebih dahulu. Gunakan Mac dan iPhone milik sendiri pada Wi-Fi privat yang diizinkan. Jangan merekam QR. Tidak ada akun produk, credential provider, layanan publik, input sistem, akses shell atau project pengguna yang diperlukan.
+
+```sh
+open apple/RemoteLab.xcodeproj
+```
+
+Pilih MacLab untuk Mac dan PhoneLab untuk iPhone. Hanya jendela penghitung dummy yang menjadi target. Jika TLS atau izin gagal, hentikan uji. Jangan menonaktifkan verifikasi.
+
+### Peta dokumen
+
+- [Arsitektur](docs/ARCHITECTURE.md) · [Protokol](docs/PROTOCOL.md) · [Threat model](docs/SECURITY.md)
+- [Laporan](docs/qa/POC-REPORT.md) · [Reproduksi](docs/qa/REPRODUCE.md) · [Sumber](docs/research/SOURCES.md)
+- [Progres](PROJECT_STATE.md) · [Keputusan](DECISIONS.md) · [Handoff](HANDOFF.md) · [Skill](SKILLS.md)
+
+Lisensi distribusi belum dipilih. Tidak ada izin open-source baru yang ditetapkan pada tahap ini.

@@ -1,0 +1,19 @@
+# Spike tiga provider · 2027-01-01 UTC
+
+Jangan membaca history global, token, file kredensial atau sesi aktif milik pengguna. Semua sinyal selain probe kosong Codex masih mock atau dokumentasi. Buka layar manual merupakan fallback UX, tidak membuktikan integrasi provider.
+
+| Provider | Versi dan sumber | Auth, data dan biaya | Sinyal dan action |
+|---|---|---|---|
+| Codex | Installed Linux 0.172.0-alpha.2. Release GitHub saat akses 0.180.0. [App-server](https://developers.openai.com/codex/app-server/) | [ChatGPT atau API sesuai eligibility](https://developers.openai.com/codex/auth/). Plan dan [usage](https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan) menentukan batas. Workspace retention dan izin berlaku. Tidak membaca token. | REAL initialize dan thread/list dengan cwd kosong dan HOME baru. Tidak ada task atau login. thread/read, thread/status/changed, item dan requestApproval adalah kandidat untuk sesi terotorisasi. Belum diuji. |
+| Claude Code | CLI tidak tersedia. [Release](https://github.com/anthropics/claude-code/releases/latest) v2.1.358 saat akses. [Hooks](https://code.claude.com/docs/en/hooks) | [SDK](https://code.claude.com/docs/en/agent-sdk/overview) tidak memberi izin umum menawarkan login atau rate limit claude.ai ke produk pihak ketiga. SDK bisa membutuhkan API berbayar. [Data policy](https://code.claude.com/docs/en/data-usage) tergantung akun. | MOCK PermissionRequest disederhanakan. Usulan hook opt-in memetakan session_id dan event tanpa menyalin transcript. [canUseTool](https://code.claude.com/docs/en/agent-sdk/user-input) hanya dalam query yang sesuai. Belum ada bukti attach ke CLI eksternal. |
+| Antigravity | agy tidak tersedia. Versi CLI terpasang tidak diketahui. [Remote Control work account](https://antigravity.google/docs/mobile/overview/) memiliki persyaratan tersendiri, bukan versi minimum adapter. | [Login resmi](https://antigravity.google/docs/install/), [quota](https://antigravity.google/docs/plans/) dan [penyimpanan interaksi](https://antigravity.google/terms/) sesuai plan. Tidak meminjam identitas CLI. | MOCK active/idle dari [conversation metadata](https://antigravity.google/docs/cli/conversations/) hanya open/closed. [Hooks](https://antigravity.google/docs/hooks/) kandidat sinyal. [Headless](https://antigravity.google/docs/cli/headless/) tidak menyediakan prompt interaktif. Native approval sesi eksternal BLOCKED. |
+
+## Spike berikutnya pada Mac yang diotorisasi
+
+1. Gunakan profil OS pengujian yang bersih dan workspace dummy. Catat versi binary dari --version. Tanpa izin akun atau biaya, hentikan sebelum inference dan tandai BLOCKED.
+2. Codex jalankan tools/probe.py. Selanjutnya uji event sesi fixture yang dibuka pemilik melalui app-server resmi. Bandingkan event aktual dengan status Mac. Pastikan sesi di luar cakupan tidak ditampilkan.
+3. Claude aktifkan hanya hook resmi yang dipilih pemilik di fixture. Uji satu SessionStart atau Stop dengan output metadata minimal. Jangan merekam prompt, cwd lengkap, transcript atau secret. Verifikasi PermissionRequest kedaluwarsa setelah dijawab di Mac.
+4. Antigravity gunakan profil terisolasi yang hanya memiliki conversation dummy. Daftar conversation dapat memuat judul dari prompt, sehingga jangan jalankan pada akun campuran. Uji SessionStart atau Stop resmi lalu bandingkan dengan status CLI. Jangan jalankan headless untuk memperoleh approval.
+5. Selalu bedakan event yang berasal dari provider dan fixture. Hilangnya event, perubahan akun, mismatch identitas, atau timeout menonaktifkan aksi. Respons hanya jika request lengkap, belum digunakan dan dikonfirmasi ulang. Dilarang auto-retry.
+
+Uji unit Python menunjukkan logika contoh terhadap data buatan saja. Belum ada Swift adapter atau test runtime otorisasi ketiga provider. Approval nyata, output, accuracy dan billing tidak diuji.
