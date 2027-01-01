@@ -4,8 +4,42 @@ import json
 import os
 from pathlib import Path
 import selectors
+import shlex
 import subprocess
+import sys
+import uuid
 import tempfile
+
+
+def claude_initialization(root, cwd, run):
+    # No settings outside the temporary profile. Hooks never emit instructions,
+    # retain event payloads or read the transcript path.
+    expected = str(uuid.uuid4())
+    helper = root / "check_event.py"
+    helper.write_text("""import json, sys
+from pathlib import Path
+event = json.load(sys.stdin)
+name, expected, directory = sys.argv[1:]
+field, value = {"Setup": ("trigger","init"), "SessionStart": ("source","startup")}[name]
+if (event.get("hook_event_name") == name and event.get(field) == value
+        and event.get("session_id") == expected
+        and Path(event.get("cwd", "")).resolve() == Path(directory).resolve()):
+    with (Path(__file__).parent / name).open("a") as out:
+        out.write("1")
+""")
+    hooks = {}
+    for name, matcher in (("Setup","init"),("SessionStart","startup")):
+        command = shlex.join([sys.executable, "-I", str(helper), name, expected, str(cwd)])
+        hooks[name] = [{"matcher": matcher, "hooks":[{"type":"command", "command":command}]}]
+    config = root / "hooks.json"
+    config.write_text(json.dumps({"hooks":hooks}))
+    run("--init-only", "--session-id", expected, "--settings", str(config),
+        "--setting-sources", "user", "--strict-mcp-config")
+    for name in hooks:
+        marker = root / name
+        if not marker.is_file() or marker.read_text() != "1":
+            raise RuntimeError(name + " fixture event missing or duplicate")
+        print("PASS Claude", name, "matched synthetic ID and workspace")
 
 
 def check(binary, provider):
@@ -39,6 +73,7 @@ def check(binary, provider):
             if json.loads(run("agents","--json","--cwd",str(cwd))) != []:
                 raise RuntimeError("Expected no agents in isolated workspace")
             print("PASS Claude agents empty scoped list")
+            claude_initialization(root, cwd, run)
             return
 
         if version != "1.6.7":
