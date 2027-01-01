@@ -132,3 +132,18 @@ Ringkasan dari keluaran Terminal yang diberikan pemilik. Hanya agregat yang dica
 - BLOCKED untuk preflight CLI sebelum deteksi iPhone. xcodebuild -version keluar dengan kode 1. Penyebab belum terkonfirmasi karena pemeriksa lama menyembunyikan stderr. Percobaan kedua dari home gagal pada pengecekan root proyek. Kegagalan ini terpisah dari hasil peluncuran GUI.
 - PASS 14/14 kasus sintetis di Linux untuk pemeriksa baru termasuk klasifikasi error tersensor, pilihan DEVELOPER_DIR eksplisit dan fallback sementara bila hanya Command Line Tools yang terpilih. Eksekusi revisi baru pada Mac belum terverifikasi.
 - NOT TESTED berdasarkan bukti yang diterima untuk preview dummy, uji Stop, build unsigned kedua target via Terminal, PhoneLab fisik, capture lintas LAN dan p95. Jangan menyimpulkan penyebab dari satu baris log sistem tanpa hasil capture.
+
+## Bukti operator ketiga · 2027-01-01 UTC
+
+Hasil berikut menggantikan status preflight sebelumnya. Sumber adalah keluaran yang disampaikan operator sebelum patch 415add1. Versi Git lokal persis belum terlihat. Bukti visual mentah tidak disimpan.
+
+| Pemeriksaan | Hasil |
+|---|---|
+| Toolchain | PASS. Setelah DEVELOPER_DIR diarahkan ke Xcode penuh pada sesi Terminal, Xcode 27.3 build 27C47 dan SDK macOS/iOS 27.3 terdeteksi. |
+| Perangkat | PASS deteksi. Xcode melaporkan iPhone 17 Pro fisik tersedia pada iOS 27.3. |
+| Build unsigned | PASS MacLab dan PhoneLab, serta 8/8 uji sintetis dan loopback. |
+| Provider | Ketiga nama CLI ada di PATH. Status akun, versi terpasang dan sesi agent pada Mac tidak diuji. |
+| Preview MacLab | FAIL saat memulai capture. Pesan lama Check Screen Recording permission and codec muncul dari catch gabungan. Tahap dan penyebab spesifik belum diketahui. Uji encoder sintetis yang berhasil tidak memvalidasi capture. |
+| Pengujian lanjutan | BLOCKED sampai preview tunggal dan Stop lolos. Signing iPhone, kamera, pairing, LAN, input dan p95 belum diuji. |
+
+Patch lokal 415add1 mempersempit pencarian jendela, menunggu registrasi jendela, menyaring error per tahap dan mensyaratkan frame baru sebelum membuka undangan. Pemeriksaan struktur proyek, 14 uji alat QA, 7 uji fixture agent dan sintaks shell lulus di Linux. Penerapan dan pembatalan patch diuji pada salinan 2c157df. Build Swift, assertion tambahan dalam smoke test dan preview pascapatch belum diuji pada macOS. Jangan membawa hasil build sebelum patch ke versi baru.

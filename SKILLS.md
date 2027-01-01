@@ -18,3 +18,5 @@ Meninjau ulang cloud-environment:cloud-environment-runtime dan referensi network
 Pemeriksaan bukti operator dan opsi file mandiri memakai runtime Cloud yang sama, Git dan pustaka standar Python. Tidak ada skill atau instalasi tambahan.
 
 Diagnostik Xcode CLI dan pengujian ulang memakai pustaka standar Python dan lingkungan Cloud yang sama. Tidak ada skill tambahan.
+
+Diagnostik ScreenCaptureKit memakai dokumentasi API resmi Apple dan pemeriksaan Git lokal. Tanpa instalasi atau skill tambahan. Build ulang pada Mac masih diperlukan.

@@ -84,3 +84,30 @@ Hambatan tanpa identitas =
 ```
 
 Pakai NOT TESTED bila belum dilakukan. Jangan kirim screenshot, kode, QR, serial, UDID, profil signing, alamat jaringan, token, transcript, video, CSV mentah atau log lengkap. Untuk agent gunakan [prosedur terisolasi](../research/AGENT-FEASIBILITY.md), terpisah dari sesi capture. Menampilkan ketersediaan CLI tidak memerlukan login.
+
+## Memeriksa kegagalan awal preview · patch 415add1
+
+Jika memakai checkout 2c157df, simpan patch di Downloads dan hentikan MacLab di Xcode. Jalankan dari root repo. Jika ada perubahan lokal pada ketiga file, tinjau diff dan gunakan checkout terpisah. Jangan timpa perubahan atau paksa patch. Pada paket ZIP yang sudah berisi revisi baru, lewati penerapan patch.
+
+```sh
+git status --short -- apple/Sources/Capture.swift apple/Sources/Host.swift tools/apple-smoke.swift
+git apply --check "$HOME/Downloads/Mactos-Capture.patch" &&
+git apply "$HOME/Downloads/Mactos-Capture.patch" &&
+bash tools/apple-smoke.sh
+```
+
+Jalankan ulang MacLab lewat Xcode, pilih Capture my dummy window dan amati dua jendela. Tunggu sampai penghitung queued bertambah dan tampilan preview menunjukkan jam bergerak dari dummy yang sama. Lakukan Stop dan pastikan gambar bersih. Ulang tiga kali sebelum menguji LAN. Bila gagal, laporkan hanya teks status singkat dan kode angka.
+
+| Pesan | Arti dan langkah |
+|---|---|
+| Screen Recording denied | ScreenCaptureKit melaporkan userDeclined. Pemilik dapat meninjau izin MacLab di System Settings → Privacy & Security → Screen & System Audio Recording. Jika disetujui, tutup dan buka ulang MacLab. Jangan mengubah izin aplikasi lain atau mereset TCC. |
+| Dummy window unavailable | Identitas atau visibilitas jendela belum terverifikasi. Pertahankan jendela di Space aktif dan jangan minimalkan. Jangan beralih ke capture desktop. |
+| Window lookup, Screen output, Stream start atau Stream stopped | Catat nama tahap dan kode. Kode saja tidak membuktikan penolakan izin. |
+| H.264 setup atau encode, No first frame, Preview error | Catat label dan hasil smoke. Hentikan sebelum pairing. |
+
+Untuk membatalkan hanya patch ini pada checkout lama, tanpa perubahan lanjutan yang bersinggungan
+
+```sh
+git apply --reverse --check "$HOME/Downloads/Mactos-Capture.patch" &&
+git apply --reverse "$HOME/Downloads/Mactos-Capture.patch"
+```

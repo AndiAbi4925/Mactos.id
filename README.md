@@ -10,6 +10,10 @@ Eksperimen terisolasi untuk **Agent Companion + Open Remote**. Nama proyek Xcode
 | [Provider](docs/research/AGENT-FEASIBILITY.md) | Tiga CLI Linux diuji tanpa login. Codex idle dan Claude SessionStart terkonfirmasi. ACP Antigravity meminta login. Task dan approval aktual belum diuji. |
 | Keputusan | [Semua ADR](docs/ADR/README.md) menunggu ACC. |
 
+### Revisi capture lokal
+
+Preflight perangkat berhasil pada revisi sebelumnya, tetapi preview gagal saat startup. Revisi 415add1 masih perlu build dan [uji ulang pada Mac](docs/qa/PHYSICAL.md). Hasil CI di atas berasal dari versi sebelum patch.
+
 ### Jalur uji
 
 Mulai dari [panduan perangkat fisik](docs/qa/PHYSICAL.md). Dari folder hasil ekstraksi, jalankan `bash tools/mac-preflight.sh --iphone --build` di Mac dengan iPhone uji terhubung. Paket ini tidak memerlukan clone ulang.

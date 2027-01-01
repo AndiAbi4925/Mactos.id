@@ -26,3 +26,7 @@ Bukti Terminal dari Mac pemilik menunjukkan 8/8 uji native sintetis lulus. Prefl
 ### Peluncuran lokal · 2027-01-01 UTC
 
 MacLab berjalan di My Mac pada M4 arm64, status awal Stopped. Uji capture dan iPhone tetap terbuka. Preflight CLI terhenti di xcodebuild -version, lalu pada percobaan lain karena direktori kerja salah. Periksa [bukti kedua](docs/qa/POC-REPORT.md). Tidak ada push atau perubahan aplikasi.
+
+### Hasil perangkat terbaru · 2027-01-01 UTC
+
+Branch lokal test/phase-03-capture dari 3554d93. Xcode 27.3, SDK 27.3, iPhone fisik, build unsigned dua target serta 8/8 uji sintetis terkonfirmasi sebelum patch. Preview gagal saat startup dengan pesan generik. 415add1 memisahkan diagnosis dan membatasi penemuan jendela pada macOS 14.4+. Perlu uji ulang di Mac sebelum LAN. Tidak ada push atau perubahan fase.

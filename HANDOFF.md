@@ -2,7 +2,13 @@
 
 Baca AGENTS.md, PROJECT_STATE.md, DECISIONS.md, SKILLS.md dan [laporan](docs/qa/POC-REPORT.md). Dokumen lengkap 01–02 berada di chat, tidak diimpor ke repo publik. Audit git status -sb, git branch -avv dan git log -4. Gunakan branch uji terpisah dari poc/phase-03 dan pertahankan perubahan lokal.
 
-## Bukti terbaru dari Mac pemilik
+## Prioritas sekarang · test/phase-03-capture
+
+Preflight operator sudah PASS dengan DEVELOPER_DIR pada Terminal, termasuk deteksi iPhone dan dua build unsigned. Preview sebelum patch FAIL. Pada branch lokal ini 415add1 sudah termasuk. Untuk checkout lama ikuti [langkah patch dan uji ulang](docs/qa/PHYSICAL.md). Hentikan jika patch berbenturan. Jalankan bash tools/apple-smoke.sh lalu MacLab di Xcode. Laporkan hanya tahap dan kode error atau tiga hasil preview dan Stop. Jangan membuka undangan saat preview belum lolos.
+
+Di Linux sudah dijalankan python3 tools/check_lab.py, python3 tools/test_device_lab.py, python3 tools/test_fixtures.py, bash -n tools/apple-smoke.sh dan git diff --check. git apply --check, git apply, git apply --reverse dan cmp memverifikasi isi patch serta pemulihan pada salinan 2c157df. Belum ada build baru Xcode. Tetap Tahap 03.
+
+## Riwayat bukti kedua dari Mac pemilik
 
 MacLab sudah berjalan pada My Mac. Langkah berikut adalah Capture my dummy window, periksa hanya jendela dummy tampil dan metrik bertambah, lalu Stop Sharing / Revoke. Ulang tiga kali sebelum LAN. Pemeriksa CLI berhenti sebelum deteksi iPhone. Jalankan dari root checkout dengan Xcode penuh. Lihat [diagnostik](docs/qa/PHYSICAL.md). Uji python3 tools/test_device_lab.py lulus 14 kasus sintetis.
 
