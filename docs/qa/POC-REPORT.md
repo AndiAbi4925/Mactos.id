@@ -182,3 +182,7 @@ Angka ini tidak menyediakan durasi sesi terukur. FPS berkelanjutan, kelancaran g
 PhoneLab menunjukkan 204 queued pada 29,4 fps. Ini rata-rata frame yang masuk renderer sejak enqueue pertama pada sesi tersebut. Target 1080p30 berkelanjutan, jumlah frame yang benar-benar tampil, serta latency p95 masih NOT TESTED.
 
 Hasil kontrol dan revoke fisik masih terbuka. Di MacLab pilih Permit dummy counter only. Periksa tombol increment masih nonaktif selama Enable dummy control mati. Nyalakan toggle dan kirim satu tap. Penghitung pada Mac dan iPhone harus bertambah tepat satu. Pilih Revoke control and end. Periksa gambar hilang dan tombol kontrol hilang. Koneksi berikutnya perlu undangan baru. Uji Stop Sharing secara terpisah pada sesi berikutnya.
+
+## Input dummy pada iPhone fisik · 2027-01-01 UTC
+
+**PASS untuk satu tap.** Operator melaporkan penghitung menjadi 1 setelah menekan Increment dummy counter setelah izin Mac dan toggle iPhone aktif. Verifikasi ini melalui laporan operator. Tampilan kedua perangkat secara bersamaan, uji penolakan fisik saat toggle mati, revoke dan latency masih menunggu bukti.

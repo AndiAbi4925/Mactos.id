@@ -4,7 +4,7 @@ Baca AGENTS.md, PROJECT_STATE.md, DECISIONS.md, SKILLS.md dan [laporan](docs/qa/
 
 ## Prioritas sekarang · test/phase-03-capture
 
-Pairing fisik berhasil. PhoneLab menampilkan dummy di View only dan 204 queued pada 29,4 fps berdasarkan bukti operator. Pada sesi aktif uji Permit dummy counter only, toggle iPhone dan satu increment. Cabut kontrol dengan Revoke control and end. Konfirmasi gambar dan kontrol hilang. Pada sesi baru, uji Stop Sharing. Lanjutkan [protokol perangkat](docs/qa/PHYSICAL.md) untuk pengulangan, stream stabil dan latency. Bukti runtime baru perlu berasal dari perangkat pemilik.
+Pairing fisik berhasil. PhoneLab menampilkan dummy di View only dan 204 queued pada 29,4 fps berdasarkan bukti operator. Operator sudah mengaktifkan kontrol dan mengonfirmasi penghitung menjadi 1 setelah satu tap. Langkah berikut di sesi aktif adalah Revoke control and end pada Mac. Konfirmasi iPhone putus, gambar kosong dan kontrol hilang. Pada sesi baru, uji Stop Sharing. Lanjutkan [protokol perangkat](docs/qa/PHYSICAL.md) untuk pengulangan, stream stabil dan latency. Bukti runtime baru perlu berasal dari perangkat pemilik.
 
 Pemeriksaan checkpoint mencakup git status -sb, git branch -avv, pencocokan label Host.swift dan Phone.swift serta git diff --check. Gate Tahap 03 tetap terbuka.
 
