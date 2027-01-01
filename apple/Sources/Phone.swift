@@ -86,7 +86,7 @@ final class Phone: ObservableObject {
                 if self.now > self.deadline { self.stop("Timed out") }
                 return
             }
-            guard self.now-v.last < 1, v.layer.status != .failed else {
+            guard self.now-v.last < 1, v.layer.sampleBufferRenderer.status != .failed else {
                 self.stop("Stale or failed video"); return
             }
             self.stats = String(format: "%d queued • %.1f fps", v.frames, Double(v.frames)/max(0.25,self.now-v.start))
@@ -96,7 +96,7 @@ final class Phone: ObservableObject {
 
     func tap() {
         guard viewing, permitted, enabled, now-video.last < 0.5,
-              video.layer.status == .rendering, now-lastTap >= 0.3 else { return }
+              video.layer.sampleBufferRenderer.status == .rendering, now-lastTap >= 0.3 else { return }
         lastTap = now
         link?.send(.tap, Data([1]))
     }

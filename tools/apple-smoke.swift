@@ -13,15 +13,15 @@ private func check(_ value: Bool, _ label: String) throws {
     if !value { throw Failure(label) }
 }
 
-private func waitFor(_ label: String, timeout: Double = 6, until: () -> Bool) throws {
+@MainActor private func waitFor(_ label: String, timeout: Double = 6, until: () -> Bool) async throws {
     let deadline = ProcessInfo.processInfo.systemUptime + timeout
     while !until() {
         try check(ProcessInfo.processInfo.systemUptime < deadline, "timeout: " + label)
-        RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.005))
+        try await Task.sleep(nanoseconds: 5_000_000)
     }
 }
 
-private func encode(_ count: Int) throws -> [Data] {
+@MainActor private func encode(_ count: Int) async throws -> [Data] {
     let encoder = Capture()
     defer { encoder.stop() }
     var frames: [Data] = []
@@ -42,7 +42,7 @@ private func encode(_ count: Int) throws -> [Data] {
         }
         CVPixelBufferUnlockBaseAddress(image, [])
         encoder.encode(image, at: CMTime(value: Int64(frame), timescale: 30))
-        try waitFor("VT encode") { failed || frames.count == frame+1 }
+        try await waitFor("VT encode frame \(frame)") { failed || frames.count == frame+1 }
         try check(!failed, "VT encode result")
     }
     try check(encoder.received == count && encoder.skipped == 0, "encoder drops")
@@ -86,7 +86,7 @@ private func decode(_ frames: [Data]) throws {
     try check(video.frames == 0 && video.last == 0, "clear display")
 }
 
-private final class Loopback {
+@MainActor private final class Loopback {
     let listener: NWListener
     let host = Host()
     var phone: Link?
@@ -94,7 +94,7 @@ private final class Loopback {
     var inbound: [Kind] = []
     var pictures: [Data] = []
 
-    init(wrongKey: Bool = false, lifetime: Double = 60) throws {
+    init(wrongKey: Bool = false, lifetime: Double = 60) async throws {
         guard let invite = Invite.make(), let other = Invite.make() else { throw Failure("random key") }
         let config = invite.parameters()
         config.requiredInterfaceType = .loopback
@@ -103,15 +103,30 @@ private final class Loopback {
         listener.newConnectionHandler = { [weak self] connection in
             guard let self, !self.accepted else { connection.cancel(); return }
             self.accepted = true
+            print("fixture peer accepted")
             self.host.acceptFixture(Link(connection), lifetime: lifetime)
         }
+        listener.stateUpdateHandler = { state in
+            switch state {
+            case .failed(let error): print("fixture listener error", error)
+            case .ready: print("fixture listener ready")
+            default: break
+            }
+        }
         listener.start(queue: .main)
-        try waitFor("loopback listener") { self.listener.port != nil }
+        try await waitFor("loopback listener") { self.listener.port != nil }
         guard let port = listener.port else { throw Failure("no port") }
         let client = Invite(name: invite.name, key: wrongKey ? other.key : invite.key).parameters()
         client.requiredInterfaceType = .loopback
         let peer = Link(NWConnection(host: "127.0.0.1", port: port, using: client))
         peer.isHost = false
+        peer.diagnostic = { state in
+            switch state {
+            case .failed(let error), .waiting(let error): print("fixture client error", error)
+            case .ready: print("fixture client ready")
+            default: break
+            }
+        }
         phone = peer
         peer.ready = { [weak peer] in peer?.send(.hello, Data("123456".utf8)) }
         peer.message = { [weak self] type, data in
@@ -126,22 +141,23 @@ private final class Loopback {
         phone?.close()
         listener.cancel()
     }
-    func paired() throws {
-        try waitFor("authenticated hello") { self.host.code == "123456" }
+    func paired() async throws {
+        try await waitFor("authenticated hello") { self.host.code == "123456" }
         try check(!host.streaming && !host.allowed && inbound.isEmpty, "pre-consent")
     }
 }
 
 @main
 struct AppleSmoke {
-    static func main() {
+    @MainActor static func main() async {
+        setbuf(stdout, nil)
         var failures = 0
-        func test(_ name: String, _ body: () throws -> Void) {
-            do { try body(); print("PASS", name) }
+        func test(_ name: String, _ body: @MainActor () async throws -> Void) async {
+            do { try await body(); print("PASS", name) }
             catch { print("FAIL", name, error); failures += 1 }
         }
         var frames: [Data] = []
-        test("invite + integer framing") {
+        await test("invite + integer framing") {
             guard let invite = Invite.make() else { throw Failure("invite") }
             try check(Invite.parse(invite.qr)?.key == invite.key, "QR round-trip")
             try check(Invite.parse("lab1|invalid|bad") == nil && Invite.parse(invite.qr+"|extra") == nil, "bad QR")
@@ -149,54 +165,54 @@ struct AppleSmoke {
             bytes.put(0x01020304)
             try check(bytes == Data([1,2,3,4]) && bytes.number(0) == 0x01020304, "network byte order")
         }
-        test("VideoToolbox encode + decode, luma, AVCC and enqueue") {
+        await test("VideoToolbox encode + decode, luma, AVCC and enqueue") {
             let start = ProcessInfo.processInfo.systemUptime
-            frames = try encode(30)
+            frames = try await encode(30)
             try decode(frames)
             print("Synthetic frames", frames.count, "total bytes", frames.reduce(0) { $0+$1.count },
                   "serial seconds", ProcessInfo.processInfo.systemUptime-start)
         }
-        test("TLS authenticated loopback and denied tap") {
-            let pair = try Loopback()
+        await test("TLS authenticated loopback and denied tap") {
+            let pair = try await Loopback()
             defer { pair.close() }
-            try pair.paired()
+            try await pair.paired()
             pair.phone?.send(.tap, Data([1]))
-            try waitFor("denied tap closes") { pair.phone?.closed == true }
+            try await waitFor("denied tap closes") { pair.phone?.closed == true }
             try check(pair.host.fixtureValue == 0 && !pair.host.streaming, "denied tap")
         }
-        test("wrong PSK cannot authorize") {
-            let pair = try Loopback(wrongKey: true)
+        await test("wrong PSK cannot authorize") {
+            let pair = try await Loopback(wrongKey: true)
             defer { pair.close() }
-            try waitFor("TLS refusal") { pair.phone?.closed == true }
+            try await waitFor("TLS refusal") { pair.phone?.closed == true }
             try check(pair.accepted && pair.host.code.isEmpty && !pair.host.streaming && pair.inbound.isEmpty, "PSK")
         }
-        test("expired invite cannot authorize") {
-            let pair = try Loopback(lifetime: -1)
+        await test("expired invite cannot authorize") {
+            let pair = try await Loopback(lifetime: -1)
             defer { pair.close() }
-            try waitFor("expired invite") { pair.phone?.closed == true }
+            try await waitFor("expired invite") { pair.phone?.closed == true }
             try check(pair.accepted && pair.host.code.isEmpty && pair.inbound.isEmpty, "expiration")
         }
-        test("one frame over TLS, explicit dummy input and revoke") {
+        await test("one frame over TLS, explicit dummy input and revoke") {
             guard let picture = frames.first else { throw Failure("no encoded fixture") }
-            let pair = try Loopback()
+            let pair = try await Loopback()
             defer { pair.close() }
-            try pair.paired()
+            try await pair.paired()
             let host = pair.host
             host.enqueueFixture(picture)
             try check(!host.streaming && !host.allowed, "pre-approval")
             host.approve()
-            try waitFor("view-only") { pair.inbound == [.view] }
+            try await waitFor("view-only") { pair.inbound == [.view] }
             try check(!host.allowed, "control enabled early")
             host.enqueueFixture(picture)
-            try waitFor("frame delivery") { !pair.pictures.isEmpty }
+            try await waitFor("frame delivery") { !pair.pictures.isEmpty }
             try check(pair.pictures == [picture], "wrong frame")
             host.changeControl()
-            try waitFor("control lease") { pair.inbound.last == .control }
+            try await waitFor("control lease") { pair.inbound.last == .control }
             pair.phone?.send(.tap, Data([1]))
-            try waitFor("counter") { host.fixtureValue == 1 }
+            try await waitFor("counter") { host.fixtureValue == 1 }
             host.changeControl()
             try check(!host.allowed && !host.streaming && host.code.isEmpty && host.video.frames == 0, "revoke")
-            try waitFor("peer disconnect") { pair.phone?.closed == true }
+            try await waitFor("peer disconnect") { pair.phone?.closed == true }
             pair.phone?.send(.tap, Data([1]))
             try check(host.fixtureValue == 1, "tap after revoke")
         }

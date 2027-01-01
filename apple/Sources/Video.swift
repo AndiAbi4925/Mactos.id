@@ -40,7 +40,7 @@ final class Video {
     private(set) var last = 0.0
     private(set) var start = 0.0
     func clear() {
-        layer.flushAndRemoveImage()
+        layer.sampleBufferRenderer.flush(removingDisplayedImage: true, completionHandler: nil)
         format = nil
         parameters = Data()
         frames = 0
@@ -49,9 +49,9 @@ final class Video {
     }
 
     func enqueue(_ data: Data) -> Bool {
-        guard layer.status != .failed, let sample = unpack(data) else { return false }
-        if !layer.isReadyForMoreMediaData { return true }
-        layer.enqueue(sample)
+        guard layer.sampleBufferRenderer.status != .failed, let sample = unpack(data) else { return false }
+        if !layer.sampleBufferRenderer.isReadyForMoreMediaData { return true }
+        layer.sampleBufferRenderer.enqueue(sample)
         last = ProcessInfo.processInfo.systemUptime
         if frames == 0 { start = last }
         frames += 1

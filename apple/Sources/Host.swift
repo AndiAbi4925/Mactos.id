@@ -85,7 +85,7 @@ final class Host: NSObject, ObservableObject, NSWindowDelegate {
         if video.frames == 0 && now > firstFrameDeadline { stop("No first frame"); return }
         if expires != 0 && now >= expires { stop("Invite expired"); return }
         guard let capture else { return }
-        if video.layer.status == .failed || (available && video.frames > 0 && now-video.last > 2) {
+        if video.layer.sampleBufferRenderer.status == .failed || (available && video.frames > 0 && now-video.last > 2) {
             stop("Stale preview • stopped")
             return
         }

@@ -46,6 +46,8 @@ final class Capture: NSObject, SCStreamOutput, SCStreamDelegate {
         encoder = session
         let settings: [CFString: Any] = [
             kVTCompressionPropertyKey_RealTime: true,
+            // Only one buffer may be in flight. Never wait for a future input.
+            kVTCompressionPropertyKey_MaxFrameDelayCount: 0,
             kVTCompressionPropertyKey_AllowFrameReordering: false,
             kVTCompressionPropertyKey_MaxKeyFrameInterval: 1,
             kVTCompressionPropertyKey_ExpectedFrameRate: 30,

@@ -20,7 +20,7 @@ concurrency:
 jobs:
   validate:
     runs-on: ${{ inputs.platform == 'macos-26' && 'macos-26' || 'macos-26-intel' }}
-    timeout-minutes: 12
+    timeout-minutes: 18
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -40,3 +40,19 @@ jobs:
       - name: Native checks on synthetic data and loopback
         if: success() || failure()
         run: bash tools/apple-smoke.sh
+  simulator:
+    runs-on: macos-26-intel
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: PhoneLab unsigned simulator build
+        id: simbuild
+        if: success() || failure()
+        run: |
+          xcodebuild -quiet -project apple/RemoteLab.xcodeproj -target PhoneLab -configuration Debug \
+            -sdk iphonesimulator CODE_SIGNING_ALLOWED=NO CONFIGURATION_BUILD_DIR="$RUNNER_TEMP/SimBuild" build
+      - name: Launch on iPhone and iPad simulators
+        if: (success() || failure()) && steps.simbuild.outcome == 'success'
+        run: python3 tools/apple-simulator.py "$RUNNER_TEMP/SimBuild/PhoneLab.app"

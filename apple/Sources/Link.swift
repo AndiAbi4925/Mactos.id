@@ -68,6 +68,7 @@ final class Link {
     let conn: NWConnection
     #if LAB_TEST
     var isHost = true
+    var diagnostic: (NWConnection.State) -> Void = { _ in }
     #elseif os(macOS)
     private let isHost = true
     #else
@@ -89,6 +90,9 @@ final class Link {
     func start() {
         conn.stateUpdateHandler = { [weak self] state in
             guard let self, !self.closed else { return }
+            #if LAB_TEST
+            self.diagnostic(state)
+            #endif
             switch state {
             case .ready:
                 guard let meta = self.conn.metadata(definition: NWProtocolTLS.definition) as? NWProtocolTLS.Metadata,
