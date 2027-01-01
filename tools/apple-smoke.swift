@@ -97,7 +97,7 @@ private func decode(_ frames: [Data]) throws {
     var inbound: [Kind] = []
     var pictures: [Data] = []
 
-    init(wrongKey: Bool = false, lifetime: Double = 60) async throws {
+    init(wrongKey: Bool = false, lifetime: Double = 60, model: Phone? = nil) async throws {
         guard let invite = Invite.make(), let other = Invite.make() else { throw Failure("random key") }
         guard let port = NWEndpoint.Port(rawValue: UInt16.random(in: 49152...65535)) else {
             throw Failure("invalid fixture port")
@@ -135,6 +135,10 @@ private func decode(_ frames: [Data]) throws {
             }
         }
         phone = peer
+        if let model {
+            model.connectFixture(peer)
+            return
+        }
         peer.ready = { [weak peer] in peer?.send(.hello, Data("123456".utf8)) }
         peer.message = { [weak self] type, data in
             self?.inbound.append(type)
@@ -222,6 +226,42 @@ struct AppleSmoke {
             try await waitFor("peer disconnect") { pair.phone?.closed == true }
             pair.phone?.send(.tap, Data([1]))
             try check(host.fixtureValue == 1, "tap after revoke")
+        }
+        await test("stop during code comparison clears the Phone model") {
+            let model = Phone()
+            let pair = try await Loopback(model: model)
+            defer { pair.close() }
+            try await waitFor("pairing code") { !pair.host.code.isEmpty }
+            try check(model.active && model.status.hasSuffix(pair.host.code), "wrong pairing code")
+            try check(!model.permitted && !model.enabled && model.video.frames == 0, "early permission")
+            pair.host.stop("Owner cancelled")
+            try await waitFor("cancel reaches phone") { !model.active }
+            try check(pair.host.code.isEmpty && !pair.host.streaming && !model.permitted, "cancel")
+        }
+        await test("Phone view, opt-in, stale video and cleanup on both peers") {
+            guard let picture = frames.first else { throw Failure("no encoded fixture") }
+            let model = Phone()
+            let pair = try await Loopback(model: model)
+            defer { pair.close() }
+            let host = pair.host
+            try await waitFor("pairing code") { !host.code.isEmpty }
+            host.enqueueFixture(picture)
+            host.approve()
+            try await waitFor("view-only on Phone") { model.status == "View only" }
+            try check(!model.permitted && !model.enabled && model.video.frames == 0, "view-only")
+            host.enqueueFixture(picture)
+            try await waitFor("Phone enqueued frame") { model.video.frames == 1 }
+            host.changeControl()
+            try await waitFor("Phone permit") { model.permitted }
+            try check(!model.enabled, "auto-enabled")
+            model.tap()
+            model.enabled = true
+            // Keep TLS alive but withhold further frames to exercise the stale timer.
+            try await waitFor("Phone stale frame cutoff") { !model.active }
+            try check(model.status == "Stale or failed video" && !model.permitted && !model.enabled &&
+                      model.video.frames == 0 && model.stats.isEmpty, "Phone cleanup")
+            try await waitFor("host disconnect") { !host.streaming && !host.allowed }
+            try check(host.fixtureValue == 0 && host.code.isEmpty, "tap without opt-in or stale host")
         }
         if failures != 0 { exit(1) }
     }

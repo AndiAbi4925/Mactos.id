@@ -1,8 +1,10 @@
-#if os(iOS)
+#if os(iOS) || LAB_TEST
 import SwiftUI
-import VisionKit
 import Network
 import AVFoundation
+
+#if os(iOS)
+import VisionKit
 
 struct Scan: UIViewControllerRepresentable {
     let found: (String) -> Void
@@ -34,6 +36,8 @@ struct Scan: UIViewControllerRepresentable {
     }
 }
 
+#endif
+
 final class Phone: ObservableObject {
     let video = Video()
     @Published var status = "Not connected"
@@ -56,6 +60,14 @@ final class Phone: ObservableObject {
         status = "Connecting over local Wi-Fi"
         let endpoint = NWEndpoint.service(name: invite.name, type: Invite.service, domain: "local.", interface: nil)
         let peer = Link(NWConnection(to: endpoint, using: invite.parameters()))
+        connect(peer)
+    }
+
+    #if LAB_TEST
+    func connectFixture(_ peer: Link) { connect(peer) }
+    #endif
+
+    private func connect(_ peer: Link) {
         active = true
         link = peer
         deadline = now+60
@@ -116,6 +128,7 @@ final class Phone: ObservableObject {
     }
 }
 
+#if os(iOS)
 @main struct RemoteLabPhone: App {
     @StateObject var phone = Phone()
     @Environment(\.scenePhase) var phase
@@ -146,4 +159,5 @@ final class Phone: ObservableObject {
         }
     }
 }
+#endif
 #endif
