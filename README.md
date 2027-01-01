@@ -7,10 +7,12 @@ Eksperimen terisolasi untuk **Agent Companion + Open Remote**. Nama proyek Xcode
 | [MacLab dan PhoneLab](apple/RemoteLab.xcodeproj) | Build unsigned lolos. VideoToolbox sintetis, TLS dan izin dummy lolos di loopback macOS Intel. Uji fisik masih diperlukan. |
 | [Simulator iPhone dan iPad](docs/qa/POC-REPORT.md) | PhoneLab terpasang dan diluncurkan pada runtime 18.6 dan 26.5 di Intel. Cek proses selama lima detik. |
 | [Pengukuran Linux](docs/qa/POC-REPORT.md) | 3 × 300 frame sintetis. Tanpa jaringan atau layar nyata. |
-| [Provider](docs/research/AGENT-FEASIBILITY.md) | Tiga CLI Linux diuji tanpa login. Codex idle terkonfirmasi. Task dan approval aktual belum diuji. |
+| [Provider](docs/research/AGENT-FEASIBILITY.md) | Tiga CLI Linux diuji tanpa login. Codex idle dan Claude SessionStart terkonfirmasi. ACP Antigravity meminta login. Task dan approval aktual belum diuji. |
 | Keputusan | [Semua ADR](docs/ADR/README.md) menunggu ACC. |
 
 ### Jalur uji
+
+Mulai dari [panduan perangkat fisik](docs/qa/PHYSICAL.md). Dari folder hasil ekstraksi, jalankan `bash tools/mac-preflight.sh --iphone --build` di Mac dengan iPhone uji terhubung. Paket ini tidak memerlukan clone ulang.
 
 Baca [batas keamanan](docs/SECURITY.md) dan [langkah reproduksi](docs/qa/REPRODUCE.md) terlebih dahulu. Gunakan Mac dan iPhone milik sendiri pada Wi-Fi privat yang diizinkan. Jangan merekam QR. Tidak ada akun produk, credential provider, layanan publik, input sistem, akses shell atau project pengguna yang diperlukan.
 

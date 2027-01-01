@@ -19,3 +19,9 @@ Pemilik memberi ACC push pembaruan pengujian ke poc/phase-03, GitHub Actions mac
 | LAB-03 · Perbaikan kompatibilitas SDK dan drain satu frame di queue serial | Build pertama gagal karena tipe cipher, kemudian encoder menunggu input berikutnya. Pertahankan satu frame aktif. Dampak performa perlu diukur. |
 | LAB-04 · Tutup koneksi pada waiting karena TLS atau sesudah autentikasi | Kunci salah menghasilkan error TLS saat status waiting. Menunggu timeout menyisakan status menggantung. Jangan menurunkan cipher atau memakai ulang sesi. |
 | LAB-05 · Model Phone diuji di macOS dengan endpoint loopback khusus LAB_TEST | Memeriksa izin dan pembersihan state tanpa TCC atau data pengguna. Kamera, UI dan jaringan perangkat tetap memerlukan uji tersendiri. |
+
+### 2027-01-01 · Uji perangkat dan agent
+
+- LAB-06. Pilihan QA lokal yang dapat dibalik. Preflight merangkum versi, membedakan perangkat fisik dari simulator dan tidak melaporkan identitas. Jika xcdevice tidak memberi hasil jelas, verifikasi manual di Xcode.
+- LAB-07. Agar timeout tidak hilang dari sampel, alat menampilkan statistik tap terkonfirmasi dan menahan kelulusan run yang tidak lengkap. Ini aturan pelaporan konservatif. Ambang produk tidak berubah.
+- LAB-08. Uji sementara tanpa login sesuai ACC terdahulu. Gunakan event resmi dan validasi ID pada profil terisolasi. Alternatif dengan login, tugas dan approval nyata menunggu ACC. Tidak ada perubahan arsitektur, fase atau publikasi.

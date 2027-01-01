@@ -100,3 +100,18 @@ Keempat waktu melampaui satu detik untuk 30 frame serial. Klaim 30 fps realtime 
 [Run Intel iOS 26.5](https://github.com/AndiAbi4925/Mactos.id/actions/runs/53181855935) PASS 4/4 job. Build MacLab dan PhoneLab, uji native, peluncuran [iPhone 17 Pro](https://github.com/AndiAbi4925/Mactos.id/actions/runs/53181855935/job/164687167398) dan [iPad Pro 13 inci (M5)](https://github.com/AndiAbi4925/Mactos.id/actions/runs/53181855935/job/164687167586). PID kedua aplikasi terdeteksi lima detik setelah launch. Durasi tahap instalasi sekitar 126 dan 88 detik. Model virtual tidak mengidentifikasi hardware host penguji.
 
 [Run arm64 iOS 18.6](https://github.com/AndiAbi4925/Mactos.id/actions/runs/53180722964) parsial. [iPhone 16 Pro](https://github.com/AndiAbi4925/Mactos.id/actions/runs/53180722964/job/164683625602) PASS pada image macos-15-arm64. [iPad](https://github.com/AndiAbi4925/Mactos.id/actions/runs/53180722964/job/164683625313) BLOCKED karena job dibatalkan setelah 15 menit dalam antrean tanpa runner atau langkah yang dieksekusi. Tidak ada hasil native MacLab arm64.
+
+## Lanjutan dari 2c157df · 2027-01-01 UTC
+
+Pada cabang lokal test/phase-03-device-checks, source apple/ tetap sama dengan 2c157df. Uji versi 27.3 memakai data sintetis hanya untuk pemeriksaan parser. Tabel dukungan resmi mengizinkan konfigurasi yang dilaporkan. Bukti instalasi, signing, pairing dan performa masih perlu diperoleh dari perangkat. [Panduan operator](PHYSICAL.md) memisahkan hasil perangkat dari CI dan data dummy.
+
+| Pemeriksaan | Status dan bukti |
+|---|---|
+| Akses perangkat | BLOCKED di lingkungan Linux x86_64, tanpa Xcode, xcrun atau koneksi ke perangkat. Script menolak Linux dengan kode 2. |
+| Build Xcode 27.3, capture, kamera, Bonjour, LAN, Stop dan p95 fisik | NOT TESTED. Hasil CI 26.6 di atas tetap historis. |
+| Alat uji perangkat | PASS 9/9 sintetis. Penyaringan simulator, perangkat ambigu, penyensoran data, error build, kelengkapan smoke dan penghitungan p95 termasuk timeout. |
+| Probe agent | PASS terbatas untuk sinyal awal tiga CLI. Dua kali verifikasi event Codex dan Claude, penolakan autentikasi Antigravity terkonfirmasi. [Rincian dan kegagalan awal](../research/AGENT-FEASIBILITY.md). |
+| Fixture agent | PASS 7/7. Angka ini mencakup lima kasus sebelumnya dan dua kasus untuk ACP. |
+| Tugas, output, respons agent dan persetujuan stack | BLOCKED. Tidak ada pengujian berbayar. |
+
+Belum ada keputusan melanjutkan fase berikutnya.

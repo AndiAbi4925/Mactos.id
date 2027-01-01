@@ -2,7 +2,13 @@
 
 Baca AGENTS.md, PROJECT_STATE.md, DECISIONS.md, SKILLS.md dan [laporan](docs/qa/POC-REPORT.md). Dokumen lengkap 01–02 berada di chat, tidak diimpor ke repo publik. Audit git status -sb, git branch -avv dan git log -4. Gunakan branch uji terpisah dari poc/phase-03 dan pertahankan perubahan lokal.
 
-## Perintah yang digunakan
+## Checkpoint test/phase-03-device-checks
+
+Basis poc/phase-03 pada 2c157df. Perubahan hanya lokal dan terdapat pada paket uji. Gunakan [panduan fisik](docs/qa/PHYSICAL.md). Perintah pertama di Mac dengan iPhone uji terhubung adalah `bash tools/mac-preflight.sh --iphone --build`. Di ZIP tidak ada metadata Git. Gunakan bundle untuk melanjutkan pekerjaan Git. Jangan kirim log mentah. Jika perangkat belum dikenali, pisahkan uji Mac dengan `bash tools/mac-preflight.sh --build`.
+
+Pada checkpoint ini telah dijalankan git status -sb, git branch -avv, git log -4, python3 tools/check_lab.py, python3 tools/test_device_lab.py, python3 tools/test_fixtures.py, python3 tools/probe.py, kedua probe CLI sementara, bash -n tools/mac-preflight.sh, uji penolakan Linux dan git diff --check. Tidak ada build Apple baru.
+
+## Riwayat perintah sebelumnya
 
 - Linux — python3 tools/check_lab.py, python3 tools/test_fixtures.py, python3 tools/probe.py, python3 tools/media.py, /usr/bin/python3.13 tools/test_wire_reference.py, bash -n tools/apple-smoke.sh dan git diff --check.
 - CLI terverifikasi sementara — python3 tools/agent_smoke.py claude dan python3 tools/agent_smoke.py agy, masing-masing dengan path absolut binary sebagai argumen terakhir. Binary dan profil sementara sudah dibersihkan. [Versi dan hasil](docs/research/AGENT-FEASIBILITY.md).
@@ -10,7 +16,7 @@ Baca AGENTS.md, PROJECT_STATE.md, DECISIONS.md, SKILLS.md dan [laporan](docs/qa/
 
 ## Langkah berikutnya pada perangkat yang diizinkan
 
-1. Jalankan blok [preflight](docs/qa/REPRODUCE.md) di Mac penguji. Versi macOS, Xcode, SDK, iOS dan status signing lokal belum diverifikasi. Berhenti jika Xcode atau SDK tidak kompatibel. Jangan instal atau enroll otomatis.
+1. Jalankan blok [preflight](docs/qa/REPRODUCE.md) di Mac penguji. Versi macOS, Xcode dan iOS sudah dilaporkan dan cocok dengan tabel Apple. Verifikasi langsung, SDK terpilih, deteksi iPhone dan signing masih diperlukan. Berhenti jika Xcode atau SDK tidak kompatibel. Jangan instal atau enroll otomatis.
 2. Ulang dua build unsigned, lalu bash tools/apple-smoke.sh di Mac tersebut. Bandingkan delapan hasil dengan CI. Jangan menganggap waktu sintetis sebagai kecepatan sesi.
 3. Jalankan open apple/RemoteLab.xcodeproj. Dengan signing lokal yang sudah diizinkan, periksa preview Mac hanya untuk jendela dummy. Hentikan jika sumber salah, izin ditolak, atau preview macet. Lanjutkan PhoneLab pada iPhone, QR privat, cocokkan kode, view-only, izin counter, revoke dan Stop. Tidak meminta Accessibility.
 4. Ikuti protokol pengukuran 3 × 120 s, minimal 100 tap per run. Laporkan hanya agregat. Jangan commit QR, alamat, rekaman layar atau transcript.
@@ -18,4 +24,4 @@ Baca AGENTS.md, PROJECT_STATE.md, DECISIONS.md, SKILLS.md dan [laporan](docs/qa/
 
 ## Untuk chat baru
 
-Lanjutkan Tahap 03 di AndiAbi4925/Mactos.id cabang poc/phase-03 dari HANDOFF.md. Cocokkan revisi dengan laporan QA. Prioritaskan preflight Mac dan validasi capture → preview → LAN pada perangkat yang diizinkan. Pertahankan tiga provider. Jangan kunci ADR, push perubahan baru atau mulai fase berikutnya tanpa ACC.
+Lanjutkan Tahap 03 dari branch lokal test/phase-03-device-checks berbasis AndiAbi4925/Mactos.id poc/phase-03 pada 2c157df. Baca HANDOFF.md. Cocokkan revisi dengan laporan QA. Prioritaskan preflight Mac dan validasi capture → preview → LAN pada perangkat yang diizinkan. Pertahankan tiga provider. Jangan kunci ADR, push perubahan baru atau mulai fase berikutnya tanpa ACC.

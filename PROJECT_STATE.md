@@ -14,3 +14,7 @@ Repo awal kosong, tanpa base branch. Pengujian lanjutan berlangsung di test/phas
 ## Status
 
 Lihat [hasil dan run CI](docs/qa/POC-REPORT.md), [bukti CLI](docs/research/AGENT-FEASIBILITY.md) serta [handoff](HANDOFF.md). [CI 4663a7d](https://github.com/AndiAbi4925/Mactos.id/actions/runs/53180706989) meloloskan build unsigned MacLab dan PhoneLab pada Xcode 26.6. Delapan uji native macOS Intel, lima uji referensi protokol dan lima uji fixture agent lulus. PhoneLab lolos peluncuran pada empat kombinasi simulator Intel dan satu simulator iPhone arm64. Job iPad arm64 dibatalkan saat mengantre. Ketiga CLI memberikan sinyal nyata terbatas tanpa login. Belum ada validasi capture melalui izin OS atau stream fisik, pengukuran performa LAN maupun approval agent. Semua data perangkat pengguna tetap di luar repo.
+
+## Checkpoint lokal dari 2c157df · 2027-01-01 UTC
+
+Branch test/phase-03-device-checks. 93b0f25 memeriksa event Codex, 173bed3 menambah preflight dan analisis tap, 42633b0 memverifikasi hook Claude dan 0992bb9 memisahkan respons ACP. Kode aplikasi tidak berubah. Alat bantu lulus 9 uji sintetis dan fixture provider lulus 7 uji. [Panduan fisik](docs/qa/PHYSICAL.md) dan [bukti provider](docs/research/AGENT-FEASIBILITY.md) tersedia lokal. Cloud ini tidak terhubung ke perangkat. Validasi fisik, tindakan agent dan gate tetap terbuka. Tidak ada push lanjutan.

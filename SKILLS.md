@@ -10,3 +10,7 @@ Provider skill adalah connector yang disebutkan. Identitas maintainer individual
 ## Pengujian lanjutan
 
 Pakai CLI dan GitHub Actions runner standar yang disetujui untuk Xcode. [Daftar runner](https://docs.github.com/en/actions/reference/runners/github-hosted-runners) diperiksa pada 2027-01-01 UTC. Aksi checkout GitHub dipin pada 11bd71901bbe5b1630ceea73d27597364c9af683 dengan akses isi baca saja dan persist-credentials dimatikan. Tidak ada skill tambahan. Binary resmi sementara untuk uji CLI diverifikasi melalui manifest, tanpa login, lalu dibersihkan.
+
+### Lanjutan dari 2c157df · 2027-01-01 UTC
+
+Meninjau ulang cloud-environment:cloud-environment-runtime dan referensi networking.md dari package yang sama untuk membedakan computer Cloud dari perangkat penguji serta memeriksa dokumentasi primer. Versi dan lisensi skill tidak ditampilkan. Tidak ada skill tambahan atau instalasi permanen. CLI sementara memakai verifikasi yang dicatat di [hasil agent](docs/research/AGENT-FEASIBILITY.md).

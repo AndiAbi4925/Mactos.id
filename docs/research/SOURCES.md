@@ -74,3 +74,8 @@ Alamat /xcode/support/ mengembalikan halaman tidak ditemukan. Gunakan tabel syst
 
 - [GitHub-hosted runners](https://docs.github.com/en/actions/reference/runners/github-hosted-runners) dan [workflow dalam repo](../../.github/workflows/apple-validation.yml). Tautan ke run dan batas bukti per job ada di [laporan](../qa/POC-REPORT.md).
 - [Manifest, versi dan hash CLI terverifikasi](AGENT-FEASIBILITY.md) beserta hasil pengujian tanpa login. Manifest yang bergulir dapat berubah.
+
+## Kunjungan ulang · 2027-01-01 UTC
+
+- [Tabel dukungan Apple](https://developer.apple.com/xcode/system-requirements/), [catatan rilis Xcode 27.3](https://developer.apple.com/tutorials/data/documentation/xcode-release-notes/xcode-27_3-release-notes.json) dan [rilis Apple](https://developer.apple.com/news/releases/) mengembalikan HTTP 200. Xcode 27.3 memerlukan macOS 26.6 atau lebih baru, menyertakan SDK macOS dan iOS 27.3, mendukung debugging iOS 17+, Swift 6.4 mode 5 dan deployment target PoC macOS 14 serta iOS 17. Dukungan di tabel belum memverifikasi build lokal.
+- [Codex](https://developers.openai.com/codex/app-server/) dialihkan ke [app-server](https://learn.chatgpt.com/docs/app-server), [Claude hooks](https://code.claude.com/docs/en/hooks.md), [Antigravity hooks](https://antigravity.google/docs/hooks/) dan [CLI conversations](https://antigravity.google/docs/cli/conversations/) diakses dengan hasil HTTP 200. Versi CLI dan bukti terpisah di [hasil agent](AGENT-FEASIBILITY.md).

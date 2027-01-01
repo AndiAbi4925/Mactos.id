@@ -4,6 +4,8 @@ Mulai hanya dengan akun pengujian dan data dummy. Jangan mengirim serial number,
 
 ## 1. Preflight
 
+[Pemeriksaan otomatis dan lembar uji perangkat](PHYSICAL.md) tersedia untuk versi lokal. Jika memakai ZIP tanpa .git, lewati tiga perintah Git berikut.
+
 ```sh
 git status -sb
 git branch -avv
