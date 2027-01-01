@@ -1,6 +1,7 @@
 """Mock provider contracts only. Never connects to a running agent."""
 import unittest
 from dataclasses import dataclass
+from agent_smoke import acp_list_state
 
 @dataclass(frozen=True)
 class Ref:
@@ -31,6 +32,23 @@ class Fixtures(unittest.TestCase):
     def test_antigravity(self):
         for state in ("idle","active"):
             self.assertTrue(observe(("agy","conversations list",state)).endswith("unknown"))
+    def test_acp_unauthorized_is_not_empty(self):
+        envelope = {"jsonrpc":"2.0", "id":2}
+        denied = {"code":-32000, "message":"Authentication required"}
+        self.assertEqual(acp_list_state(dict(envelope, error=denied)), "authentication required")
+        self.assertEqual(acp_list_state(dict(envelope, result={"sessions":[]})), "empty")
+
+    def test_acp_rejects_irrelevant_or_inconsistent_data(self):
+        envelope = {"jsonrpc":"2.0", "id":2}
+        empty = {"sessions":[]}
+        for payload in [dict(id=1, result=empty), dict(error={"code":-32603}),
+                        dict(result=empty, error={}), dict(result={"sessions":[{"title":"SECRET"}]}),
+                        dict(result=dict(empty, nextCursor="SECRET")), dict(result=None),
+                        dict(error={"code":-32000, "message":"SECRET"})]:
+            with self.assertRaises(RuntimeError) as caught:
+                acp_list_state({**envelope, **payload})
+            self.assertNotIn("SECRET", str(caught.exception))
+
     def test_unknown(self):
         self.assertEqual(observe(("other","event","")), "unknown")
     def test_request_identity(self):

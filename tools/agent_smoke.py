@@ -11,6 +11,22 @@ import uuid
 import tempfile
 
 
+def acp_list_state(reply):
+    """Distinguish sign-in from an actual empty result in the anonymous test."""
+    if not isinstance(reply, dict) or reply.get("jsonrpc") != "2.0" or reply.get("id") != 2:
+        raise RuntimeError("unrelated ACP response")
+    if "error" in reply and "result" not in reply:
+        error = reply["error"]
+        if (isinstance(error, dict) and error.get("code") == -32000
+                and error.get("message") == "Authentication required"):
+            return "authentication required"
+    elif "error" not in reply:
+        result = reply.get("result")
+        if isinstance(result, dict) and result.get("sessions") == [] and not result.get("nextCursor"):
+            return "empty"
+    raise RuntimeError("unexpected ACP session/list reply in anonymous fixture")
+
+
 def claude_initialization(root, cwd, run):
     # No settings outside the temporary profile. Hooks never emit instructions,
     # retain event payloads or read the transcript path.
@@ -111,16 +127,11 @@ def check(binary, provider):
                     if not sel.select(10):
                         raise TimeoutError("ACP session/list")
                     response = json.loads(server.stdout.readline(65536))
-                    if response.get("id") != 2 or response.get("result",{}).get("sessions") != []:
-                        error = response.get("error", {})
-                        if (response.get("id") == 2 and "result" not in response
-                                and error.get("code") == -32000
-                                and error.get("message") == "Authentication required"):
-                            print("PASS ACP refuses anonymous session/list (-32000); authenticated list NOT TESTED")
-                            return
-                        raise RuntimeError("unexpected session/list result, error code: " +
-                                           str(response.get("error",{}).get("code")))
-                    print("PASS ACP session/list empty scoped result")
+                    state = acp_list_state(response)
+                    if state == "authentication required":
+                        print("PASS ACP refuses anonymous session/list (-32000), authenticated list NOT TESTED")
+                    else:
+                        print("PASS ACP session/list empty scoped result")
             finally:
                 server.terminate()
                 try:
