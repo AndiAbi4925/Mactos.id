@@ -15,7 +15,7 @@ def probe():
             try:
                 with selectors.DefaultSelector() as sel:
                     sel.register(server.stdout, selectors.EVENT_READ)
-                    def call(method, params, ident=None):
+                    def call(method, params, ident=None, expect_error=False):
                         msg = {"method":method, "params":params}
                         if ident is not None:
                             msg["id"] = ident
@@ -29,6 +29,10 @@ def probe():
                                 raise RuntimeError("app-server terminated")
                             result = json.loads(line)
                             if result.get("id") == ident:
+                                if expect_error:
+                                    if "error" not in result or "result" in result:
+                                        raise RuntimeError("unexpected access to missing fixture")
+                                    return result["error"]["code"]
                                 if "error" in result:
                                     raise RuntimeError(method+" rejected")
                                 return result["result"]
@@ -42,6 +46,31 @@ def probe():
                     if threads.get("data") != []:
                         raise RuntimeError("expected empty fixture")
                     print("thread/list OK, empty isolated workspace")
+                    loaded = call("thread/loaded/list", {"limit":1}, 3)
+                    if loaded.get("data") != []:
+                        raise RuntimeError("unexpected loaded session")
+                    print("thread/loaded/list OK, no loaded sessions")
+                    missing = {"threadId":"00000000-0000-4000-8000-000000000000"}
+                    code = call("thread/read", missing, 4, expect_error=True)
+                    if code == -32601:
+                        raise RuntimeError("thread/read unsupported")
+                    print("thread/read missing ID rejected, code", code)
+                    # Never send a turn, attach a real account, or access a project.
+                    start = call("thread/start", {
+                        "cwd":home, "ephemeral":True, "sandbox":"read-only",
+                        "approvalPolicy":"untrusted"
+                    }, 5)
+                    ref = start["thread"]["id"]
+                    if not start["thread"].get("ephemeral"):
+                        raise RuntimeError("fixture not ephemeral")
+                    loaded = call("thread/loaded/list", {"limit":2}, 6)
+                    if loaded.get("data") != [ref]:
+                        raise RuntimeError("wrong loaded thread set")
+                    print("thread/start + thread/loaded/list identity match")
+                    detail = call("thread/read", {"threadId":ref, "includeTurns":False}, 7)["thread"]
+                    if detail["id"] != ref or detail["status"]["type"] != "idle":
+                        raise RuntimeError("expected idle thread")
+                    print("thread/read confirmed idle, no turn requested")
             finally:
                 server.terminate()
                 try:
