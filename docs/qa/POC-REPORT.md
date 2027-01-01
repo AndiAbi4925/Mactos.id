@@ -161,3 +161,16 @@ Bukti baru menunjukkan MacLab berjalan sesudah perubahan capture. Tampilan konsi
 | PhoneLab fisik | NOT TESTED untuk signing, peluncuran di perangkat, kamera, pairing, stream LAN, revoke dan p95. Penemuan iPhone dan build unsigned sebelumnya tidak membuktikan instalasi. |
 
 Langkah berikut ada di [panduan fisik](PHYSICAL.md). Tidak perlu mengulang penerapan patch pada checkout yang sudah menjalankannya.
+
+## Bukti operator kelima · 2027-01-01 UTC
+
+**PASS untuk isi preview lokal pada satu pengamatan.** Di dalam preview terlihat jendela dummy dengan penghitung, waktu dan progress. Jendela kontrol yang menutupi sumber di desktop tidak tampak dalam gambar preview. Tombol Stop Sharing / Revoke dan Invite one iPhone on Wi-Fi terlihat. Ada pita hitam di kanan dan perbedaan warna biru antara sumber dan preview. Periksa rasio aspek termasuk bilah judul dan reproduksi warna dengan fixture yang sama. Penyebab belum dipastikan.
+
+| Counter pada satu cuplikan | Nilai | Interpretasi |
+|---|---:|---|
+| Capture | 4.108 | Frame lengkap yang masuk jalur encode |
+| encoder skips | 1 | Sekitar 0,024% dari Capture, termasuk potensi encoder sibuk atau frame yang dilewati VideoToolbox |
+| queued | 4.107 | Jumlah kumulatif enqueue lokal. Tidak mengukur kedalaman antrean atau presentasi akhir |
+| network skips | 0 | Sesi masih lokal. Belum ada bukti pengiriman LAN |
+
+Angka ini tidak menyediakan durasi sesi terukur. FPS berkelanjutan, kelancaran gerak, p95 dan kualitas jaringan belum dapat ditentukan. Konfirmasi tiga siklus preview dan Stop sebelum pengujian perangkat kedua. Cukup laporan teks tanpa gambar atau kode pairing.

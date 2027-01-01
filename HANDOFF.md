@@ -4,7 +4,7 @@ Baca AGENTS.md, PROJECT_STATE.md, DECISIONS.md, SKILLS.md dan [laporan](docs/qa/
 
 ## Prioritas sekarang · test/phase-03-capture
 
-MacLab mencapai Local preview dan uji native 8/8 lulus di Mac operator. Jangan menerapkan ulang patch. Pindahkan jendela sumber agar preview terlihat. Verifikasi jam dan progress berubah, queued bertambah, lalu Stop Sharing / Revoke sampai bersih. Setelah tiga siklus sukses, jalankan PhoneLab pada iPhone fisik melalui signing development lokal yang diizinkan. Gunakan [panduan fisik](docs/qa/PHYSICAL.md) untuk uji pembatalan, view-only dan revoke di Wi-Fi privat. Hentikan jika ada akses sebelum izin. Minta hanya hasil teks tanpa QR atau kode.
+MacLab mencapai Local preview dan uji native 8/8 lulus di Mac operator. Jangan menerapkan ulang patch. Isi preview sudah terlihat. Satu sampel menunjukkan 4108 frame diterima, 1 skip encoder, 4107 enqueue dan 0 skip jaringan saat preview lokal. Pastikan jam dan progress bergerak serta queued bertambah. Uji Stop Sharing / Revoke hingga status Stopped, sumber tertutup dan gambar bersih. Setelah tiga siklus sukses, jalankan PhoneLab pada iPhone fisik melalui signing development lokal yang diizinkan. Gunakan [panduan fisik](docs/qa/PHYSICAL.md) untuk uji pembatalan, view-only dan revoke di Wi-Fi privat. Hentikan jika ada akses sebelum izin. Minta hanya hasil teks tanpa QR atau kode.
 
 Pemeriksaan lokal terakhir meliputi git status -sb, git diff --exit-code 415add1 HEAD -- apple tools/apple-smoke.swift, python3 tools/check_lab.py dan git diff --check. Bukti runtime berasal dari operator. Gate Tahap 03 tetap terbuka.
 

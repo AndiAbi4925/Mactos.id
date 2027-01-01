@@ -22,3 +22,5 @@ Diagnostik Xcode CLI dan pengujian ulang memakai pustaka standar Python dan ling
 Diagnostik ScreenCaptureKit memakai dokumentasi API resmi Apple dan pemeriksaan Git lokal. Tanpa instalasi atau skill tambahan. Build ulang pada Mac masih diperlukan.
 
 Bukti startup pascapatch ditinjau dengan membandingkan status UI dan log sintetis yang disampaikan operator dengan Host.swift. Tidak ada skill tambahan atau akses langsung ke perangkat.
+
+Klasifikasi counter preview menggunakan source Capture.swift, Host.swift dan Video.swift serta observasi pemilik. Tidak ada skill baru atau pemasangan alat.

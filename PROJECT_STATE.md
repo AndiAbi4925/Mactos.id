@@ -34,3 +34,7 @@ Branch lokal test/phase-03-capture dari 3554d93. Xcode 27.3, SDK 27.3, iPhone fi
 ### Startup capture berhasil · 2027-01-01 UTC
 
 Cabang lokal test/phase-03-capture, kode 415add1. Bukti operator menunjukkan preview mulai menerima frame dan 8/8 smoke lulus. Perlu mengonfirmasi tampilan utuh serta tiga siklus Stop sebelum pairing. Pengujian iPhone fisik, performa LAN, integrasi agent dan keputusan stack masih terbuka. Hanya pembaruan dokumen, tanpa push.
+
+### Preview utuh · 2027-01-01 UTC
+
+Satu pengamatan menunjukkan isi dummy di preview lokal dan 4.107 enqueue dari 4.108 frame masuk dengan satu skip encoder. Periksa gerakan dan tiga siklus Stop, lalu jalankan PhoneLab pada iPhone fisik. Pengamatan tampilan, batas metrik dan status LAN ada di [laporan](docs/qa/POC-REPORT.md). Cabang test/phase-03-capture, kode tetap 415add1.
