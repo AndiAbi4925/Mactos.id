@@ -4,7 +4,7 @@ Baca AGENTS.md, PROJECT_STATE.md, DECISIONS.md, SKILLS.md dan [laporan](docs/qa/
 
 ## Prioritas sekarang · test/phase-03-capture
 
-Pairing fisik, tampilan view-only, satu increment, Stop Sharing dan hilangnya preview setelah revoke dikonfirmasi operator. Uji berikutnya pada sesi view-only baru. Buka Home Screen iPhone, lalu kembali ke PhoneLab. Periksa apakah Scan private invite muncul tanpa stream aktif. Uji penutupan jendela dummy pada sesi terpisah. Sampel dua menit menunjukkan rata-rata enqueue 29,4 fps. Konfirmasi freeze atau disconnect selama uji sebelum mencatat status kestabilan. Lanjutkan pengukuran sesuai [protokol perangkat](docs/qa/PHYSICAL.md).
+Pairing fisik, tampilan view-only, satu increment, Stop Sharing dan hilangnya preview setelah revoke dikonfirmasi operator. PhoneLab juga kembali ke Scan private invite setelah operator membuka Home Screen lalu kembali. Uji berikutnya pada sesi view-only baru. Tutup jendela sumber biru Dummy • local capture di Mac. Periksa status Dummy closed dan apakah PhoneLab kembali ke Scan private invite. Sampel dua menit menunjukkan rata-rata enqueue 29,4 fps. Konfirmasi freeze atau disconnect selama uji sebelum mencatat status kestabilan. Lanjutkan pengukuran sesuai [protokol perangkat](docs/qa/PHYSICAL.md).
 
 Pemeriksaan checkpoint mencakup git status -sb, git branch -avv, pencocokan label Host.swift dan Phone.swift serta git diff --check. Gate Tahap 03 tetap terbuka.
 
