@@ -1,6 +1,6 @@
 # Phase 04 remote desktop baseline
 
-The owner's revised Phase 04 brief supersedes the earlier product and visual directions. Use the [PRD](../PRD.md), [roadmap](../ROADMAP.md) and [research](../research/PHASE-04-DESIGN.md) as the active references. The [superseded baseline](../archive/PHASE-04-SUPERSEDED.md) and the Figma Archive preserve the previous work.
+The owner's revised Phase 04 brief supersedes the earlier product and visual directions. Use the [PRD](../PRD.md), [roadmap](../ROADMAP.md), [research](../research/PHASE-04-DESIGN.md) and [direction review](PHASE-04-REVIEW.md) as the active references. The [superseded baseline](../archive/PHASE-04-SUPERSEDED.md) and the Figma Archive preserve the previous work.
 
 ## Information architecture
 
@@ -43,4 +43,4 @@ Preserve default view-only, explicit control permission and hold/release rules f
 
 ## Illustration handoff
 
-On the Figma Visual Exploration page, place grouped vectors in **Illustration drop-off**. Each direction has a **368 × 256** frame. A transparent background helps the same artwork fit light and dark screens. The owner creates the illustration. The wireframes and direction boards use labeled placements until it is available.
+On the Figma Visual Exploration page, place grouped vectors in **Illustration drop-off**. Each direction has a **368 × 256** frame. A transparent background helps the same artwork fit light and dark screens. For Relay Ink, leave space around the line artwork so it can sit beside the headline. For Soft Orbit, use a composition that fits completely inside the rounded art field. For Signal Shapes, place the key forms away from the crop edges. The owner can submit just the art for the selected direction. The wireframes and direction boards use labeled placements. Fit and check the supplied artwork in both modes during the next round.

@@ -18,7 +18,7 @@
 | B · Soft Orbit | Rounded upper art field. | Peach and slate blue accents. Friendly rounded surfaces and preview-led devices. |
 | C · Signal Shapes | Cropped abstract field with offset typography. | Cobalt, cool lilac and restrained mint. Compact, structured scanning rhythm. |
 
-The palette, fonts for expressive headings, icon, licensing, art and brand remain subject to approval. Figma shows proposed UI with fictional device and session data.
+The [Phase 04 review](docs/design/PHASE-04-REVIEW.md) compares five screens in light and dark mode for each direction. Relay Ink is the recommendation for its editorial welcome and quiet device and session surfaces. The palette, display fonts, icon and brand remain subject to approval. Figma uses fictional device and session data.
 
 ## Accessibility and motion checks
 

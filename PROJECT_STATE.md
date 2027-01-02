@@ -1,6 +1,12 @@
-# Project state · 2027-01-01 UTC
+# Project state · 2027-01-02 UTC
 
 Phase 03 was accepted with its documented prototype limits. **Phase 04 now covers native remote desktop only.** See the [PRD](docs/PRD.md) and [roadmap](docs/ROADMAP.md) for the active scope. Notes under Riwayat describe prior milestones.
+
+## Active checkpoint · design/phase-04
+
+Scope and research checkpoint `eb8709c` builds on design baseline `d737eb7`. The [visual review](docs/design/PHASE-04-REVIEW.md) records Figma pages 00–04, three direction boards with 30 light/dark frames, a core wireframe and a drop-off for the owner's vectors. Page 15 preserves earlier work. See `git log -1` for the review checkpoint SHA.
+
+Direction selection is pending. Relay Ink is recommended. Phase 04 brand, foundations, reusable components, detailed screens, clickable prototype and reviews follow the direction gate. The design branch contains documentation revisions. Phase 03 evidence and code remain available on `poc/phase-03`. A new native build and accessibility or device QA were not run for this checkpoint.
 
 ## Riwayat
 
@@ -59,7 +65,7 @@ Branch test/phase-03-acceptance dari 9de205d. c126906 menambahkan pemeriksaan au
 
 ACC pemilik menutup Tahap 03 dengan batas yang dilaporkan. Stack kandidat prototipe LAN disetujui. Hasil perangkat, status 1080p30 dan latency yang belum diuji, serta batas tiga provider ada di [laporan](docs/qa/POC-REPORT.md). Checkpoint penutupan memakai branch tujuan publik poc/phase-03. Kode aplikasi yang diuji fisik berasal dari 415add1. Checkpoint CI 637766e meloloskan kedua build unsigned dan 8/8 uji native. [Run CI](https://github.com/AndiAbi4925/Mactos.id/actions/runs/53273493978). Gunakan git log -1 untuk SHA dokumen penutupan.
 
-## Tahap 04 · 2027-01-02 UTC
+## Riwayat pembukaan Tahap 04 · 2027-01-02 UTC
 
 Pemilik memberi ACC Tahap 04. Cabang design/phase-04 dimulai dari checkpoint 665681b. [Baseline desain](docs/design/PHASE-04-BASELINE.md) mencatat navigasi yang disetujui, alur consent dan temuan uji fisik. Akses Figma terdeteksi. Brief 04_Brand_Design_System_UI_UX_Figma.md tercantum pada pesan pemilik, tetapi isinya belum tersedia pada workspace. Draf Figma untuk pairing dan kontrol sudah dibuat. Lima frame iPhone dan dua panel Mac ditinjau secara visual. Pilihan nama, sistem desain dan cakupan prototipe menunggu isi brief yang lengkap.
 

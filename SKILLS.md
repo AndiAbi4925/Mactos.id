@@ -36,3 +36,8 @@ Penutupan Tahap 03 memakai runtime Cloud, Git, pemeriksaan SHA GitHub dan workfl
 Meninjau `figma:figma-use` di package `c14/figma-use` untuk alur authoring dan audit sebelum membuat desain. Pemeriksaan konektor menunjukkan akses satu plan. Versi, commit, dan lisensi skill tidak ditampilkan. Memakai figma-create-new-file dan figma-generate-design dari package c14 bersama figma-use untuk membuat dan memeriksa draf. Library iOS dan iPadOS 26 diperiksa melalui pencarian komponen. Instance status bar iPhone diimpor ke tiap frame. Prototype interaktif belum dibuat.
 
 Memakai figma-use dan figma-generate-design untuk memperluas draft dengan board Apple × Notion. Review menggunakan screenshot, pemeriksaan layer dan pengecekan kontras Python. Status bar memakai komponen iPhone yang sudah tersedia.
+
+## Revised Phase 04 review · 2027-01-02 UTC
+
+- `figma:figma-use` at `c14/figma-use` supplied the official connector editing and inspection workflow. `figma:figma-generate-design` at `c14/figma-generate-design` supplied the layout and screenshot review workflow. Both were read and used for the existing Mactos file. S.O.L. use was limited to read-only inspection. Onboarding vectors are owner-supplied. Installed skill version, commit and license are not exposed.
+- The available Figma SwiftUI, prototyping, library and motion skills fit the later handoff, interactive and token work. This review used Apple design resources directly for native behavior, accessibility and motion guidance. No skills were installed. See the [source register](docs/research/PHASE-04-DESIGN.md).

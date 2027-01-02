@@ -4,13 +4,15 @@ Baca AGENTS.md, PROJECT_STATE.md, DECISIONS.md, SKILLS.md dan [laporan](docs/qa/
 
 ## Active checkpoint · design/phase-04
 
-Use the [PRD](docs/PRD.md), [roadmap](docs/ROADMAP.md), [design baseline](docs/design/PHASE-04-BASELINE.md) and [research](docs/research/PHASE-04-DESIGN.md). The current review compares three Playful Precision directions. The owner supplies art in the Illustration drop-off board. The previous Figma boards are on 15 — Archive. Approval is required before finishing the brand, foundations, detailed screens, or interactive prototype.
+Use the [PRD](docs/PRD.md), [roadmap](docs/ROADMAP.md), [design baseline](docs/design/PHASE-04-BASELINE.md), [research](docs/research/PHASE-04-DESIGN.md) and [visual review](docs/design/PHASE-04-REVIEW.md). Figma pages 00–04 hold the active review. The previous boards are on 15 — Archive. Direction A is recommended and awaits the owner's selection. The owner supplies artwork in Illustration drop-off. After direction approval, review the art in both modes and develop the brand, foundations, detailed screens and interactive prototype.
+
+Verify a fresh checkout with `git status -sb`, `git log -2 --oneline`, `git diff --check d737eb7..HEAD` and `python3 tools/check_lab.py`. Read the Figma review index for exact frame IDs. This checkpoint did not run a new Apple build or physical test.
 
 ## Tahap 03 ditutup · 2027-01-02 UTC
 
 Pemilik menerima PoC LAN, stack kandidat dan batas bukti. [Laporan penutupan](docs/qa/POC-REPORT.md) mencatat hasil fisik, latency serta performa berkelanjutan yang belum diuji, dan blocker ketiga agent. Verifikasi target publik dengan git ls-remote origin refs/heads/poc/phase-03. Lihat [GitHub Actions](https://github.com/AndiAbi4925/Mactos.id/actions/workflows/apple-validation.yml) untuk status build pada revisi yang dipush.
 
-Setelah ACC terpisah untuk Tahap 04 diterima, kerjakan desain dari brief yang tersedia. Simpan commit progres yang teruji lalu push ke cabang kerja GitHub yang disepakati. Pelihara batas izin distribusi dan lingkup produk di DECISIONS.md.
+ACC Tahap 04 dicatat pada checkpoint aktif di atas. Simpan commit progres yang teruji dan push ke cabang kerja GitHub yang disepakati. Pelihara batas izin distribusi dan lingkup produk di DECISIONS.md.
 
 ## Riwayat perangkat · test/phase-03-capture
 
