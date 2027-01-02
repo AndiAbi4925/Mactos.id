@@ -1,6 +1,6 @@
 # Laporan PoC · 2027-01-01 UTC
 
-**Tahap 03 masih terbuka.** Build dan uji komponen terpisah dari verifikasi perangkat fisik. Belum ada sign-off keamanan, pembelian, pemakaian kredit API atau perubahan stack.
+**Tahap 03 ditutup dengan batas bukti yang disetujui pemilik pada 2027-01-02 UTC.** Penerimaan mencakup PoC LAN dan stack kandidat. Pengujian distribusi dan sign-off keamanan produksi masih terbuka.
 
 ## Ulasan penerimaan · 2027-01-02 UTC
 
@@ -15,15 +15,15 @@
 | Reconnect, sleep, lock, lid dan VPN | NOT TESTED | PoC mengharuskan undangan baru per sesi. |
 | Kelayakan tiga provider | PASS terbatas | Codex thread ephemeral, Claude hook startup, dan Antigravity ACP initialize serta penolakan login diamati pada CLI resmi. Lihat [bukti agent](../research/AGENT-FEASIBILITY.md). |
 | Sesi terotorisasi, output aktif dan approval agent | BLOCKED | Tidak ada akun uji terisolasi yang dapat dipakai dari Cloud. Pertahankan status unsupported/unavailable bila interface resmi atau akses tidak tersedia. |
-| Gate Tahap 03 | MENUNGGU ACC | Pemilik perlu menerima batas provider dan pengukuran yang belum terverifikasi, serta memutuskan stack kandidat. Lihat [ADR](../ADR/README.md). |
+| Gate Tahap 03 | ACC dengan batas | Pemilik menerima PoC, batas bukti provider dan pengukuran, serta stack kandidat LAN. Lihat [ADR](../ADR/README.md). |
 
-### Keputusan yang diajukan
+### Keputusan yang diterima
 
 Gunakan Swift dan SwiftUI dengan ScreenCaptureKit, VideoToolbox H.264, dan Network.framework dengan Bonjour untuk prototipe LAN berikutnya. Bukti fisik mendukung jalur ini untuk jendela dummy. Pertahankan pemeriksaan keamanan dan batas sesi saat ini. Keputusan trust persisten, QUIC/WebRTC, distribusi dan VPN masih membutuhkan evaluasi tersendiri.
 
 Pertahankan Codex, Claude Code dan Antigravity dalam MVP. Perlakukan monitoring read-only sebagai sasaran pertama tiap adapter. Respons native memerlukan interface resmi terverifikasi dan consent pengguna. Laporkan keterbatasan per provider. Fallback layar manual tetap bagian dari rancangan MVP. PoC saat ini hanya menangkap jendela dummy.
 
-Pemilik dapat menerima PoC dengan batas tersebut atau menahan gate sampai ada data tambahan. Penerimaan tidak mengubah status latency, 1080p30 berkelanjutan atau approval provider. Tidak ada keputusan stack final dalam laporan ini.
+Pemilik menerima PoC dengan batas tersebut. Latency dan 1080p30 berkelanjutan berstatus NOT TESTED. Approval provider berstatus BLOCKED. Keputusan stack berlaku untuk prototipe LAN.
 
 ### Ulang verifikasi untuk review
 

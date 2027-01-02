@@ -28,3 +28,5 @@ Klasifikasi counter preview menggunakan source Capture.swift, Host.swift dan Vid
 Pemeriksaan view-only, increment, Stop Sharing, revoke, background dan penutupan jendela dummy pada perangkat fisik memakai observasi operator dan pencocokan label dengan Host.swift dan Phone.swift. Runtime Cloud dipakai untuk checkpoint Git.
 
 Ulasan penerimaan memakai pemeriksaan Git, dokumen Tahap 03 dan referensi app-server resmi yang sudah diperiksa. Uji ulang memakai CLI dan pustaka yang telah tersedia pada runtime Cloud.
+
+Penutupan Tahap 03 memakai runtime Cloud, Git, pemeriksaan SHA GitHub dan workflow macOS yang sudah disetujui. Audit berkas yang akan dipush dilakukan pada riwayat cabang kerja.

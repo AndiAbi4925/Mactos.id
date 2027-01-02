@@ -1,6 +1,6 @@
 # Architecture Decision Records · 2027-01-01
 
-Semua berstatus **PROPOSED untuk evaluasi**, belum disetujui sebagai stack final.
+Pada 2027-01-02 UTC, pemilik menerima Tahap 03 dengan batas bukti. Swift dan SwiftUI, ScreenCaptureKit, VideoToolbox H.264 dan Network.framework dengan Bonjour disetujui sebagai **stack kandidat prototipe LAN**. Status ini mencakup ruang lingkup PoC pada ADR-01 sampai ADR-03 serta discovery LAN pada ADR-05. Pilihan trust persisten, transport produksi, jalur VPN, distribusi dan integrasi agent tetap PROPOSED. Lihat [penerimaan Tahap 03](../qa/POC-REPORT.md).
 
 ## ADR-01 · Apple native
 

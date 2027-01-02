@@ -2,17 +2,17 @@
 
 Baca AGENTS.md, PROJECT_STATE.md, DECISIONS.md, SKILLS.md dan [laporan](docs/qa/POC-REPORT.md). Dokumen lengkap 01–02 berada di chat, tidak diimpor ke repo publik. Audit git status -sb, git branch -avv dan git log -4. Gunakan branch uji terpisah dari poc/phase-03 dan pertahankan perubahan lokal.
 
-## Prioritas sekarang · test/phase-03-acceptance
+## Tahap 03 ditutup · 2027-01-02 UTC
 
-Baca [ulasan penerimaan](docs/qa/POC-REPORT.md) dan ambil keputusan atas stack kandidat serta batas provider dan pengukuran. Gate masih menunggu ACC. Bila pemilik menghendaki bukti provider tambahan, jalankan hanya sesi dummy yang diotorisasi melalui akun uji miliknya. Jangan mengakses sesi pribadi. Belum ada akses dari Cloud ke Mac penguji atau akun provider terisolasi.
+Pemilik menerima PoC LAN, stack kandidat dan batas bukti. [Laporan penutupan](docs/qa/POC-REPORT.md) mencatat hasil fisik, latency serta performa berkelanjutan yang belum diuji, dan blocker ketiga agent. Verifikasi target publik dengan git ls-remote origin refs/heads/poc/phase-03. Lihat [GitHub Actions](https://github.com/AndiAbi4925/Mactos.id/actions/workflows/apple-validation.yml) untuk status build pada revisi yang dipush.
 
-Uji ulang dan hasil dicatat di laporan. c126906 menambah pemeriksaan account/read pada profil Codex sementara tanpa refresh token. Dokumen keputusan ada di HEAD terbaru. Periksa git status -sb dan git log -3.
+ACC terpisah diperlukan sebelum memulai Tahap 04. Gunakan brief 04_Brand_Design_System_UI_UX_Figma.md begitu tersedia dan setelah ACC. Simpan commit progres yang teruji lalu push ke cabang kerja GitHub yang disepakati. Pelihara batas izin distribusi dan lingkup provider di DECISIONS.md.
 
 ## Riwayat perangkat · test/phase-03-capture
 
 Pairing fisik, tampilan view-only, satu increment, Stop Sharing dan hilangnya preview setelah revoke dikonfirmasi operator. PhoneLab juga kembali ke Scan private invite setelah operator membuka Home Screen lalu kembali. Ketika jendela dummy ditutup, operator mengonfirmasi status Dummy closed di Mac dan Scan private invite di iPhone. Operator memilih melewati pengukuran latency fisik karena hanya tersedia satu ponsel. Latency fisik NOT TESTED. Review tiga agent sudah tercatat di docs/research/AGENT-FEASIBILITY.md. Uji sesi atau tugas dummy berikutnya menunggu ACC akun dan penggunaan. Probe Codex tanpa login dan 7 fixture telah diulang. Sampel dua menit menunjukkan rata-rata enqueue 29,4 fps. Konfirmasi freeze atau disconnect selama uji sebelum mencatat status kestabilan. Lanjutkan pengukuran sesuai [protokol perangkat](docs/qa/PHYSICAL.md).
 
-Pemeriksaan checkpoint mencakup git status -sb, git branch -avv, pencocokan label Host.swift dan Phone.swift serta git diff --check. Gate Tahap 03 tetap terbuka.
+Pemeriksaan checkpoint mencakup git status -sb, git branch -avv, pencocokan label Host.swift dan Phone.swift serta git diff --check. Status tersebut mendahului ACC penutupan.
 
 ## Riwayat sebelum uji ulang
 
@@ -50,4 +50,4 @@ Pada checkpoint ini telah dijalankan git status -sb, git branch -avv, git log -4
 
 ## Untuk chat baru
 
-Lanjutkan Tahap 03 dari branch lokal test/phase-03-acceptance berbasis AndiAbi4925/Mactos.id poc/phase-03 pada 2c157df. Baca HANDOFF.md. Cocokkan revisi dengan laporan QA. Prioritaskan preflight Mac dan validasi capture → preview → LAN pada perangkat yang diizinkan. Pertahankan tiga provider. Jangan kunci ADR, push perubahan baru atau mulai fase berikutnya tanpa ACC.
+Baca HANDOFF.md dan bukti Tahap 03 dari cabang poc/phase-03 pada AndiAbi4925/Mactos.id. Setelah ACC Tahap 04, gunakan brief desain untuk memulai branch baru dari checkpoint ini. Pertahankan Codex, Claude Code dan Antigravity serta batas bukti PoC. Periksa status Git dan commit pada tiap checkpoint yang diuji.

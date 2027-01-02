@@ -8,7 +8,7 @@ Eksperimen terisolasi untuk **Agent Companion + Open Remote**. Nama proyek Xcode
 | [Simulator iPhone dan iPad](docs/qa/POC-REPORT.md) | PhoneLab terpasang dan diluncurkan pada runtime 18.6 dan 26.5 di Intel. Cek proses selama lima detik. |
 | [Pengukuran Linux](docs/qa/POC-REPORT.md) | 3 × 300 frame sintetis. Tanpa jaringan atau layar nyata. |
 | [Provider](docs/research/AGENT-FEASIBILITY.md) | Tiga CLI Linux diuji tanpa login. Codex idle dan Claude SessionStart terkonfirmasi. ACP Antigravity meminta login. Task dan approval aktual belum diuji. |
-| Keputusan | [Semua ADR](docs/ADR/README.md) menunggu ACC. |
+| Keputusan | Tahap 03 ditutup dengan batas bukti. [ADR](docs/ADR/README.md) mencatat stack kandidat LAN. |
 
 ### Revisi capture lokal
 

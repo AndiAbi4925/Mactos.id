@@ -1,6 +1,6 @@
 # Project state · 2027-01-01 UTC
 
-Tahap 01 dan 02 disetujui. **Tahap 03 masih terbuka** untuk feasibility. Scope tetap Agent Companion + Open Remote native Apple, developer-first, LAN dahulu, Codex + Claude Code + Antigravity. Tidak ada perubahan fase, lisensi atau stack final.
+Tahap 01 dan 02 disetujui. **Tahap 03 ditutup dengan batas bukti yang disetujui pemilik.** Produk tetap Agent Companion + Open Remote native Apple dengan fokus developer, LAN dahulu, dan tiga target agent. Tahap 04 menunggu ACC tersendiri.
 
 ## Riwayat
 
@@ -53,4 +53,8 @@ Probe Codex tanpa login lulus lagi dan fixture provider lulus 7/7. [Review agent
 
 ### Ulasan penerimaan · 2027-01-02 UTC
 
-Branch test/phase-03-acceptance dari 9de205d. c126906 menambahkan pemeriksaan autentikasi Codex tanpa login. [Gate terbaru](docs/qa/POC-REPORT.md) menggabungkan bukti perangkat fisik, hasil uji ulang dan keputusan yang masih terbuka. Tahap 03 menunggu ACC stack kandidat dan batas bukti. Gunakan git log -1 untuk SHA dokumen terbaru.
+Branch test/phase-03-acceptance dari 9de205d. c126906 menambahkan pemeriksaan autentikasi Codex tanpa login. [Gate terbaru](docs/qa/POC-REPORT.md) menggabungkan bukti perangkat fisik, hasil uji ulang dan keputusan yang masih terbuka. Checkpoint ini menyiapkan keputusan yang kemudian disetujui pada penutupan di bawah.
+
+### Penutupan · 2027-01-02 UTC
+
+ACC pemilik menutup Tahap 03 dengan batas yang dilaporkan. Stack kandidat prototipe LAN disetujui. Hasil perangkat, status 1080p30 dan latency yang belum diuji, serta batas tiga provider ada di [laporan](docs/qa/POC-REPORT.md). Checkpoint penutupan memakai branch tujuan publik poc/phase-03. Kode aplikasi yang diuji fisik berasal dari 415add1. Gunakan git log -1 dan [riwayat Actions](https://github.com/AndiAbi4925/Mactos.id/actions/workflows/apple-validation.yml) untuk memeriksa revisi yang dipublikasikan dan hasil CI.
