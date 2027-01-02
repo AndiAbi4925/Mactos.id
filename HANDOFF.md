@@ -2,15 +2,15 @@
 
 Baca AGENTS.md, PROJECT_STATE.md, DECISIONS.md, SKILLS.md dan [laporan](docs/qa/POC-REPORT.md). Dokumen lengkap 01–02 berada di chat, tidak diimpor ke repo publik. Audit git status -sb, git branch -avv dan git log -4. Gunakan branch uji terpisah dari poc/phase-03 dan pertahankan perubahan lokal.
 
-## Checkpoint desain · design/phase-04
+## Active checkpoint · design/phase-04
 
-Pemilik sudah memberi ACC Tahap 04. [Baseline desain](docs/design/PHASE-04-BASELINE.md) berisi alur pertama, pertanyaan walkthrough, dan status ketiga provider. Ambil isi 04_Brand_Design_System_UI_UX_Figma.md dari pemilik, bandingkan dengan baseline, lalu tentukan keluaran dan tujuan Figma sesuai brief. Draf Figma Mactos · Pairing and control wireflow berisi lima frame iPhone dan dua panel Mac. Tautan ada dalam chat. Pemeriksaan get_screenshot dan pembacaan canvas memverifikasi tata letak serta 62 layer teks dan lima instance status bar. Board Apple × Notion · Visual direction ada pada canvas yang sama. Node board 7:47 berisi tiga studi iPhone dan panel Mac Companion. Lihat [baseline desain](docs/design/PHASE-04-BASELINE.md) untuk palet, hasil kontras dan status verifikasi. Setelah brief lengkap tersedia, cocokkan desain dengan keluaran yang diminta. Tidak ada build atau perubahan Swift pada checkpoint ini.
+Use the [PRD](docs/PRD.md), [roadmap](docs/ROADMAP.md), [design baseline](docs/design/PHASE-04-BASELINE.md) and [research](docs/research/PHASE-04-DESIGN.md). The current review compares three Playful Precision directions. The owner supplies art in the Illustration drop-off board. The previous Figma boards are on 15 — Archive. Approval is required before finishing the brand, foundations, detailed screens, or interactive prototype.
 
 ## Tahap 03 ditutup · 2027-01-02 UTC
 
 Pemilik menerima PoC LAN, stack kandidat dan batas bukti. [Laporan penutupan](docs/qa/POC-REPORT.md) mencatat hasil fisik, latency serta performa berkelanjutan yang belum diuji, dan blocker ketiga agent. Verifikasi target publik dengan git ls-remote origin refs/heads/poc/phase-03. Lihat [GitHub Actions](https://github.com/AndiAbi4925/Mactos.id/actions/workflows/apple-validation.yml) untuk status build pada revisi yang dipush.
 
-Setelah ACC terpisah untuk Tahap 04 diterima, kerjakan desain dari brief yang tersedia. Simpan commit progres yang teruji lalu push ke cabang kerja GitHub yang disepakati. Pelihara batas izin distribusi dan lingkup provider di DECISIONS.md.
+Setelah ACC terpisah untuk Tahap 04 diterima, kerjakan desain dari brief yang tersedia. Simpan commit progres yang teruji lalu push ke cabang kerja GitHub yang disepakati. Pelihara batas izin distribusi dan lingkup produk di DECISIONS.md.
 
 ## Riwayat perangkat · test/phase-03-capture
 
@@ -44,14 +44,6 @@ Pada checkpoint ini telah dijalankan git status -sb, git branch -avv, git log -4
 - CLI terverifikasi sementara — python3 tools/agent_smoke.py claude dan python3 tools/agent_smoke.py agy, masing-masing dengan path absolut binary sebagai argumen terakhir. Binary dan profil sementara sudah dibersihkan. [Versi dan hasil](docs/research/AGENT-FEASIBILITY.md).
 - GitHub Actions — [workflow](.github/workflows/apple-validation.yml) menggunakan xcodebuild unsigned, bash tools/apple-smoke.sh dan python3 -u tools/apple-simulator.py pada runner terpisah. Hasil simulator di laporan QA terpisah dari native macOS. Tidak ada signing, izin kamera, capture pengguna atau distribusi.
 
-## Langkah berikutnya pada perangkat yang diizinkan
+## Next after review
 
-1. Jalankan blok [preflight](docs/qa/REPRODUCE.md) di Mac penguji. Versi macOS, Xcode dan iOS sudah dilaporkan dan cocok dengan tabel Apple. Verifikasi langsung, SDK terpilih, deteksi iPhone dan signing masih diperlukan. Berhenti jika Xcode atau SDK tidak kompatibel. Jangan instal atau enroll otomatis.
-2. Ulang dua build unsigned, lalu bash tools/apple-smoke.sh di Mac tersebut. Bandingkan delapan hasil dengan CI. Jangan menganggap waktu sintetis sebagai kecepatan sesi.
-3. Jalankan open apple/RemoteLab.xcodeproj. Dengan signing lokal yang sudah diizinkan, periksa preview Mac hanya untuk jendela dummy. Hentikan jika sumber salah, izin ditolak, atau preview macet. Lanjutkan PhoneLab pada iPhone, QR privat, cocokkan kode, view-only, izin counter, revoke dan Stop. Tidak meminta Accessibility.
-4. Ikuti protokol pengukuran 3 × 120 s, minimal 100 tap per run. Laporkan hanya agregat. Jangan commit QR, alamat, rekaman layar atau transcript.
-5. Review [batas tiga agent](docs/research/AGENT-FEASIBILITY.md). Login dan inferensi memerlukan persetujuan tersendiri. Jangan klaim integrasi dari fixture, daftar kosong atau fallback manual.
-
-## Untuk chat baru
-
-Baca HANDOFF.md dan bukti Tahap 03 dari cabang poc/phase-03 pada AndiAbi4925/Mactos.id. Lanjutkan pada design/phase-04 yang sudah disetujui dan gunakan brief desain setelah tersedia. Pertahankan Codex, Claude Code dan Antigravity serta batas bukti PoC. Periksa status Git dan commit pada tiap checkpoint yang diuji.
+Record the selected visual direction and incorporate the owner illustrations. Finish Phase 04 deliverables before asking for Phase 05 approval. Use placeholder data for screens and keep audited PoC safeguards in place. Commit and push reviewed checkpoints to design/phase-04.

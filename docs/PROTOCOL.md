@@ -4,7 +4,7 @@
 
 1. Start Capture hanya setelah tindakan pemilik. Host membuka NWListener port dinamis di Wi-Fi lokal saat Invite. Bonjour mengumumkan UUID acak dan _mactoslab._tcp tanpa secret. Discovery tidak memberikan trust.
 2. QR lokal berisi lab1|UUID|base64 dari 32 byte acak Security.framework. Batas 60 detik sampai approval. Jangan log atau bagikan. Koneksi pertama mengonsumsi listener, termasuk bila kemudian gagal.
-3. Network.framework TLS 1.2, cipher TLS_PSK_WITH_AES_128_GCM_SHA256 seperti keluarga sampel Apple. UUID sebagai PSK identity. Verifikasi cipher sesudah handshake. Tidak ada fallback plaintext atau accept-all certificate. Kegagalan ditutup. Secret unik per undangan, tidak ada auth provider. Tidak ada forward secrecy dalam suite PSK ini.
+3. Network.framework TLS 1.2, cipher TLS_PSK_WITH_AES_128_GCM_SHA256 seperti keluarga sampel Apple. UUID sebagai PSK identity. Verifikasi cipher sesudah handshake. Tidak ada fallback plaintext atau accept-all certificate. Kegagalan ditutup. Secret unik per undangan. Tidak ada forward secrecy dalam suite PSK ini.
 4. Phone mengirim hello dengan enam digit acak dan menampilkannya sendiri. Pemilik mencocokkan di Mac dan menekan persetujuan sebelum video. Kode ini hanya korelasi visual. Siapa pun yang memegang QR memiliki secret. Hentikan sesi jika QR terlihat pihak lain. Trust sementara hanya untuk satu koneksi ini.
 5. Host menyetujui kontrol dummy secara terpisah, kemudian pengguna iPhone mengaktifkan toggle. Cabut di Mac menutup sesi. Tidak ada reuse session atau auto-reconnect. QR baru untuk setiap koneksi.
 
@@ -25,4 +25,4 @@ Jika Network.framework memberi status waiting karena error TLS, koneksi langsung
 
 ## Draft negosiasi untuk MVP
 
-PoC menolak versi asing dan hanya memiliki view dan dummy control. Versi berikutnya memerlukan hello dengan range versi, device ID yang telah diverifikasi, nonce sesi baru dari mekanisme standar, display epoch, codec/profile serta himpunan capability. Gunakan irisan izin lokal, OS dan peer. Unknown capability tidak pernah mengizinkan tindakan. Ganti display membatalkan input sampai frame terkonfirmasi. Tindakan terikat host, device, akun, workspace, provider, sesi, request, scope, deadline dan status pending. Tolak request yang sudah selesai. Timeout memicu refresh, tanpa retry tindakan. Reconnect selalu re-authenticate dan view-only. Tidak ada perintah bebas, text input mentah atau approval agent di wire v1.
+PoC menolak versi asing dan hanya memiliki view dan dummy control. Versi berikutnya memerlukan hello dengan range versi, device ID yang telah diverifikasi, nonce sesi baru dari mekanisme standar, display epoch, codec/profile serta himpunan capability. Gunakan irisan izin lokal, OS dan peer. Unknown capability tidak pernah mengizinkan tindakan. Ganti display membatalkan input sampai frame terkonfirmasi.

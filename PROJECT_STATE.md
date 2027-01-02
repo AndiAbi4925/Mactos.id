@@ -1,6 +1,6 @@
 # Project state · 2027-01-01 UTC
 
-Tahap 01 dan 02 disetujui. **Tahap 03 ditutup dengan batas bukti yang disetujui pemilik.** Produk tetap Agent Companion + Open Remote native Apple dengan fokus developer, LAN dahulu, dan tiga target agent. Tahap 04 disetujui dan sedang disiapkan.
+Phase 03 was accepted with its documented prototype limits. **Phase 04 now covers native remote desktop only.** See the [PRD](docs/PRD.md) and [roadmap](docs/ROADMAP.md) for the active scope. Notes under Riwayat describe prior milestones.
 
 ## Riwayat
 

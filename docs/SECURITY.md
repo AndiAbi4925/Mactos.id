@@ -1,6 +1,6 @@
 # Threat model dan batas penggunaan
 
-**Validasi terbatas pada [uji sintetis dan loopback](qa/POC-REPORT.md).** Izin OS, discovery dan keamanan lintas perangkat masih perlu verifikasi. Hanya untuk dua perangkat milik penguji di Wi-Fi privat. Aset utama meliputi frame, invite, kemampuan input, identitas peer, metadata provider dan izin owner. Batas trust berada di TCC macOS, proses Companion, radio LAN, ponsel dan antarmuka provider. Anggap LAN, Bonjour, data provider dan peer belum dikenal sebagai tidak tepercaya.
+**Validasi terbatas pada [uji sintetis dan loopback](qa/POC-REPORT.md).** Izin OS, discovery dan keamanan lintas perangkat masih perlu verifikasi. Hanya untuk dua perangkat milik penguji di Wi-Fi privat. Aset utama meliputi frame, invite, kemampuan input, identitas peer, dan izin owner. Batas trust berada di TCC macOS, proses Companion, radio LAN, ponsel dan antarmuka provider. Anggap LAN, Bonjour, data provider dan peer belum dikenal sebagai tidak tepercaya.
 
 | Ancaman | Kontrol PoC dan verifikasi negatif | Sisa risiko / gate |
 |---|---|---|
@@ -12,7 +12,6 @@
 | Izin dicabut atau kontrol kedaluwarsa | Kontrol default off, gate host, hanya penghitung. Disable host memutus seluruh sesi. Tutup window dummy dan uji Stop. | TCC bisa memerlukan relaunch. Tidak ada Accessibility injection. |
 | Frame terlambat | Pause melalui freshness gate dan stop saat stale. | Enqueue belum membuktikan frame tampil. Wajib acknowledgment dan umur frame sebelum memperluas input. |
 | Data pribadi, QR atau rahasia masuk log | Filter satu window PID sendiri, tanpa audio, file, clipboard atau logging payload. Matikan screen recording lain saat pairing. | OS crash reports, app switcher, kamera lain, dan memori sementara masih perlu audit. |
-| Provider berubah atau prompt menyesatkan | Tidak ada tindakan provider dalam aplikasi. Gunakan dummy dan verify ulang request resmi di masa depan. | Sumber output harus dianggap untrusted. Tidak boleh memicu tindakan dari teks. |
 | Dependency berbahaya | Target Apple tidak memakai dependensi eksternal. FFmpeg dan CLI hanya alat yang ada di lab. | Pin toolchain, review source, checksum, SBOM, lisensi dan provenance sebelum menambah package. |
 | Sleep, lock, lid, background | Stop pada notifikasi sleep atau session resign, tutup link saat mobile tidak aktif. | Notifikasi tersebut tidak menjamin deteksi semua lock. Stop manual sebelum meninggalkan perangkat. |
 

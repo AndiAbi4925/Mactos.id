@@ -40,3 +40,5 @@ Pemilik memberi ACC push pembaruan pengujian ke poc/phase-03, GitHub Actions mac
 - Catatan persiapan. Mulai dengan alur consent dan keadaan provider yang sudah diketahui. Konfirmasi cakupan visual, pilihan nama dan tujuan file Figma dari brief sebelum mengerjakan desain tersebut.
 - DESIGN-02. Gunakan file draft Figma untuk meninjau pairing dan consent berdasarkan keputusan yang sudah disetujui sambil menunggu brief lengkap. Nama perangkat, kode pasangan, warna dan copy pada wireflow adalah contoh untuk review.
 - DESIGN-03. Eksplorasi Apple × Notion memakai type sistem, permukaan netral dan status eksplisit. Simpan studi visual di board terpisah dalam file draft yang sama. Palet dan copy masih kandidat. Isi lengkap arahan tambahan belum tersedia di workspace.
+
+- DESIGN-04. Owner approval replaces the Agent Companion MVP with native Mac remote desktop. Earlier provider decisions and Apple × Notion boards are historical. Keep local-first design, approved LAN PoC and user-controlled session security. Playful Precision directions require review. The owner provides the illustrations.

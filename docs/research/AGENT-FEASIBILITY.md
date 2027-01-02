@@ -1,3 +1,5 @@
+> Historical Phase 03 feasibility record. Superseded by the [remote desktop PRD](../PRD.md).
+
 # Spike tiga provider · 2027-01-01 UTC
 
 Jangan membaca history global, token, file kredensial atau sesi aktif milik pengguna. Ada probe Linux nyata untuk tiga CLI. Lihat pengujian tambahan di bagian akhir untuk hasil terbaru. Pengujian event tugas dan approval tetap mock atau dokumentasi. Buka layar manual merupakan fallback UX, tidak membuktikan integrasi provider.

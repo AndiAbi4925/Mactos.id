@@ -1,6 +1,6 @@
 # Architecture Decision Records · 2027-01-01
 
-Pada 2027-01-02 UTC, pemilik menerima Tahap 03 dengan batas bukti. Swift dan SwiftUI, ScreenCaptureKit, VideoToolbox H.264 dan Network.framework dengan Bonjour disetujui sebagai **stack kandidat prototipe LAN**. Status ini mencakup ruang lingkup PoC pada ADR-01 sampai ADR-03 serta discovery LAN pada ADR-05. Pilihan trust persisten, transport produksi, jalur VPN, distribusi dan integrasi agent tetap PROPOSED. Lihat [penerimaan Tahap 03](../qa/POC-REPORT.md).
+Pada 2027-01-02 UTC, pemilik menerima Tahap 03 dengan batas bukti. Swift dan SwiftUI, ScreenCaptureKit, VideoToolbox H.264 dan Network.framework dengan Bonjour disetujui sebagai **stack kandidat prototipe LAN**. Status ini mencakup ruang lingkup PoC pada ADR-01 sampai ADR-03 serta discovery LAN pada ADR-05. Pilihan trust persisten, transport produksi, jalur VPN dan distribusi tetap PROPOSED. Lihat [penerimaan Tahap 03](../qa/POC-REPORT.md).
 
 ## ADR-01 · Apple native
 
@@ -28,6 +28,6 @@ Lab menggunakan PSK acak 256 bit temporer per QR, persetujuan lokal dan pembatas
 
 Bonjour hanya untuk menemukan layanan lokal. Wi-Fi local-only pada PoC sengaja mengecualikan jalur VPN routed. Untuk MVP, evaluasi endpoint privat manual atau MagicDNS dengan verifikasi peer yang sama. Tailscale menyediakan jalur direct, peer relay dan DERP. Ukur tiap jalur terpisah karena RTT berbeda. Personal nonkomersial memiliki batas plan. Aplikasi tidak mengonfigurasi router, relay atau VPN. Jangan melonggarkan listener PoC untuk menguji internet.
 
-## ADR-06 · Integrasi agent
+## ADR-06 · Diarsipkan
 
-Pilih registry lokal dengan capability per sesi dan skema event internal kecil. Adapter resmi memudahkan status terverifikasi tetapi membutuhkan pemeliharaan versi, consent dan pemeriksaan terms. Remote manual tetap tersedia bila capability hilang. Menjalankan SDK sendiri berpotensi menimbulkan biaya dan sesi baru. Tidak diaktifkan. Belum ada ACC menjadikan SDK atau subscription tertentu wajib.
+Spike sebelumnya berada di [catatan historis](../research/AGENT-FEASIBILITY.md). Ruang lingkup aktif mengikuti [PRD remote desktop](../PRD.md).
