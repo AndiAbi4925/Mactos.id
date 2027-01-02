@@ -45,6 +45,14 @@ def probe():
                         raise RuntimeError("unknown initialize result")
                     call("initialized", {})
                     print("initialize OK")
+                    account = call("account/read", {"refreshToken": False}, 9)
+                    if "account" not in account or account["account"] is not None:
+                        raise RuntimeError("expected a signed-out isolated profile")
+                    auth_required = account.get("requiresOpenaiAuth")
+                    if not isinstance(auth_required, bool):
+                        raise RuntimeError("unexpected auth requirement")
+                    print("account/read confirmed signed out, token refresh disabled")
+                    print("OpenAI auth required by fixture configuration:", auth_required)
                     threads = call("thread/list", {"cwd":home, "limit":1}, 2)
                     if threads.get("data") != []:
                         raise RuntimeError("expected empty fixture")
