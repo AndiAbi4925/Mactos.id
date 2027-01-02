@@ -202,3 +202,7 @@ Operator melaporkan **29,4 fps** di PhoneLab pada akhir uji view-only dua menit.
 ## PhoneLab masuk latar belakang · 2027-01-02 UTC
 
 **PASS pada satu percobaan.** Operator membuka Home Screen saat sesi view-only aktif dan membuka kembali PhoneLab. Layar kembali ke Scan private invite. Pengamatan ini mengonfirmasi tampilan awal tanpa pemulihan sesi otomatis pada percobaan tersebut.
+
+## Jendela sumber ditutup · 2027-01-02 UTC
+
+**PASS pada satu percobaan.** Operator mengonfirmasi MacLab menampilkan Dummy closed dan PhoneLab kembali ke Scan private invite setelah jendela dummy ditutup saat view-only. Waktu dari penutupan sampai gambar hilang belum diukur.
