@@ -4,7 +4,7 @@ Baca AGENTS.md, PROJECT_STATE.md, DECISIONS.md, SKILLS.md dan [laporan](docs/qa/
 
 ## Checkpoint desain · design/phase-04
 
-Pemilik sudah memberi ACC Tahap 04. [Baseline desain](docs/design/PHASE-04-BASELINE.md) berisi alur pertama, pertanyaan walkthrough, dan status ketiga provider. Ambil isi 04_Brand_Design_System_UI_UX_Figma.md dari pemilik, bandingkan dengan baseline, lalu tentukan keluaran dan tujuan Figma sesuai brief. Draf Figma Mactos · Pairing and control wireflow berisi lima frame iPhone dan dua panel Mac. Tautan ada dalam chat. Pemeriksaan get_screenshot dan pembacaan canvas memverifikasi tata letak serta 62 layer teks dan lima instance status bar. Setelah brief tersedia, revisi draf yang sama jika sesuai. Tidak ada build atau perubahan Swift pada checkpoint ini.
+Pemilik sudah memberi ACC Tahap 04. [Baseline desain](docs/design/PHASE-04-BASELINE.md) berisi alur pertama, pertanyaan walkthrough, dan status ketiga provider. Ambil isi 04_Brand_Design_System_UI_UX_Figma.md dari pemilik, bandingkan dengan baseline, lalu tentukan keluaran dan tujuan Figma sesuai brief. Draf Figma Mactos · Pairing and control wireflow berisi lima frame iPhone dan dua panel Mac. Tautan ada dalam chat. Pemeriksaan get_screenshot dan pembacaan canvas memverifikasi tata letak serta 62 layer teks dan lima instance status bar. Board Apple × Notion · Visual direction ada pada canvas yang sama. Node board 7:47 berisi tiga studi iPhone dan panel Mac Companion. Lihat [baseline desain](docs/design/PHASE-04-BASELINE.md) untuk palet, hasil kontras dan status verifikasi. Setelah brief lengkap tersedia, cocokkan desain dengan keluaran yang diminta. Tidak ada build atau perubahan Swift pada checkpoint ini.
 
 ## Tahap 03 ditutup · 2027-01-02 UTC
 

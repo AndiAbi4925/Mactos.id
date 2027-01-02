@@ -34,3 +34,5 @@ Penutupan Tahap 03 memakai runtime Cloud, Git, pemeriksaan SHA GitHub dan workfl
 ## Persiapan Tahap 04
 
 Meninjau `figma:figma-use` di package `c14/figma-use` untuk alur authoring dan audit sebelum membuat desain. Pemeriksaan konektor menunjukkan akses satu plan. Versi, commit, dan lisensi skill tidak ditampilkan. Memakai figma-create-new-file dan figma-generate-design dari package c14 bersama figma-use untuk membuat dan memeriksa draf. Library iOS dan iPadOS 26 diperiksa melalui pencarian komponen. Instance status bar iPhone diimpor ke tiap frame. Prototype interaktif belum dibuat.
+
+Memakai figma-use dan figma-generate-design untuk memperluas draft dengan board Apple × Notion. Review menggunakan screenshot, pemeriksaan layer dan pengecekan kontras Python. Status bar memakai komponen iPhone yang sudah tersedia.

@@ -59,6 +59,34 @@ The working file is in the Figma draft space. Its review link is shared in the p
 
 For each provider, show unknown or unsupported when a capability cannot be verified. Keep authorized manual remote viewing as a fallback. Design samples should use fictional workspaces and sessions. [Provider evidence](../research/AGENT-FEASIBILITY.md)
 
+## Apple × Notion visual direction
+
+The available instruction names Apple × Notion as the direction. The draft uses native control hierarchy and SF Pro, warm neutral surfaces, quiet dividers, and compact lists. The remote image stays dark and occupies the largest area of an active session. Blue marks the primary action. Status labels carry meaning alongside color. The original pairing wireflow remains on the same canvas for comparison.
+
+| Study | Design choice |
+|---|---|
+| iPhone pairing approval | Give the matching code its own surface and state which device acts. Keep Cancel pairing visible. |
+| iPhone remote viewer | Keep active control visible above the capture. Separate input, turning control off and disconnect. |
+| iPhone Agent Desk | Group workspace and providers. Keep idle, observed startup and sign-in required distinct. Show when agent actions are unavailable. |
+| Mac Companion | Place the live preview beside session details. Keep Stop Sharing in the window header and permission near the session status. |
+
+The provider rows and device names are illustrative. Separate control-off behavior is a product design state. The Phase 03 revoke path ends the PoC session.
+
+### Provisional palette
+
+| Text | Foreground / background | Contrast |
+|---|---|---:|
+| Body | `#202522` / `#FAF9F6` | 14.78:1 |
+| Secondary | `#575C56` / `#FAF9F6` | 6.50:1 |
+| Primary action | `#FFFFFF` / `#244E7A` | 8.59:1 |
+| Informational state | `#244E7A` / `#E3EBF4` | 7.14:1 |
+| Success state | `#275741` / `#E5EEE8` | 7.02:1 |
+| Warning state | `#78581C` / `#F4EDDA` | 5.60:1 |
+| Stop and disconnect | `#872E3A` / `#F6E7E9` | 7.06:1 |
+| Preview content | `#F4F7F2` / `#131A18` | 16.35:1 |
+
+**PASS for the four editable studies.** Figma screenshot review covered the three iPhone frames and Mac Companion panel. Canvas readback confirmed 71 text layers, three status-bar instances and the earlier wireflow. Eight sampled text color pairs pass the 4.5:1 contrast check. Dynamic Type, VoiceOver, keyboard focus, responsive layouts and prototype navigation remain NOT TESTED. The visual tokens are candidates for design review.
+
 ## Inputs for the first visual pass
 
 Review the Phase 04 brief for the required naming and brand options, design system coverage, device frames, prototype scope and Figma destination. The repository name is useful as a working reference while the product name remains open. The navigation and consent states above are stable enough to bring into the brief review.
