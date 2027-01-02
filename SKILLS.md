@@ -30,3 +30,7 @@ Pemeriksaan view-only, increment, Stop Sharing, revoke, background dan penutupan
 Ulasan penerimaan memakai pemeriksaan Git, dokumen Tahap 03 dan referensi app-server resmi yang sudah diperiksa. Uji ulang memakai CLI dan pustaka yang telah tersedia pada runtime Cloud.
 
 Penutupan Tahap 03 memakai runtime Cloud, Git, pemeriksaan SHA GitHub dan workflow macOS yang sudah disetujui. Audit berkas yang akan dipush dilakukan pada riwayat cabang kerja.
+
+## Persiapan Tahap 04
+
+Meninjau `figma:figma-use` di package `c14/figma-use` untuk alur authoring dan audit sebelum membuat desain. Pemeriksaan konektor menunjukkan akses satu plan. Versi, commit, dan lisensi skill tidak ditampilkan. Belum ada canvas yang dibuat atau diubah.

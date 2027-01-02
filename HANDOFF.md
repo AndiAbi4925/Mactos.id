@@ -1,12 +1,16 @@
-# Handoff · Tahap 03
+# Handoff · Tahap 04
 
 Baca AGENTS.md, PROJECT_STATE.md, DECISIONS.md, SKILLS.md dan [laporan](docs/qa/POC-REPORT.md). Dokumen lengkap 01–02 berada di chat, tidak diimpor ke repo publik. Audit git status -sb, git branch -avv dan git log -4. Gunakan branch uji terpisah dari poc/phase-03 dan pertahankan perubahan lokal.
+
+## Checkpoint desain · design/phase-04
+
+Pemilik sudah memberi ACC Tahap 04. [Baseline desain](docs/design/PHASE-04-BASELINE.md) berisi alur pertama, pertanyaan walkthrough, dan status ketiga provider. Ambil isi 04_Brand_Design_System_UI_UX_Figma.md dari pemilik, bandingkan dengan baseline, lalu tentukan keluaran dan tujuan Figma sesuai brief. Akses konektor terdeteksi untuk satu plan. Tidak ada build atau perubahan Swift pada checkpoint ini.
 
 ## Tahap 03 ditutup · 2027-01-02 UTC
 
 Pemilik menerima PoC LAN, stack kandidat dan batas bukti. [Laporan penutupan](docs/qa/POC-REPORT.md) mencatat hasil fisik, latency serta performa berkelanjutan yang belum diuji, dan blocker ketiga agent. Verifikasi target publik dengan git ls-remote origin refs/heads/poc/phase-03. Lihat [GitHub Actions](https://github.com/AndiAbi4925/Mactos.id/actions/workflows/apple-validation.yml) untuk status build pada revisi yang dipush.
 
-ACC terpisah diperlukan sebelum memulai Tahap 04. Gunakan brief 04_Brand_Design_System_UI_UX_Figma.md begitu tersedia dan setelah ACC. Simpan commit progres yang teruji lalu push ke cabang kerja GitHub yang disepakati. Pelihara batas izin distribusi dan lingkup provider di DECISIONS.md.
+Setelah ACC terpisah untuk Tahap 04 diterima, kerjakan desain dari brief yang tersedia. Simpan commit progres yang teruji lalu push ke cabang kerja GitHub yang disepakati. Pelihara batas izin distribusi dan lingkup provider di DECISIONS.md.
 
 ## Riwayat perangkat · test/phase-03-capture
 
@@ -50,4 +54,4 @@ Pada checkpoint ini telah dijalankan git status -sb, git branch -avv, git log -4
 
 ## Untuk chat baru
 
-Baca HANDOFF.md dan bukti Tahap 03 dari cabang poc/phase-03 pada AndiAbi4925/Mactos.id. Setelah ACC Tahap 04, gunakan brief desain untuk memulai branch baru dari checkpoint ini. Pertahankan Codex, Claude Code dan Antigravity serta batas bukti PoC. Periksa status Git dan commit pada tiap checkpoint yang diuji.
+Baca HANDOFF.md dan bukti Tahap 03 dari cabang poc/phase-03 pada AndiAbi4925/Mactos.id. Lanjutkan pada design/phase-04 yang sudah disetujui dan gunakan brief desain setelah tersedia. Pertahankan Codex, Claude Code dan Antigravity serta batas bukti PoC. Periksa status Git dan commit pada tiap checkpoint yang diuji.

@@ -1,6 +1,6 @@
 # Project state · 2027-01-01 UTC
 
-Tahap 01 dan 02 disetujui. **Tahap 03 ditutup dengan batas bukti yang disetujui pemilik.** Produk tetap Agent Companion + Open Remote native Apple dengan fokus developer, LAN dahulu, dan tiga target agent. Tahap 04 menunggu ACC tersendiri.
+Tahap 01 dan 02 disetujui. **Tahap 03 ditutup dengan batas bukti yang disetujui pemilik.** Produk tetap Agent Companion + Open Remote native Apple dengan fokus developer, LAN dahulu, dan tiga target agent. Tahap 04 disetujui dan sedang disiapkan.
 
 ## Riwayat
 
@@ -58,3 +58,7 @@ Branch test/phase-03-acceptance dari 9de205d. c126906 menambahkan pemeriksaan au
 ### Penutupan · 2027-01-02 UTC
 
 ACC pemilik menutup Tahap 03 dengan batas yang dilaporkan. Stack kandidat prototipe LAN disetujui. Hasil perangkat, status 1080p30 dan latency yang belum diuji, serta batas tiga provider ada di [laporan](docs/qa/POC-REPORT.md). Checkpoint penutupan memakai branch tujuan publik poc/phase-03. Kode aplikasi yang diuji fisik berasal dari 415add1. Checkpoint CI 637766e meloloskan kedua build unsigned dan 8/8 uji native. [Run CI](https://github.com/AndiAbi4925/Mactos.id/actions/runs/53273493978). Gunakan git log -1 untuk SHA dokumen penutupan.
+
+## Tahap 04 · 2027-01-02 UTC
+
+Pemilik memberi ACC Tahap 04. Cabang design/phase-04 dimulai dari checkpoint 665681b. [Baseline desain](docs/design/PHASE-04-BASELINE.md) mencatat navigasi yang disetujui, alur consent dan temuan uji fisik. Akses Figma terdeteksi. Brief 04_Brand_Design_System_UI_UX_Figma.md tercantum pada pesan pemilik, tetapi isinya belum tersedia pada workspace. Desain visual, pilihan nama dan file Figma menunggu pembacaan brief.
