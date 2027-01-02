@@ -189,4 +189,8 @@ Hasil kontrol dan revoke fisik masih terbuka. Di MacLab pilih Permit dummy count
 
 ## Sampel Wi-Fi dua menit · 2027-01-02 UTC
 
-Operator melaporkan **29,4 fps** di PhoneLab pada akhir uji view-only dua menit. Angka pada layar adalah rata-rata frame yang masuk ke renderer. Frame yang benar-benar tampil dan p95 belum diukur. Status freeze atau disconnect selama uji dan hasil Stop Sharing masih perlu dikonfirmasi sebelum memberi PASS pada kestabilan sesi.
+Operator melaporkan **29,4 fps** di PhoneLab pada akhir uji view-only dua menit. Angka pada layar adalah rata-rata frame yang masuk ke renderer. Frame yang benar-benar tampil dan p95 belum diukur. Freeze atau disconnect selama uji belum dilaporkan.
+
+## Stop Sharing pada iPhone fisik · 2027-01-02 UTC
+
+**PASS untuk penghentian sesi view-only dari Mac.** Operator melaporkan PhoneLab kembali ke Scan private invite setelah Stop Sharing. Pencabutan dari sesi dengan kontrol aktif dan waktu pembersihan frame masih perlu diuji.
