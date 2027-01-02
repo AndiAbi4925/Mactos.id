@@ -186,3 +186,7 @@ Hasil kontrol dan revoke fisik masih terbuka. Di MacLab pilih Permit dummy count
 ## Input dummy pada iPhone fisik · 2027-01-01 UTC
 
 **PASS untuk satu tap.** Operator melaporkan penghitung menjadi 1 setelah menekan Increment dummy counter setelah izin Mac dan toggle iPhone aktif. Verifikasi ini melalui laporan operator. Tampilan kedua perangkat secara bersamaan, uji penolakan fisik saat toggle mati, revoke dan latency masih menunggu bukti.
+
+## Sampel Wi-Fi dua menit · 2027-01-02 UTC
+
+Operator melaporkan **29,4 fps** di PhoneLab pada akhir uji view-only dua menit. Angka pada layar adalah rata-rata frame yang masuk ke renderer. Frame yang benar-benar tampil dan p95 belum diukur. Status freeze atau disconnect selama uji dan hasil Stop Sharing masih perlu dikonfirmasi sebelum memberi PASS pada kestabilan sesi.

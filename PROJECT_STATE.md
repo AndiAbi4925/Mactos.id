@@ -42,3 +42,7 @@ Satu pengamatan menunjukkan isi dummy di preview lokal dan 4.107 enqueue dari 4.
 ### Sesi pertama pada iPhone fisik · 2027-01-01 UTC
 
 Pairing dan tampilan view-only awal PASS pada bukti operator. PhoneLab menunjukkan 204 queued pada 29,4 fps. Satu tap kontrol dummy juga PASS menurut operator, penghitung menjadi 1. Pencabutan dan Stop, kestabilan LAN dan latency tetap terbuka. [Laporan](docs/qa/POC-REPORT.md) mencatat batas pengukuran. Cabang lokal test/phase-03-capture.
+
+### Sampel Wi-Fi dua menit · 2027-01-02 UTC
+
+PhoneLab menunjukkan 29,4 fps pada akhir uji menurut operator. Konfirmasi freeze, disconnect dan pembersihan tampilan setelah Stop Sharing masih tertunda.
