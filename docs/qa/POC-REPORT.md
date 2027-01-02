@@ -34,6 +34,7 @@ Pemilik menerima PoC dengan batas tersebut. Latency dan 1080p30 berkelanjutan be
 - /usr/bin/python3.13 tools/test_wire_reference.py. Percobaan sandbox tertahan pada getsockopt. Ulang dengan izin untuk Unix socket pair lokal, PASS 5/5. Tidak membuka listener publik.
 - bash -n tools/apple-smoke.sh dan git diff --check. PASS.
 - Build, motion dan penghentian sesi pada perangkat berasal dari pengujian operator sebelumnya. Tidak ada pengukuran fisik baru pada review ini.
+- [CI penutupan pada 637766e](https://github.com/AndiAbi4925/Mactos.id/actions/runs/53273493978). PASS kedua build unsigned dan 8/8 uji native macOS. Simulator tidak dipicu pada run ini. Kode aplikasi dan uji pada checkpoint dokumentasi berikutnya identik dengan revisi CI tersebut.
 
 ## EXECUTED · Linux x86_64
 
