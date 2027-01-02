@@ -45,4 +45,4 @@ Pairing dan tampilan view-only awal PASS pada bukti operator. PhoneLab menunjukk
 
 ### Sampel Wi-Fi dua menit · 2027-01-02 UTC
 
-PhoneLab menunjukkan 29,4 fps pada akhir uji menurut operator. Stop Sharing dari Mac PASS menurut operator. PhoneLab kembali ke Scan private invite. Operator juga mengonfirmasi preview hilang setelah Revoke control and end. Uji background PASS. PhoneLab kembali ke Scan private invite setelah dibuka kembali dari Home Screen. Penutupan jendela dummy PASS. Konfirmasi freeze atau disconnect selama uji dua menit dan pengukuran latency masih terbuka.
+PhoneLab menunjukkan 29,4 fps pada akhir uji menurut operator. Stop Sharing dari Mac PASS menurut operator. PhoneLab kembali ke Scan private invite. Operator juga mengonfirmasi preview hilang setelah Revoke control and end. Uji background PASS. PhoneLab kembali ke Scan private invite setelah dibuka kembali dari Home Screen. Penutupan jendela dummy PASS. Konfirmasi freeze atau disconnect selama uji dua menit masih terbuka. Latency fisik NOT TESTED karena operator memilih melewati uji dengan satu ponsel.

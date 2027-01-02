@@ -206,3 +206,7 @@ Operator melaporkan **29,4 fps** di PhoneLab pada akhir uji view-only dua menit.
 ## Jendela sumber ditutup · 2027-01-02 UTC
 
 **PASS pada satu percobaan.** Operator mengonfirmasi MacLab menampilkan Dummy closed dan PhoneLab kembali ke Scan private invite setelah jendela dummy ditutup saat view-only. Waktu dari penutupan sampai gambar hilang belum diukur.
+
+## Latency fisik ditunda · 2027-01-02 UTC
+
+**NOT TESTED.** Operator memilih melewati uji tap sampai perubahan gambar pada iPhone karena hanya tersedia satu ponsel. Angka 29,4 fps pada uji Wi-Fi tetap dicatat sebagai laju enqueue. Tidak ada sampel latency atau hasil p95.
