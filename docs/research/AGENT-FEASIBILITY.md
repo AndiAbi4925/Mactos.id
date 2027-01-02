@@ -59,3 +59,7 @@ python3 tools/test_fixtures.py lulus 7/7. python3 tools/probe.py mengulang sinya
 | Antigravity | Uji session/list pada profil terisolasi yang berisi sesi dummy. Periksa ketersediaan event dan tindakan melalui API resmi. | BLOCKED. Respons anonim meminta autentikasi. |
 
 Ketiga agent tetap target MVP. Tinjau kelayakan status read-only lebih dahulu. Klaim tentang respons native memerlukan pengujian interface resmi dan konfirmasi pemilik.
+
+### Pemeriksaan autentikasi Codex tanpa login
+
+Pada 2027-01-02 UTC, app-server 0.172.0-alpha.2 mengembalikan account null dan requiresOpenaiAuth true untuk account/read dengan refreshToken false pada profil sementara. Thread dummy tetap dapat dibuat, dibaca sebagai idle dan dilepas. Uji ini tidak meminta turn, membuka profil akun pemilik atau mengirim prompt. Akun terotorisasi dan eksekusi tugas masih dibutuhkan untuk menguji status aktif dan output nyata.

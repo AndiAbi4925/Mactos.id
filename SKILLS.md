@@ -26,3 +26,5 @@ Bukti startup pascapatch ditinjau dengan membandingkan status UI dan log sinteti
 Klasifikasi counter preview menggunakan source Capture.swift, Host.swift dan Video.swift serta observasi pemilik. Tidak ada skill baru atau pemasangan alat.
 
 Pemeriksaan view-only, increment, Stop Sharing, revoke, background dan penutupan jendela dummy pada perangkat fisik memakai observasi operator dan pencocokan label dengan Host.swift dan Phone.swift. Runtime Cloud dipakai untuk checkpoint Git.
+
+Ulasan penerimaan memakai pemeriksaan Git, dokumen Tahap 03 dan referensi app-server resmi yang sudah diperiksa. Uji ulang memakai CLI dan pustaka yang telah tersedia pada runtime Cloud.

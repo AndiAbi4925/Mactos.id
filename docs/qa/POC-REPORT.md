@@ -2,23 +2,38 @@
 
 **Tahap 03 masih terbuka.** Build dan uji komponen terpisah dari verifikasi perangkat fisik. Belum ada sign-off keamanan, pembelian, pemakaian kredit API atau perubahan stack.
 
-## Gate saat ini
+## Ulasan penerimaan · 2027-01-02 UTC
 
-| Kriteria | Hasil | Batas bukti |
+| Kriteria | Status | Bukti atau batas |
 |---|---|---|
-| Build MacLab dan PhoneLab | PASS | macosx dan iphoneos unsigned di CI. Tanpa signing atau distribusi. |
-| Simulator iOS 18.6 | PASS peluncuran | iPhone 16 Pro dan iPad Pro 11 inci (M4) virtual. PID terdeteksi lima detik setelah launch. Interaksi UI belum diuji. |
-| Simulator iOS 26.5 | PASS peluncuran | iPhone 17 Pro dan iPad Pro 13 inci (M5) virtual di Intel. Lihat rincian tiap runner di akhir laporan. |
-| Izin, capture dan distribusi | NOT TESTED di perangkat | Review [izin](../SECURITY.md) selesai untuk PoC. TCC, sandbox, kamera, local network, signing dan filter window nyata perlu diuji. |
-| H.264 → decode | PASS sintetis | 30 frame VideoToolbox, luma sampel dan ukuran diperiksa. Belum ada SCStream atau presentasi pada layar nyata. |
-| TLS dan kebijakan sesi | PASS loopback | PSK salah dan invite kedaluwarsa ditolak. Tap tanpa izin gagal, revoke menghentikan sesi. Belum mengukur waktu stop pada LAN. |
-| iPhone 1080p30 dan p95 input-to-display <150 ms | NOT TESTED | QR kamera, Bonjour Wi-Fi, frame tampil, drops, latency, CPU/GPU, RAM dan energi aktual |
-| Reconnect, sleep, lock, lid dan VPN | NOT TESTED | Satu undangan per sesi. Tidak ada reconnect otomatis. |
-| Tiga CLI | PASS terbatas | [Versi, manifest dan hasil](../research/AGENT-FEASIBILITY.md) dari profil Linux kosong |
-| Integrasi agent | BLOCKED | Login, tugas, output dan approval resmi belum teruji. Belum ada ACC atas batas integrasi. |
-| Stack | BLOCKED | [ADR](../ADR/README.md) tetap usulan sampai pengukuran perangkat dan ACC |
+| Build dan instalasi pengembangan | PASS | MacLab dan PhoneLab berhasil berjalan pada MacBook Pro M4 dan iPhone 17 Pro berdasarkan bukti operator. Build unsigned sebelumnya lulus pada Xcode 27.3. Distribusi dan notarization belum diuji. |
+| Capture, encode, transport, decode | PASS untuk PoC fisik | Jendela dummy tampil di preview Mac dan iPhone. Pairing QR dan view-only dikonfirmasi. Uji native setelah patch capture lulus 8/8. |
+| Izin dan penghentian sesi | PASS terbatas | Audit source dan izin PoC selesai. Operator mengonfirmasi satu tap dummy, Stop Sharing, revoke, background dan penutupan jendela. Penolakan input sebelum consent dan undangan kedaluwarsa lulus pada loopback. Audit distribusi, trust persisten dan pengukuran waktu penghentian masih terbuka. |
+| Simulator iOS 18.6 dan 26.5 | PASS peluncuran | iPhone dan iPad virtual pada CI sebelumnya. Lihat hasil per runner di bawah. |
+| 1080p30 berkelanjutan | NOT TESTED | PhoneLab menunjukkan 29,4 fps rata-rata enqueue pada akhir satu percobaan dua menit. FPS presentasi, freeze atau disconnect, CPU/GPU, RAM, bitrate LAN dan energi belum lengkap. |
+| p95 input-to-display <150 ms | NOT TESTED | Operator memilih melewati uji fisik karena hanya tersedia satu ponsel. |
+| Reconnect, sleep, lock, lid dan VPN | NOT TESTED | PoC mengharuskan undangan baru per sesi. |
+| Kelayakan tiga provider | PASS terbatas | Codex thread ephemeral, Claude hook startup, dan Antigravity ACP initialize serta penolakan login diamati pada CLI resmi. Lihat [bukti agent](../research/AGENT-FEASIBILITY.md). |
+| Sesi terotorisasi, output aktif dan approval agent | BLOCKED | Tidak ada akun uji terisolasi yang dapat dipakai dari Cloud. Pertahankan status unsupported/unavailable bila interface resmi atau akses tidak tersedia. |
+| Gate Tahap 03 | MENUNGGU ACC | Pemilik perlu menerima batas provider dan pengukuran yang belum terverifikasi, serta memutuskan stack kandidat. Lihat [ADR](../ADR/README.md). |
 
-Tidak ada PASS end-to-end. Target latency khusus Tahap 03 lebih ketat dari target awal p95 ≤200 ms di PRD. Ukur keduanya pada sampel yang sama. Lihat [prosedur](REPRODUCE.md).
+### Keputusan yang diajukan
+
+Gunakan Swift dan SwiftUI dengan ScreenCaptureKit, VideoToolbox H.264, dan Network.framework dengan Bonjour untuk prototipe LAN berikutnya. Bukti fisik mendukung jalur ini untuk jendela dummy. Pertahankan pemeriksaan keamanan dan batas sesi saat ini. Keputusan trust persisten, QUIC/WebRTC, distribusi dan VPN masih membutuhkan evaluasi tersendiri.
+
+Pertahankan Codex, Claude Code dan Antigravity dalam MVP. Perlakukan monitoring read-only sebagai sasaran pertama tiap adapter. Respons native memerlukan interface resmi terverifikasi dan consent pengguna. Laporkan keterbatasan per provider. Fallback layar manual tetap bagian dari rancangan MVP. PoC saat ini hanya menangkap jendela dummy.
+
+Pemilik dapat menerima PoC dengan batas tersebut atau menahan gate sampai ada data tambahan. Penerimaan tidak mengubah status latency, 1080p30 berkelanjutan atau approval provider. Tidak ada keputusan stack final dalam laporan ini.
+
+### Ulang verifikasi untuk review
+
+- python3 tools/check_lab.py. PASS struktur Xcode dan plist.
+- python3 tools/test_device_lab.py. PASS 14/14 dengan fixture.
+- python3 tools/test_fixtures.py. PASS 7/7 dengan fixture.
+- python3 tools/probe.py. PASS Codex app-server ephemeral dan account/read signed-out tanpa refresh token. Tidak ada turn.
+- /usr/bin/python3.13 tools/test_wire_reference.py. Percobaan sandbox tertahan pada getsockopt. Ulang dengan izin untuk Unix socket pair lokal, PASS 5/5. Tidak membuka listener publik.
+- bash -n tools/apple-smoke.sh dan git diff --check. PASS.
+- Build, motion dan penghentian sesi pada perangkat berasal dari pengujian operator sebelumnya. Tidak ada pengukuran fisik baru pada review ini.
 
 ## EXECUTED · Linux x86_64
 
