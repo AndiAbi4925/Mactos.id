@@ -36,6 +36,19 @@ This describes the one-session PoC flow. Persistent trust and reconnect need sep
 | PhoneLab showed 29.4 fps for frames queued to render. | Which status does a person need during a session? | The normal view communicates connection state and control availability. Diagnostics label the metric and avoid presenting it as displayed FPS or latency. |
 | The preview cleared after Stop, revoke, backgrounding and closing the dummy window. | Is the end of sharing clear on both devices? | The host shows why the session ended. The phone clears the stream and offers a next action without restoring control automatically. |
 
+## Editable Figma draft
+
+The draft contains five portrait iPhone frames and two Mac Companion panels. It starts at code comparison and covers view-only, host permission, phone opt-in, input, and the ended session. The board uses SF Pro and the iPhone status bar from the iOS and iPadOS 26 library. Device names and the matching code are fictional examples.
+
+| Check | Result |
+|---|---|
+| Editable canvas | PASS. Review board contains 62 text layers and five instances of the status bar. |
+| Visual review | PASS for the draft board. Checked the rendered frame labels, action alignment and text fit at board scale. |
+| Clickable prototype | NOT TESTED. The current frames are static. |
+| Brand and design system | Pending full brief. The draft uses provisional type, color and copy for the walkthrough. |
+
+The working file is in the Figma draft space. Its review link is shared in the project conversation.
+
 ## Provider states supported by current evidence
 
 | Provider | Observed in the feasibility test | How to represent the limitation |

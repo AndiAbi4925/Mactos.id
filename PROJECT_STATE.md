@@ -61,4 +61,4 @@ ACC pemilik menutup Tahap 03 dengan batas yang dilaporkan. Stack kandidat protot
 
 ## Tahap 04 · 2027-01-02 UTC
 
-Pemilik memberi ACC Tahap 04. Cabang design/phase-04 dimulai dari checkpoint 665681b. [Baseline desain](docs/design/PHASE-04-BASELINE.md) mencatat navigasi yang disetujui, alur consent dan temuan uji fisik. Akses Figma terdeteksi. Brief 04_Brand_Design_System_UI_UX_Figma.md tercantum pada pesan pemilik, tetapi isinya belum tersedia pada workspace. Desain visual, pilihan nama dan file Figma menunggu pembacaan brief.
+Pemilik memberi ACC Tahap 04. Cabang design/phase-04 dimulai dari checkpoint 665681b. [Baseline desain](docs/design/PHASE-04-BASELINE.md) mencatat navigasi yang disetujui, alur consent dan temuan uji fisik. Akses Figma terdeteksi. Brief 04_Brand_Design_System_UI_UX_Figma.md tercantum pada pesan pemilik, tetapi isinya belum tersedia pada workspace. Draf Figma untuk pairing dan kontrol sudah dibuat. Lima frame iPhone dan dua panel Mac ditinjau secara visual. Pilihan nama, sistem desain dan cakupan prototipe menunggu isi brief yang lengkap.

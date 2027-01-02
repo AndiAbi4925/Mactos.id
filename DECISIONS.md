@@ -38,3 +38,4 @@ Pemilik memberi ACC push pembaruan pengujian ke poc/phase-03, GitHub Actions mac
 
 - DESIGN-01. Pemilik menyetujui pengerjaan Tahap 04. Gunakan design/phase-04 dari 665681b untuk checkpoint desain. Pertahankan keputusan navigasi dan consent Tahap 02 serta batas bukti Tahap 03.
 - Catatan persiapan. Mulai dengan alur consent dan keadaan provider yang sudah diketahui. Konfirmasi cakupan visual, pilihan nama dan tujuan file Figma dari brief sebelum mengerjakan desain tersebut.
+- DESIGN-02. Gunakan file draft Figma untuk meninjau pairing dan consent berdasarkan keputusan yang sudah disetujui sambil menunggu brief lengkap. Nama perangkat, kode pasangan, warna dan copy pada wireflow adalah contoh untuk review.
