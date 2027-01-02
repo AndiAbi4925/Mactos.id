@@ -47,3 +47,15 @@ Semua observasi berikut memakai profil sementara Linux dan workspace dummy. Tida
 [OpenAI app-server](https://learn.chatgpt.com/docs/app-server) mendokumentasikan langganan dan masa tunggu setelah unsubscribe. [Claude Code Setup](https://code.claude.com/docs/en/hooks#setup) mendokumentasikan --init-only tanpa percakapan. Gunakan hanya profil uji bersih yang diizinkan. Jangan pasang hook ke workspace aktif atau mengirim stdout berupa instruksi. [Antigravity hooks](https://antigravity.google/docs/hooks/) memakai conversationId, workspacePaths dan hookEventName. Payload juga dapat memuat lastUserInput dan transcriptPath. Jangan simpan atau kirim payload. Kegagalan eksekusi hook pengguna/workspace bisa diabaikan provider. Jangan jadikan hook tersebut satu-satunya pengaman aksi.
 
 **Keputusan untuk direview.** Pertahankan tiga target. Rekomendasi sementara adalah menampilkan status sesuai bukti dan menonaktifkan respons native sampai ada request resmi dengan identitas yang cocok dan konfirmasi pengguna. Pengujian lanjutan dengan akun atau inferensi menunggu ACC tersendiri. Fallback layar manual tetap bergantung pada keberhasilan jalur remote dan izin pemilik. PoC saat ini hanya menampilkan jendela dummy.
+
+## Review Tahap 03 · 2027-01-02 UTC
+
+python3 tools/test_fixtures.py lulus 7/7. python3 tools/probe.py mengulang sinyal sesi ephemeral Codex tanpa login atau turn dan lulus. Bukti CLI Claude dan Antigravity tetap berasal dari pengujian sebelumnya.
+
+| Provider | Pemeriksaan berikutnya | Status |
+|---|---|---|
+| Codex | Amati status aktif, selesai dan satu potongan output dari tugas dummy melalui app-server resmi. | BLOCKED hingga akun dan tugas dummy diotorisasi. |
+| Claude Code | Cocokkan lifecycle dan satu PermissionRequest dari sesi dummy dengan hook resmi opt-in. Konfirmasi jalur respons resmi secara terpisah. | BLOCKED hingga sesi dummy diotorisasi. |
+| Antigravity | Uji session/list pada profil terisolasi yang berisi sesi dummy. Periksa ketersediaan event dan tindakan melalui API resmi. | BLOCKED. Respons anonim meminta autentikasi. |
+
+Ketiga agent tetap target MVP. Tinjau kelayakan status read-only lebih dahulu. Klaim tentang respons native memerlukan pengujian interface resmi dan konfirmasi pemilik.
