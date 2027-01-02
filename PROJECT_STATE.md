@@ -45,4 +45,4 @@ Pairing dan tampilan view-only awal PASS pada bukti operator. PhoneLab menunjukk
 
 ### Sampel Wi-Fi dua menit · 2027-01-02 UTC
 
-PhoneLab menunjukkan 29,4 fps pada akhir uji menurut operator. Stop Sharing dari Mac PASS menurut operator. PhoneLab kembali ke Scan private invite. Konfirmasi freeze atau disconnect selama uji masih tertunda.
+PhoneLab menunjukkan 29,4 fps pada akhir uji menurut operator. Stop Sharing dari Mac PASS menurut operator. PhoneLab kembali ke Scan private invite. Operator juga mengonfirmasi preview hilang setelah Revoke control and end. Uji background, penutupan jendela dummy, freeze atau disconnect selama uji dan latency masih terbuka.

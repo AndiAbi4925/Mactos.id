@@ -194,3 +194,7 @@ Operator melaporkan **29,4 fps** di PhoneLab pada akhir uji view-only dua menit.
 ## Stop Sharing pada iPhone fisik · 2027-01-02 UTC
 
 **PASS untuk penghentian sesi view-only dari Mac.** Operator melaporkan PhoneLab kembali ke Scan private invite setelah Stop Sharing. Pencabutan dari sesi dengan kontrol aktif dan waktu pembersihan frame masih perlu diuji.
+
+## Pencabutan kontrol pada iPhone fisik · 2027-01-02 UTC
+
+**PASS untuk hilangnya preview setelah pencabutan.** Operator mengonfirmasi tampilan hilang setelah Revoke control and end pada sesi dengan kontrol diaktifkan. Status layar setelahnya dan waktu pembersihan belum diukur. Uji saat PhoneLab masuk latar belakang dan saat jendela dummy ditutup masih terbuka.
